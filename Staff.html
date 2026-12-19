@@ -29,11 +29,20 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 .password-row input{padding-right:70px}
 .password-toggle{position:absolute;right:5px;top:5px;min-height:39px;padding:6px 10px;background:#28222a;border:0;font-size:12px;color:var(--gold)}
 @media(max-width:580px){.login{margin-top:8px}}
+.attendance{margin-top:16px;display:grid;gap:16px}
+.att-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.att-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#time-in{background:#26483c;border-color:#59947d}
+#time-out{background:var(--red)}
+.shift{display:grid;gap:5px;padding:12px 0;border-top:1px solid var(--line)}
+.shift strong{color:var(--gold)}
+.shift span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#attendance-status{margin:0}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V1</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V2</div></div></div>
 <span class="tag">Staff access</span>
 </header>
 <main>
@@ -55,8 +64,18 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <div class="card tile"><h2>My profile</h2><div class="value" id="display-name"></div><div id="role" class="value role"></div></div>
 <div class="card tile"><h2>Membership</h2><div class="value active" id="member-status"></div><p>Verified by the staff database.</p></div>
 </div>
+<section class="card attendance" aria-labelledby="attendance-title">
+<div class="att-summary"><h2 id="attendance-title">Attendance</h2><button id="attendance-refresh" class="secondary" disabled>Refresh</button></div>
+<div id="duty-state" class="value" aria-live="polite">Checking…</div>
+<p id="duty-detail"></p>
+<div class="att-buttons"><button id="time-in" disabled>Time IN</button><button id="time-out" disabled>Time OUT</button></div>
+<p id="attendance-status" class="status" role="status"></p>
+<p class="muted">Signing out does not end your shift. Use Time OUT when finished.</p>
+<h2>My attendance history</h2>
+<div id="attendance-history"></div>
+</section>
 <p id="dash-status" class="status" role="status"></p>
-<div class="foot">Attendance, rankings and rewards are not enabled in this release.</div>
+<div class="foot">Rankings and rewards are not enabled in this release.</div>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -67,12 +86,13 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 const CONFIG = {
   url: 'https://errmwbhjpbrmflrffhwf.supabase.co',
   key: 'sb_publishable_AG9Dry-a_QbtZmhSg87EQg_nmFYeFZ9',
-  usernameLoginReady: true // Deployed by Owner; initial live login test pending.
+  usernameLoginReady: true // Deployed by Owner.
 };
 const $ = id => document.getElementById(id);
 const roles = new Set(['owner','moderator','helper']);
 let client = null, busy = false, checking = false, member = null, signingOut = false, locked = false, generation = 0;
 let lastActivity = Date.now();
+let attGeneration=0, attBusy=false;
 const IDLE = 3*60*60*1000;
 $('toggle-password').addEventListener('click',()=>{
  const show=$('password').type==='password';
@@ -85,7 +105,7 @@ function notice(message, error=false) {
   $('notice').className='status'+(error?' error':'');
 }
 function hideDashboard() {
-  member=null; $('dashboard').hidden=true; $('login').hidden=false;
+  member=null; resetAttendance(); $('dashboard').hidden=true; $('login').hidden=false;
   for(const id of ['display-name','role','member-status','welcome','dash-status']) $(id).textContent='';
 }
 function showMember(row) {
@@ -96,6 +116,69 @@ function showMember(row) {
   $('member-status').textContent='ACTIVE';
   $('dash-status').textContent='';
   $('login').hidden=true; $('dashboard').hidden=false;
+  void loadAttendance('state');
+}
+function resetAttendance(){
+  attGeneration++; attBusy=false;
+  $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
+  $('duty-state').textContent='Checking…'; $('duty-state').className='value';
+  $('duty-detail').textContent=''; $('attendance-status').textContent='';
+  $('attendance-history').replaceChildren();
+}
+function formatDate(value){
+  const date=new Date(value);
+  return Number.isFinite(date.getTime())?date.toLocaleString('en-GB'):'Unavailable';
+}
+function duration(value){
+  const n=Math.max(0,Math.floor(Number(value)||0));
+  return Math.floor(n/3600)+'h '+Math.floor(n%3600/60)+'m '+n%60+'s';
+}
+function renderAttendance(data){
+  const on=data.on_duty;
+  $('duty-state').textContent=on?'ON DUTY':'OFF DUTY';
+  $('duty-state').className='value'+(on?' active':'');
+  $('duty-detail').textContent=on?'Time IN: '+formatDate(data.active_since):'No active shift.';
+  const list=$('attendance-history');
+  list.replaceChildren();
+  if(!data.history.length){list.textContent='No attendance records yet.';return;}
+  for(const row of data.history){
+    const card=document.createElement('div'); card.className='shift';
+    const title=document.createElement('strong'); title.textContent=row.time_out?'Completed · '+duration(row.duration_seconds):'Active shift';
+    const start=document.createElement('span'); start.textContent='IN: '+formatDate(row.time_in);
+    const end=document.createElement('span'); end.textContent=row.time_out?'OUT: '+formatDate(row.time_out):'OUT: Not recorded';
+    card.append(title,start,end); list.append(card);
+  }
+}
+async function loadAttendance(action){
+  if(!member||attBusy||signingOut)return;
+  attBusy=true; const token=attGeneration;
+  $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
+  if(action!=='state')$('attendance-status').textContent='Saving…';
+  let state=null;
+  try {
+    const {data,error}=await client.rpc('ethereal_staff_attendance_v2',{p_action:action});
+    if(token!==attGeneration||!member)return;
+    if(error||!data||typeof data.on_duty!=='boolean'||!Array.isArray(data.history))throw Error('Attendance unavailable');
+    renderAttendance(data); state=data;
+    if(action!=='state'){
+      $('attendance-status').textContent=data.changed?(action==='in'?'Time IN recorded.':'Time OUT recorded.'):(action==='in'?'A shift is already active.':'No active shift to end.');
+      $('attendance-status').className='status ok';
+    }else{
+      if($('attendance-status').className==='status error')$('attendance-status').textContent='';
+      $('attendance-status').className='status';
+    }
+  }catch{
+    if(token!==attGeneration||!member)return;
+    $('duty-state').textContent='STATUS UNAVAILABLE'; $('duty-state').className='value';
+    $('duty-detail').textContent=''; $('attendance-history').replaceChildren();
+    $('attendance-status').textContent='Could not verify attendance. Refresh before trying again.';
+    $('attendance-status').className='status error';
+  }finally{
+    if(token===attGeneration&&member){
+      attBusy=false; $('attendance-refresh').disabled=false;
+      if(state){$('time-in').disabled=state.on_duty; $('time-out').disabled=!state.on_duty;}
+    }
+  }
 }
 async function logout(message='Signed out.', error=false) {
   if(signingOut)return;
@@ -160,6 +243,9 @@ async function init() {
    } catch{notice('Connection unavailable. Try again.',true);}
    finally {busy=false; if(!signingOut&&!locked)$('signin').disabled=false;}
  });
+ $('time-in').addEventListener('click',()=>loadAttendance('in'));
+ $('time-out').addEventListener('click',()=>loadAttendance('out'));
+ $('attendance-refresh').addEventListener('click',()=>loadAttendance('state'));
  $('logout').addEventListener('click',()=>logout());
  $('refresh').addEventListener('click',()=>checkAccess());
  for(const e of ['pointerdown','keydown','touchstart','scroll'])window.addEventListener(e,()=>{
