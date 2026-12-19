@@ -67,11 +67,25 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 #award-preview,#award-confirm{width:100%;min-width:0;max-width:100%}
 .rank-status{margin:0}
 @media(max-width:380px){.rank-row{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:9px 7px}.rank-amount{font-size:12px}}
+.da-section,.da-admin{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
+.da-section{margin-top:16px}
+.da-admin{border-top:1px solid var(--line);padding-top:18px}
+.da-section>* ,.da-admin>* ,.da-admin label{min-width:0;max-width:100%}
+.da-admin label{grid-template-columns:minmax(0,1fr)}
+.da-admin select,.da-admin textarea{background:#17151b;border:1px solid #504653;color:var(--text);border-radius:10px;padding:12px;font:inherit;width:100%;min-width:0;max-width:100%}
+.da-admin textarea{resize:vertical;min-height:80px}
+.da-admin input[type=date]{-webkit-appearance:none;appearance:none;display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:0;padding:12px 10px;font-size:16px;text-align:center;color-scheme:dark}
+.da-admin input[type=date]::-webkit-date-and-time-value{min-width:0;margin:0;text-align:center}
+.da-bad{color:#ffb1b1}.da-warn{color:var(--gold)}
+.da-summary{padding:12px;border:1px solid var(--line);border-radius:10px;background:#1b181f}
+.da-log{display:grid;gap:12px;overflow-wrap:anywhere}
+.da-log .shift{padding:9px 0}
+.da-admin button{width:100%;min-width:0;max-width:100%}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V3</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V4</div></div></div>
 <span class="tag">Staff access</span>
 </header>
 <main>
@@ -93,6 +107,33 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <div class="card tile"><h2>My profile</h2><div class="value" id="display-name"></div><div id="role" class="value role"></div></div>
 <div class="card tile"><h2>Membership</h2><div class="value active" id="member-status"></div><p>Verified by the staff database.</p></div>
 </div>
+<section class="card da-section" aria-labelledby="da-title">
+<div class="att-summary"><h2 id="da-title">Disciplinary Action</h2><button id="da-refresh" class="secondary" disabled>Refresh</button></div>
+<div class="da-summary"><div id="da-state" class="value" aria-live="polite">Checking…</div><p id="da-detail"></p></div>
+<details><summary>My disciplinary history</summary><div id="da-history" class="da-log"></div></details>
+<details><summary>My authorized absences</summary><div id="da-absences" class="da-log"></div></details>
+<p id="da-status" class="status" role="status"></p>
+<section id="da-owner" class="da-admin" hidden aria-labelledby="da-admin-title">
+<h2 id="da-admin-title">Manage Helpers</h2>
+<p id="da-roster-status"></p>
+<div id="da-roster" class="da-log"></div>
+<label>Staff member <select id="da-target" disabled><option value="">Select a Helper</option></select></label>
+<button id="da-inspect" class="secondary" disabled>View member</button>
+<div id="da-target-info" class="da-summary" hidden></div>
+<div id="da-target-history" class="da-log"></div>
+<label>Reason or explanation <textarea id="da-reason" maxlength="500" placeholder="Required for each action" disabled></textarea></label>
+<button id="da-apply" disabled>Apply disciplinary action</button>
+<button id="da-restore" class="secondary" disabled>Restore access</button>
+<h2>Authorized absence</h2>
+<label>Start date <input id="da-start" type="date" disabled></label>
+<label>End date <input id="da-end" type="date" disabled></label>
+<button id="da-absence" class="secondary" disabled>Approve absence</button>
+<div id="da-target-absences" class="da-log"></div>
+<label>Absence to cancel <select id="da-cancel-id" disabled><option value="">Select an absence</option></select></label>
+<button id="da-cancel" class="secondary" disabled>Cancel absence</button>
+<p id="da-admin-status" class="status" role="status"></p>
+</section>
+</section>
 <section class="card attendance" aria-labelledby="attendance-title">
 <div class="att-summary"><h2 id="attendance-title">Attendance</h2><button id="attendance-refresh" class="secondary" disabled>Refresh</button></div>
 <div id="duty-state" class="value" aria-live="polite">Checking…</div>
@@ -143,7 +184,8 @@ const $ = id => document.getElementById(id);
 const roles = new Set(['owner','moderator','helper']);
 let client = null, busy = false, checking = false, member = null, signingOut = false, locked = false, generation = 0;
 let lastActivity = Date.now();
-let attGeneration=0, attBusy=false;
+let attGeneration=0, attBusy=false, attState=null;
+let daGeneration=0,daBusy=false,daManageBusy=false,daState=null,daRoster=[],daSelected=null,daToday=null;
 let rankGeneration=0, rankBusy=false, awardBusy=false, rankData=null, rankPeriod='daily', awardPreview=null;
 const IDLE = 3*60*60*1000;
 $('toggle-password').addEventListener('click',()=>{
@@ -157,11 +199,11 @@ function notice(message, error=false) {
   $('notice').className='status'+(error?' error':'');
 }
 function hideDashboard() {
-  member=null; resetAttendance(); resetRanking(); $('dashboard').hidden=true; $('login').hidden=false;
+  member=null; resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
   for(const id of ['display-name','role','member-status','welcome','dash-status']) $(id).textContent='';
 }
 function showMember(row) {
-  if(member&&member.role!==row.role)resetRanking();
+  if(member&&member.role!==row.role){resetRanking();resetDiscipline();resetAttendance();}
   member=row;
   $('display-name').textContent=row.display_name;
   $('welcome').textContent='Welcome, '+row.display_name+'.';
@@ -170,11 +212,12 @@ function showMember(row) {
   $('dash-status').textContent='';
   $('login').hidden=true; $('dashboard').hidden=false;
   $('rank-owner').hidden=row.role!=='owner';
+  void loadDiscipline();
   void loadAttendance('state');
   void loadRanking();
 }
 function resetAttendance(){
-  attGeneration++; attBusy=false;
+  attGeneration++; attBusy=false; attState=null;
   $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
   $('duty-state').textContent='Checking…'; $('duty-state').className='value';
   $('duty-detail').textContent=''; $('attendance-status').textContent='';
@@ -206,6 +249,7 @@ function renderAttendance(data){
 }
 async function loadAttendance(action){
   if(!member||attBusy||signingOut)return;
+  if(action!=='state'&&(!daState||daState.blocked||daBusy))return;
   attBusy=true; const token=attGeneration;
   $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
   if(action!=='state')$('attendance-status').textContent='Saving…';
@@ -215,6 +259,7 @@ async function loadAttendance(action){
     if(token!==attGeneration||!member)return;
     if(error||!data||typeof data.on_duty!=='boolean'||!Array.isArray(data.history))throw Error('Attendance unavailable');
     renderAttendance(data); state=data;
+    if(action!=='state')void loadDiscipline();
     if(action==='out')void loadRanking();
     if(action!=='state'){
       $('attendance-status').textContent=data.changed?(action==='in'?'Time IN recorded.':'Time OUT recorded.'):(action==='in'?'A shift is already active.':'No active shift to end.');
@@ -229,12 +274,137 @@ async function loadAttendance(action){
     $('duty-detail').textContent=''; $('attendance-history').replaceChildren();
     $('attendance-status').textContent='Could not verify attendance. Refresh before trying again.';
     $('attendance-status').className='status error';
+    if(action!=='state')void loadDiscipline();
   }finally{
     if(token===attGeneration&&member){
       attBusy=false; $('attendance-refresh').disabled=false;
-      if(state){$('time-in').disabled=state.on_duty; $('time-out').disabled=!state.on_duty;}
+      attState=state;syncAttendanceControls();
     }
   }
+}
+function syncAttendanceControls(){
+ const allowed=member&&!attBusy&&!daBusy&&daState&&!daState.blocked&&attState;
+ $('time-in').disabled=!allowed||attState.on_duty;
+ $('time-out').disabled=!allowed||!attState.on_duty;
+}
+function daMessage(id,message,error=false){$(id).textContent=message;$(id).className='status'+(error?' error':'');}
+function daValid(data){return data&&data.discipline&&typeof data.discipline.blocked==='boolean'&&typeof data.discipline.on_duty==='boolean'&&typeof data.discipline.on_leave==='boolean'&&typeof data.discipline.warning==='boolean'&&Array.isArray(data.history)&&Array.isArray(data.absences);}
+function daLabel(d){return d.blocked?'ACCESS RESTRICTED':d.on_leave?'AUTHORIZED ABSENCE':d.warning?'INACTIVITY WARNING':d.on_duty?'ON DUTY':'IN GOOD STANDING';}
+function daClass(d){return 'value'+(d.blocked?' da-bad':d.warning?' da-warn':' active');}
+function daLog(id,rows,absence=false){
+ const el=$(id);el.replaceChildren();
+ if(!rows.length){el.textContent=absence?'No authorized absences.':'No disciplinary records.';return;}
+ for(const r of rows){
+  const card=document.createElement('div');card.className='shift';
+  const name=document.createElement('strong'),time=document.createElement('span'),reason=document.createElement('span');
+  name.textContent=absence?(r.cancelled_at?'Cancelled absence':'Authorized absence'):(r.resolved_at?'Resolved action':'Active action');
+  time.textContent=absence?r.start_day+' – '+r.end_day:formatDate(r.applied_at);
+  reason.textContent=r.reason;
+  card.append(name,time,reason);
+  if(r.resolution||r.cancellation_reason){const note=document.createElement('span');note.textContent=(absence?'Cancellation: ':'Resolution: ')+(r.resolution||r.cancellation_reason);card.append(note);}
+  el.append(card);
+ }
+}
+function daOption(id,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;$(id).append(option);}
+function clearDASelection(){
+ daSelected=null;$('da-target-info').hidden=true;$('da-target-info').textContent='';
+ $('da-target-history').replaceChildren();$('da-target-absences').replaceChildren();
+ $('da-cancel-id').replaceChildren();daOption('da-cancel-id','','Select an absence');
+}
+function resetDiscipline(){
+ daGeneration++;daBusy=false;daManageBusy=false;daState=null;daRoster=[];daToday=null;clearDASelection();
+ $('da-owner').hidden=true;$('da-refresh').disabled=true;$('da-state').textContent='Checking…';$('da-state').className='value';
+ for(const id of ['da-detail','da-status','da-roster-status','da-admin-status'])$(id).textContent='';
+ for(const id of ['da-history','da-absences','da-roster','da-target'])$(id).replaceChildren();
+ daOption('da-target','','Select a Helper');$('da-target').value='';
+ for(const id of ['da-reason','da-start','da-end'])$(id).value='';
+ daControls();
+}
+function daControls(){
+ const allowed=member?.role==='owner'&&!!daState&&!$('da-owner').hidden&&!daBusy&&!daManageBusy;
+ const target=daRoster.find(r=>r.user_id===$('da-target').value);
+ const selected=allowed&&target&&daSelected?.target===target.user_id;
+ const isHelper=selected&&target.role==='helper'&&target.member_status==='active';
+ const d=selected?daSelected.discipline:null;
+ $('da-target').disabled=!allowed;$('da-inspect').disabled=!allowed||!target;
+ $('da-reason').disabled=!selected;
+ $('da-apply').disabled=!isHelper||d.blocked||d.on_duty||d.on_leave;
+ $('da-restore').disabled=!selected||!d.blocked;
+ $('da-start').disabled=!isHelper;$('da-end').disabled=!isHelper;$('da-absence').disabled=!isHelper;
+ $('da-cancel-id').disabled=!selected;$('da-cancel').disabled=!selected||!$('da-cancel-id').value;
+}
+function renderDA(data){
+ daState=data.discipline;daToday=data.today;
+ $('da-state').textContent=daLabel(daState);$('da-state').className=daClass(daState);
+ const active=data.history.find(r=>!r.resolved_at);
+ $('da-detail').textContent=daState.blocked?'Time IN / OUT are blocked. Contact the Owner.'+(active?' Reason: '+active.reason:''):daState.warning?'Inactive for '+daState.inactive_days+' days. Please contact the Owner if you need an absence.':daState.on_leave?'Your inactivity warning is paused during authorized absence.':'No active disciplinary restriction.';
+ daLog('da-history',data.history);daLog('da-absences',data.absences,true);
+ const owner=member.role==='owner'&&data.can_manage===true;$('da-owner').hidden=!owner;
+ if(owner){
+  const prior=$('da-target').value;daRoster=Array.isArray(data.roster)?data.roster:[];
+  $('da-target').replaceChildren();daOption('da-target','','Select a Helper');
+  $('da-roster').replaceChildren();
+  for(const r of daRoster){daOption('da-target',r.user_id,r.display_name+' · '+r.role.toUpperCase()+' · '+daLabel(r.discipline));if(r.discipline.warning||r.discipline.blocked){const item=document.createElement('p');item.textContent=r.display_name+' · '+daLabel(r.discipline);$('da-roster').append(item);}}
+  $('da-roster-status').textContent=daRoster.length?daRoster.length+' staff member(s) listed.':'No Helpers registered yet.';
+  if(daRoster.some(r=>r.user_id===prior)){$('da-target').value=prior;}else{clearDASelection();$('da-target').value='';}
+  for(const id of ['da-start','da-end']){$(id).min=daToday;if(!isoDay($(id).value)||$(id).value<daToday)$(id).value=daToday;}
+ }else{daRoster=[];clearDASelection();}
+ daControls();syncAttendanceControls();
+}
+async function loadDiscipline(){
+ if(!member||signingOut||daBusy||daManageBusy)return;
+ daBusy=true;const gen=daGeneration;$('da-refresh').disabled=true;syncAttendanceControls();daControls();
+ try{
+  const {data,error}=await client.rpc('ethereal_staff_discipline_v4',{p_action:'state'});
+  if(gen!==daGeneration||!member)return;
+  if(error||!daValid(data)||!isoDay(data.today))throw Error('Unavailable');
+  renderDA(data);daMessage('da-status','');
+ }catch{
+  if(gen!==daGeneration||!member)return;
+  daState=null;daRoster=[];clearDASelection();$('da-owner').hidden=true;
+  $('da-state').textContent='STATUS UNAVAILABLE';$('da-state').className='value da-warn';
+  $('da-detail').textContent='';$('da-history').replaceChildren();$('da-absences').replaceChildren();
+  daMessage('da-status','Unable to verify attendance access. Please refresh.',true);
+ }finally{if(gen===daGeneration&&member){daBusy=false;$('da-refresh').disabled=false;daControls();syncAttendanceControls();}}
+}
+function renderDASelection(data){
+ daSelected=data;$('da-target-info').hidden=false;
+ $('da-target-info').textContent=daLabel(data.discipline)+' · '+data.discipline.inactive_days+' inactive day(s)';
+ daLog('da-target-history',data.history);daLog('da-target-absences',data.absences,true);
+ $('da-cancel-id').replaceChildren();daOption('da-cancel-id','','Select an absence');
+ for(const a of data.absences)if(!a.cancelled_at&&a.end_day>=daToday)daOption('da-cancel-id',a.id,a.start_day+' – '+a.end_day);
+ $('da-cancel-id').value='';
+}
+async function daManage(action){
+ if(member?.role!=='owner'||!daState||$('da-owner').hidden||daBusy||daManageBusy)return;
+ const target=daRoster.find(r=>r.user_id===$('da-target').value);
+ if(!target)return;
+ const reason=$('da-reason').value.trim(),start=$('da-start').value,end=$('da-end').value,record=$('da-cancel-id').value;
+ if(action!=='inspect'){
+   if(daSelected?.target!==target.user_id)return;
+   if(reason.length<3||reason.length>500){daMessage('da-admin-status','Enter a reason (3–500 characters).',true);return;}
+   if(action==='absence'&&(!isoDay(start)||!isoDay(end)||start<daToday||end<start)){daMessage('da-admin-status','Select valid absence dates.',true);return;}
+   if(action==='cancel_absence'&&!record)return;
+   const labels={apply:'Apply disciplinary action to ',resolve:'Restore attendance access for ',absence:'Authorize absence for ',cancel_absence:'Cancel the selected absence for '};
+   if(!window.confirm(labels[action]+target.display_name+'?'))return;
+ }
+ daManageBusy=true;const gen=daGeneration;daControls();
+ daMessage('da-admin-status',action==='inspect'?'Loading member…':'Saving…');
+ let updated=false;
+ try{
+  const {data,error}=await client.rpc('ethereal_staff_discipline_v4',{p_action:action,p_target:target.user_id,p_reason:action==='inspect'?null:reason,p_start:action==='absence'?start:null,p_end:action==='absence'?end:null,p_record:action==='cancel_absence'?record:null});
+  if(gen!==daGeneration||member?.role!=='owner')return;
+  if(error||!daValid(data)||data.target!==target.user_id)throw Error(error?.message||'Unable to verify');
+  renderDASelection(data);daMessage('da-admin-status',action==='inspect'?'':'Saved successfully.');
+  if(action!=='inspect'){$('da-reason').value='';updated=true;}
+ }catch(e){
+  if(gen!==daGeneration||member?.role!=='owner')return;
+  clearDASelection();
+  const known=['Helper must finish the active shift first','Helper is on an authorized absence','Disciplinary action already active','No active disciplinary action','Only active Helpers are eligible','Invalid absence dates','Overlapping authorized absence','No cancellable absence found'];
+  daMessage('da-admin-status',known.includes(e.message)?e.message:'Could not verify the action. View member again before retrying.',true);
+ }finally{
+  if(gen===daGeneration&&member){daManageBusy=false;daControls();if(updated)void loadDiscipline();}
+ }
 }
 function rankMessage(id,message,error=false){
   $(id).textContent=message; $(id).className='status rank-status'+(error?' error':'');
@@ -412,7 +582,11 @@ async function init() {
  });
  $('time-in').addEventListener('click',()=>loadAttendance('in'));
  $('time-out').addEventListener('click',()=>loadAttendance('out'));
- $('attendance-refresh').addEventListener('click',()=>loadAttendance('state'));
+ $('attendance-refresh').addEventListener('click',()=>{void loadDiscipline();void loadAttendance('state');});
+ $('da-refresh').addEventListener('click',()=>loadDiscipline());
+ $('da-target').addEventListener('change',()=>{clearDASelection();$('da-reason').value='';daMessage('da-admin-status','');daControls();});
+ $('da-cancel-id').addEventListener('change',()=>daControls());
+ for(const [id,action] of [['da-inspect','inspect'],['da-apply','apply'],['da-restore','resolve'],['da-absence','absence'],['da-cancel','cancel_absence']])$(id).addEventListener('click',()=>daManage(action));
  $('rank-refresh').addEventListener('click',()=>loadRanking());
  $('rank-daily').addEventListener('click',()=>{rankPeriod='daily';renderRankPeriod();});
  $('rank-weekly').addEventListener('click',()=>{rankPeriod='weekly';renderRankPeriod();});
