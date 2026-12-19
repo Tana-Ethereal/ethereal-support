@@ -194,6 +194,13 @@ body.ea-light #ea-inbox .ea-inbox-orbit{color:#3982ad;}
 @keyframes eaInboxPulse{0%,100%{box-shadow:0 0 0 3px #7ccbff12,0 0 8px #7ccbff22;}50%{box-shadow:0 0 0 5px #7ccbff24,0 0 15px #7ccbff44;}}
 @media(prefers-reduced-motion:reduce){#ea-header-tools>#ea-inbox,#ea-inbox .orbit-run{animation:none!important;}}
 </style>
+<style id="ea-final-profile-colors">
+#role[data-role="owner"]{color:#9933ff}
+#role[data-role="moderator"]{color:#c27c0e}
+#role[data-role="helper"]{color:#87ceeb}
+#profile-bio-save,#profile-avatar-save,#profile-password-save,#v74-country-form button{background:#7ccbff;color:#081923;border-color:#38bdf8}
+body.ea-light :is(#profile-bio-save,#profile-avatar-save,#profile-password-save,#v74-country-form button){background:#b9dced;color:#16374b;border-color:#85b4cf}
+</style>
 </head>
 <body><dialog id="ea-da-dialog"><h2>Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p>You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden role="status" aria-live="polite"><canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas><div class="ea-gate"><div class="ea-title">ETHEREAL AQ</div><div class="ea-ref" aria-hidden="true">ETHEREAL AQ</div><div class="ea-sub">SUPPORT TEAM</div><div class="ea-track"><i id="ea-fill"></i></div><div class="ea-meta"><span id="ea-msg">Connecting</span><b id="ea-pct">0%</b></div></div></div>
 <header>
@@ -366,7 +373,7 @@ function showMember(row) {
   v7Navigate(v7Page);
   $('display-name').textContent=row.display_name;
   $('welcome').textContent='Welcome, '+row.display_name+'.';
-  $('role').textContent=row.role.toUpperCase();
+  $('role').textContent=row.role.toUpperCase(); $('role').dataset.role=row.role;
   $('member-status').textContent='ACTIVE';
   $('dash-status').textContent='';
   $('login').hidden=true; $('dashboard').hidden=false;
