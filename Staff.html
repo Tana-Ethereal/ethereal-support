@@ -81,11 +81,29 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 .da-log{display:grid;gap:12px;overflow-wrap:anywhere}
 .da-log .shift{padding:9px 0}
 .da-admin button{width:100%;min-width:0;max-width:100%}
+
+/* Staff management, contained within the existing Ethereal visual system. */
+.staff-section{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
+.staff-section>* ,.staff-section form>* ,.staff-section label{min-width:0;max-width:100%}
+.staff-section form{margin:0;gap:12px}
+.staff-section label{grid-template-columns:minmax(0,1fr)}
+.staff-section select{width:100%;min-width:0;background:#17151b;border:1px solid #504653;border-radius:10px;color:var(--text);padding:12px;font:inherit}
+.staff-list{display:grid;gap:8px}
+.staff-row{padding:12px;border:1px solid var(--line);background:#1b181f;border-radius:10px;display:grid;gap:6px;overflow-wrap:anywhere}
+.staff-row strong{color:var(--gold)}
+.staff-row span{font-size:13px;color:var(--muted)}
+.staff-row .staff-active{color:var(--green)}
+.staff-row .staff-suspended{color:#ffb1b1}
+.staff-section details{border-top:1px solid var(--line);padding-top:14px}
+.staff-section summary{font-weight:700;color:var(--gold);cursor:pointer}
+.staff-section details[open] summary{margin-bottom:14px}
+.staff-section .status{margin:0}
+.staff-section input,.staff-section select{font-size:16px}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V4</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V5</div></div></div>
 <span class="tag">Staff access</span>
 </header>
 <main>
@@ -107,6 +125,35 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <div class="card tile"><h2>My profile</h2><div class="value" id="display-name"></div><div id="role" class="value role"></div></div>
 <div class="card tile"><h2>Membership</h2><div class="value active" id="member-status"></div><p>Verified by the staff database.</p></div>
 </div>
+<section id="staff-management" class="card staff-section" hidden aria-labelledby="staff-title">
+<div class="att-summary"><h2 id="staff-title">Staff Members</h2><button id="staff-refresh" class="secondary" disabled>Refresh</button></div>
+<p id="staff-count"></p>
+<div id="staff-list" class="staff-list"></div>
+<p id="staff-status" class="status" role="status" aria-live="polite"></p>
+<details id="staff-create-details">
+<summary>Create staff account</summary>
+<form id="staff-create-form">
+<label>Display name <input id="staff-create-name" maxlength="60" required disabled></label>
+<label>Username <input id="staff-create-username" autocomplete="off" autocapitalize="none" spellcheck="false" pattern="[A-Za-z0-9_]{3,32}" minlength="3" maxlength="32" required disabled></label>
+<label>Role <select id="staff-create-role" disabled><option value="helper">Helper</option><option value="moderator">Moderator</option></select></label>
+<label>Initial password <input id="staff-create-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required disabled></label>
+<p>Use a strong, unique password of 12–72 bytes. Share it privately with the staff member. Email password recovery is not available.</p>
+<button id="staff-create-submit" type="submit" disabled>Create account</button>
+</form>
+</details>
+<details id="staff-edit-details">
+<summary>Manage staff access</summary>
+<form id="staff-edit-form">
+<label>Staff member <select id="staff-target" disabled><option value="">Select staff member</option></select></label>
+<p id="staff-edit-info"></p>
+<label>Display name <input id="staff-edit-name" maxlength="60" required disabled></label>
+<label>Role <select id="staff-edit-role" disabled><option value="helper">Helper</option><option value="moderator">Moderator</option></select></label>
+<label>Membership <select id="staff-edit-status" disabled><option value="active">Active</option><option value="suspended">Suspended</option></select></label>
+<button id="staff-save" type="submit" disabled>Save member changes</button>
+</form>
+</details>
+<details id="staff-audit-details"><summary>Member activity log</summary><div id="staff-audit" class="staff-list"></div></details>
+</section>
 <section class="card da-section" aria-labelledby="da-title">
 <div class="att-summary"><h2 id="da-title">Disciplinary Action</h2><button id="da-refresh" class="secondary" disabled>Refresh</button></div>
 <div class="da-summary"><div id="da-state" class="value" aria-live="polite">Checking…</div><p id="da-detail"></p></div>
@@ -187,6 +234,7 @@ let lastActivity = Date.now();
 let attGeneration=0, attBusy=false, attState=null;
 let daGeneration=0,daBusy=false,daManageBusy=false,daState=null,daRoster=[],daSelected=null,daToday=null;
 let rankGeneration=0, rankBusy=false, awardBusy=false, rankData=null, rankPeriod='daily', awardPreview=null;
+let staffGeneration=0,staffBusy=false,staffData=null;
 const IDLE = 3*60*60*1000;
 $('toggle-password').addEventListener('click',()=>{
  const show=$('password').type==='password';
@@ -199,11 +247,11 @@ function notice(message, error=false) {
   $('notice').className='status'+(error?' error':'');
 }
 function hideDashboard() {
-  member=null; resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
+  member=null; resetStaff(); resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
   for(const id of ['display-name','role','member-status','welcome','dash-status']) $(id).textContent='';
 }
 function showMember(row) {
-  if(member&&member.role!==row.role){resetRanking();resetDiscipline();resetAttendance();}
+  if(member&&member.role!==row.role){resetStaff();resetRanking();resetDiscipline();resetAttendance();}
   member=row;
   $('display-name').textContent=row.display_name;
   $('welcome').textContent='Welcome, '+row.display_name+'.';
@@ -212,6 +260,7 @@ function showMember(row) {
   $('dash-status').textContent='';
   $('login').hidden=true; $('dashboard').hidden=false;
   $('rank-owner').hidden=row.role!=='owner';
+  if(row.role==='owner'){ $('staff-management').hidden=false; if(!staffData&&!staffBusy)void loadStaff(); } else resetStaff();
   void loadDiscipline();
   void loadAttendance('state');
   void loadRanking();
@@ -517,6 +566,131 @@ async function awardAction(action){
     if(token===rankGeneration&&member){awardBusy=false;syncAwardControls();$('rank-refresh').disabled=false;if(refresh)void loadRanking();}
   }
 }
+
+function staffNotice(message='',error=false){
+ const el=$('staff-status');el.textContent=message;el.className='status'+(error?' error':message?' ok':'');
+}
+function staffOwner(){return member?.role==='owner'&&!signingOut;}
+function staffOption(value,label){const o=document.createElement('option');o.value=value;o.textContent=label;$('staff-target').append(o);}
+function staffSelected(){return staffData?.members.find(m=>m.user_id===$('staff-target').value&&m.role!=='owner');}
+function staffControls(){
+ const ready=staffOwner()&&staffData?.can_manage===true&&!staffBusy;
+ $('staff-refresh').disabled=!staffOwner()||staffBusy;
+ for(const id of ['staff-create-name','staff-create-username','staff-create-role','staff-create-password','staff-create-submit','staff-target'])$(id).disabled=!ready;
+ const selected=staffSelected(),editable=ready&&!!selected&&['active','suspended'].includes(selected.status);
+ $('staff-edit-name').disabled=!editable;
+ $('staff-edit-role').disabled=!editable||selected.on_duty;
+ $('staff-edit-status').disabled=!editable||selected.on_duty;
+ $('staff-save').disabled=!editable;
+}
+function staffSelect(){
+ const m=staffSelected();
+ $('staff-edit-name').value=m?.display_name||'';
+ $('staff-edit-role').value=m?.role||'helper';
+ $('staff-edit-status').value=m?.status||'active';
+ $('staff-edit-info').textContent=m?(m.on_duty?'On duty. Role and membership changes are locked until Time OUT.':'Username: '+(m.username||'Not assigned')):'';
+ staffControls();
+}
+function resetStaff(){
+ staffGeneration++;staffBusy=false;staffData=null;
+ $('staff-management').hidden=true;
+ for(const id of ['staff-count','staff-list','staff-audit','staff-target'])$(id).replaceChildren();
+ staffOption('','Select staff member');$('staff-target').value='';
+ for(const id of ['staff-create-name','staff-create-username','staff-create-password'])$(id).value='';
+ $('staff-create-role').value='helper';
+ for(const id of ['staff-create-details','staff-edit-details','staff-audit-details'])$(id).open=false;
+ staffNotice();staffSelect();
+}
+function staffValid(data){
+ return data?.can_manage===true&&Array.isArray(data.members)&&Array.isArray(data.audit)&&data.members.every(m=>m&&typeof m.user_id==='string'&&typeof m.display_name==='string'&&roles.has(m.role)&&typeof m.status==='string'&&typeof m.on_duty==='boolean');
+}
+function staffCard(title,lines,status){
+ const card=document.createElement('div');card.className='staff-row';
+ const strong=document.createElement('strong');strong.textContent=title;card.append(strong);
+ for(const line of lines){const span=document.createElement('span');span.textContent=line;card.append(span);}
+ if(status){const span=document.createElement('span');span.textContent=status.toUpperCase();span.className=status==='active'?'staff-active':'staff-suspended';card.append(span);}
+ return card;
+}
+function renderStaff(data){
+ if(!staffValid(data))throw Error('Invalid staff response');
+ const prior=$('staff-target').value;staffData=data;
+ $('staff-count').textContent=data.members.length+' staff member(s) · '+data.members.filter(m=>m.status==='active').length+' active';
+ $('staff-list').replaceChildren();$('staff-target').replaceChildren();staffOption('','Select staff member');
+ for(const m of data.members){
+  $('staff-list').append(staffCard(m.display_name,[m.role.toUpperCase()+' · '+(m.username?'@'+m.username:'No username'),m.on_duty?'ON DUTY':'OFF DUTY'],m.status));
+  if(m.role!=='owner')staffOption(m.user_id,m.display_name+' · '+m.role.toUpperCase());
+ }
+ if(data.members.some(m=>m.user_id===prior&&m.role!=='owner'))$('staff-target').value=prior;
+ else $('staff-target').value='';
+ staffSelect();
+ $('staff-audit').replaceChildren();
+ if(!data.audit.length)$('staff-audit').textContent='No member activity recorded yet.';
+ for(const a of data.audit){
+  const after=a.after_data||{},before=a.before_data||{};
+  const changes=a.action==='create'?['Account created · '+String(after.role||'').toUpperCase()]:['Display name: '+(before.display_name||'—')+' → '+(after.display_name||'—'),'Role: '+(before.role||'—')+' → '+(after.role||'—'),'Membership: '+(before.status||'—')+' → '+(after.status||'—')];
+  $('staff-audit').append(staffCard(after.display_name||'Staff member',[formatDate(a.recorded_at),...changes]));
+ }
+ staffControls();
+}
+async function loadStaff(){
+ if(!staffOwner()||staffBusy)return;
+ staffBusy=true;const gen=staffGeneration;staffControls();staffNotice('Loading staff…');
+ try{
+  const {data,error}=await client.rpc('ethereal_staff_members_v5',{p_action:'state'});
+  if(gen!==staffGeneration||!staffOwner())return;
+  if(error)throw error;renderStaff(data);staffNotice();
+ }catch{
+  if(gen!==staffGeneration||!staffOwner())return;
+  staffData=null;
+  $('staff-list').replaceChildren();$('staff-audit').replaceChildren();$('staff-count').textContent='';
+  $('staff-target').replaceChildren();staffOption('','Select staff member');$('staff-target').value='';
+  $('staff-create-password').value='';staffSelect();
+  staffNotice('Unable to verify staff management access. Refresh to try again.',true);
+ }finally{if(gen===staffGeneration&&staffOwner()){staffBusy=false;staffControls();}}
+}
+async function staffCreate(e){
+ e.preventDefault();
+ if(!staffOwner()||staffBusy||staffData?.can_manage!==true)return;
+ const username=$('staff-create-username').value.trim().toLowerCase(),display_name=$('staff-create-name').value.trim(),role=$('staff-create-role').value,password=$('staff-create-password').value;
+ if(!/^[a-z0-9_]{3,32}$/.test(username)||!display_name||display_name.length>60||!['helper','moderator'].includes(role)||password.length<12||new TextEncoder().encode(password).length>72){staffNotice('Check the account details and password requirements.',true);return;}
+ if(staffData.members.some(m=>m.username===username)){staffNotice('Username already exists.',true);return;}
+ if(!window.confirm('Create '+role+' account @'+username+'?'))return;
+ staffBusy=true;const gen=staffGeneration;staffControls();$('staff-create-password').value='';staffNotice('Creating account…');
+ let refresh=false,message='',isError=false;
+ try{
+  const {data,error}=await client.auth.getSession();
+  if(gen!==staffGeneration||!staffOwner())return;
+  const access=data?.session?.access_token;
+  if(error||!access)throw Error('Session not available');
+  const result=await fetch(CONFIG.url+'/functions/v1/staff-create-member-v5',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.key,Authorization:'Bearer '+access},body:JSON.stringify({username,display_name,role,password}),cache:'no-store',credentials:'omit',redirect:'error'});
+  const body=await result.json().catch(()=>null);
+  if(gen!==staffGeneration||!staffOwner())return;
+  if(!result.ok){message=typeof body?.error==='string'?body.error:'Account creation could not be verified. Review Users before retrying.';isError=true;refresh=true;}
+  else if(result.status!==201||body?.member?.username!==username||body.member.role!==role||body.member.status!=='active'){message='Registration result uncertain. Review the staff list before retrying.';isError=true;refresh=true;}
+  else{message='Staff account created: @'+username;$('staff-create-name').value='';$('staff-create-username').value='';$('staff-create-details').open=false;refresh=true;}
+ }catch{message='Could not confirm account creation. Review staff and Auth Users before retrying.';isError=true;refresh=true;}
+ finally{
+  if(gen===staffGeneration&&staffOwner()){staffBusy=false;staffControls();if(refresh){await loadStaff();if(gen!==staffGeneration||!staffOwner())return;if(!staffData){message+=' Staff list could not be refreshed.';isError=true;}void loadDiscipline();}staffNotice(message,isError);}
+ }
+}
+async function staffUpdate(e){
+ e.preventDefault();const selected=staffSelected();
+ if(!staffOwner()||staffBusy||!selected||!['active','suspended'].includes(selected.status))return;
+ const name=$('staff-edit-name').value.trim(),role=$('staff-edit-role').value,status=$('staff-edit-status').value;
+ if(!name||name.length>60||!['helper','moderator'].includes(role)||!['active','suspended'].includes(status))return;
+ if(selected.on_duty&&(selected.role!==role||selected.status!==status)){staffNotice('The member must finish the active shift first.',true);return;}
+ if(!window.confirm('Save changes for '+selected.display_name+'?'))return;
+ staffBusy=true;const gen=staffGeneration;staffControls();staffNotice('Saving changes…');
+ try{
+  const {data,error}=await client.rpc('ethereal_staff_members_v5',{p_action:'update',p_target:selected.user_id,p_display_name:name,p_role:role,p_status:status});
+  if(gen!==staffGeneration||!staffOwner())return;
+  if(error)throw error;renderStaff(data);staffNotice('Member changes saved.');void loadDiscipline();void loadRanking();
+ }catch(error){
+  if(gen!==staffGeneration||!staffOwner())return;
+  staffNotice(error?.message==='Member must finish the active shift first'?'The member must finish the active shift first. Refresh the staff list.':'Changes could not be confirmed. Refresh the list before retrying.',true);
+ }finally{if(gen===staffGeneration&&staffOwner()){staffBusy=false;staffControls();}}
+}
+
 async function logout(message='Signed out.', error=false) {
   if(signingOut)return;
   signingOut=true; generation++; hideDashboard(); $('signin').disabled=true;
@@ -593,6 +767,10 @@ async function init() {
  $('award-date').addEventListener('change',()=>{clearPreview();syncAwardControls();});
  $('award-preview').addEventListener('click',()=>awardAction('preview'));
  $('award-confirm').addEventListener('click',()=>awardAction('award'));
+ $('staff-refresh').addEventListener('click',loadStaff);
+ $('staff-target').addEventListener('change',staffSelect);
+ $('staff-create-form').addEventListener('submit',staffCreate);
+ $('staff-edit-form').addEventListener('submit',staffUpdate);
  $('logout').addEventListener('click',()=>logout());
  $('refresh').addEventListener('click',()=>checkAccess());
  for(const e of ['pointerdown','keydown','touchstart','scroll'])window.addEventListener(e,()=>{
