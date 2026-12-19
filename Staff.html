@@ -1015,5 +1015,17 @@ $('ea-exit').onclick=()=>$('logout').click();$('ea-theme').onclick=()=>{const li
 
 init();
 </script>
+<style>
+button, [role="button"], input[type="button"], input[type="submit"] { -webkit-tap-highlight-color: transparent; transition: scale 120ms ease; }
+button:not(:disabled):active, [role="button"]:not([aria-disabled="true"]):active, input[type="button"]:not(:disabled):active, input[type="submit"]:not(:disabled):active { scale: .96; }
+@media (prefers-reduced-motion: reduce) { button, [role="button"], input[type="button"], input[type="submit"] { transition: none; scale: 1 !important; } }
+</style>
+<script>
+document.addEventListener('click', function(event) {
+ const control = event.target instanceof Element && event.target.closest('button,[role="button"],input[type="button"],input[type="submit"]');
+ if (!event.isTrusted || !control || control.matches(':disabled,[aria-disabled="true"]')) return;
+ if (typeof navigator.vibrate === 'function' && !matchMedia('(prefers-reduced-motion: reduce)').matches) { try { navigator.vibrate(12); } catch (_) {} }
+}, {capture:true, passive:true});
+</script>
 </body>
 </html>
