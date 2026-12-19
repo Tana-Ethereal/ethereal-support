@@ -109,11 +109,13 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 .v7-overview{display:grid;gap:12px;margin-bottom:16px}.v7-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.v7-metric{padding:12px;background:#17151b;border:1px solid var(--line);border-radius:9px;min-width:0}.v7-metric strong{display:block;color:var(--gold);font-size:19px;overflow-wrap:anywhere}.v7-metric span{font-size:12px;color:var(--muted)}
 #dashboard .card{padding:18px;border-radius:12px}#dashboard .hero{margin-bottom:12px;align-items:center}#dashboard .hero h1{font-size:30px}#dashboard .actions button{font-size:13px;min-height:40px;padding:8px 12px}#dashboard .tiles .value{font-size:20px}#dashboard .tiles{gap:10px}#dashboard .tile{gap:8px}#dashboard .profile-avatar{width:64px;height:64px;object-fit:cover;border-radius:50%}#dashboard [data-v7-hidden]{display:none!important}
 @media(max-width:580px){#dashboard .hero{display:flex;flex-wrap:wrap}#dashboard .card{padding:14px}#dashboard .tiles{grid-template-columns:1fr}main{padding:18px 12px}.v7-metric{padding:8px}.v7-metric strong{font-size:16px}}
+
+.v71{margin-top:12px;display:grid;gap:10px;min-width:0}.v71-bar{height:8px;background:#39313c;border-radius:8px;overflow:hidden}.v71-bar span{display:block;height:100%;background:var(--gold)}.v71-podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.v71-podium>div{padding:8px;border:1px solid var(--line);border-radius:8px;text-align:center;overflow-wrap:anywhere}.v71-podium strong{color:var(--gold)}#v71-loading{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-content:center;text-align:center;gap:12px}#v71-loading strong{color:var(--gold);font:700 28px Georgia,serif}.v71-person{display:flex;align-items:center;gap:10px}.v71-person img{width:40px;height:40px;border-radius:50%;object-fit:cover}.v71-person p{font-size:13px}
 </style>
 </head>
-<body>
+<body><div id="v71-loading" hidden role="status"><strong>ETHEREAL AQ</strong><span>STAFF TEAM</span><p>Verifying staff access…</p></div>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">STAFF TEAM · V7</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">STAFF TEAM · V7.1</div></div></div>
 <span class="tag">Staff access</span>
 </header>
 <main>
@@ -133,6 +135,10 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <div class="hero"><div><h1 id="dashboard-title">Dashboard</h1><p id="welcome"></p></div><div class="actions"><button id="refresh" class="secondary">Refresh access</button><button id="logout">Sign out</button></div></div>
 <nav class="v7-nav" aria-label="Staff navigation" role="tablist"><button type="button" role="tab" data-v7-tab="home" aria-selected="true">Dashboard</button><button type="button" role="tab" data-v7-tab="attendance" aria-selected="false">Attendance</button><button type="button" role="tab" data-v7-tab="rank" aria-selected="false">Rankings</button><button type="button" role="tab" data-v7-tab="discipline" aria-selected="false">Disciplinary Action</button><button type="button" role="tab" data-v7-tab="staff" aria-selected="false" hidden>Staff Members</button><button type="button" role="tab" data-v7-tab="account" aria-selected="false">Account Settings</button></nav>
 <section class="card v7-overview" data-v7-page="home"><h2>Staff Overview</h2><p>Review your membership, duty status and earned rewards.</p><div class="v7-metrics"><div class="v7-metric"><strong id="v7-duty">—</strong><span>Duty status</span></div><div class="v7-metric"><strong id="v7-tokens">—</strong><span>My tokens</span></div><div class="v7-metric"><strong id="v7-members">—</strong><span>Active staff (Owner)</span></div></div></section>
+<section class="card v71" data-v7-page="home"><h2>Staff Team Rating</h2><p>Completed eligible Helper shifts · weekly</p><div id="v71-chart"></div></section>
+<section class="card v71" data-v7-page="home"><h2>Countries</h2><p>Country information is not available from the current staff database.</p></section>
+<section class="card v71" data-v7-page="home"><h2>Staff Team</h2><div id="v71-team"></div></section>
+<section class="card v71" data-v7-page="home"><h2>Staff Logs</h2><p>Recent personal attendance records.</p><div id="v71-logs"></div></section>
 <div class="tiles" data-v7-page="home account">
 <div class="card tile"><h2>My profile</h2><img id="profile-avatar" class="profile-avatar" alt="Profile photo" hidden><p id="profile-username"></p><div class="value" id="display-name"></div><div id="role" class="value role"></div><p id="profile-bio-display" style="white-space:pre-wrap;overflow-wrap:anywhere" hidden></p></div>
 <div class="card tile"><h2>Membership</h2><div class="value active" id="member-status"></div><p>Verified by the staff database.</p></div>
@@ -201,7 +207,7 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 </section>
 <section class="card attendance" data-v7-page="attendance" aria-labelledby="attendance-title">
 <div class="att-summary"><h2 id="attendance-title">Attendance</h2><button id="attendance-refresh" class="secondary" disabled>Refresh</button></div>
-<div id="duty-state" class="value" aria-live="polite">Checking…</div>
+<div id="v71-clock" class="value" aria-label="Elapsed shift time">—</div><div id="duty-state" class="value" aria-live="polite">Checking…</div>
 <p id="duty-detail"></p>
 <div class="att-buttons"><button id="time-in" disabled>Time IN</button><button id="time-out" disabled>Time OUT</button></div>
 <p id="attendance-status" class="status" role="status"></p>
@@ -214,7 +220,7 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <div class="att-summary"><h2 id="ranking-title">Helper Rankings</h2><button id="rank-refresh" class="secondary" disabled>Refresh</button></div>
 <div class="rank-tabs"><button id="rank-daily" class="secondary" aria-pressed="true">Daily</button><button id="rank-weekly" class="secondary" aria-pressed="false">Weekly</button></div>
 <p id="rank-period"></p>
-<div id="rank-list" class="rank-list"></div>
+<div id="v71-podium" class="v71-podium"></div><div id="rank-list" class="rank-list"></div>
 <p id="rank-status" class="status rank-status" role="status"></p>
 <p>Completed eligible Helper shifts only. Calendar: São Paulo (BRT).</p>
 </section>
@@ -734,7 +740,7 @@ async function logout(message='Signed out.', error=false) {
 }
 async function checkAccess() {
   if(checking||signingOut)return;
-  checking=true; const token=++generation;
+  checking=true; const token=++generation; if(!member)$('v71-loading').hidden=false;
   try {
     const {data: authData,error: authError}=await client.auth.getUser();
     if(token!==generation)return;
@@ -748,7 +754,7 @@ async function checkAccess() {
     }
     showMember(row);
   } catch { if(token===generation)await logout('Connection unavailable. Staff access could not be verified.',true); }
-  finally { checking=false; }
+  finally { checking=false; $('v71-loading').hidden=true; }
 }
 function configured() {
   try {
@@ -841,6 +847,23 @@ for(const b of document.querySelectorAll('[data-v7-tab]'))b.addEventListener('cl
 const v7Observer=new MutationObserver(v7Overview);
 for(const id of ['duty-state','my-tokens','staff-count'])v7Observer.observe($(id),{childList:true,subtree:true,characterData:true});
 
+function v71Update(){
+ const clock=$('v71-clock');const start=Date.parse(attState?.active_since||'');clock.textContent=member&&attState?.on_duty&&Number.isFinite(start)?duration((Date.now()-start)/1000):'—';
+}
+function v71Render(){
+ const chart=$('v71-chart'),pod=$('v71-podium'),team=$('v71-team'),logs=$('v71-logs');for(const el of [chart,pod,team,logs])el.replaceChildren();if(!member)return;
+ const weekly=rankData?.weekly||[],max=Math.max(1,...weekly.map(r=>Number(r.seconds)||0));
+ if(!weekly.length)chart.textContent='No eligible weekly shifts available.';
+ for(const r of weekly){const label=document.createElement('p');label.textContent=r.display_name+' · '+duration(r.seconds);const bar=document.createElement('div');bar.className='v71-bar';const fill=document.createElement('span');fill.style.width=Math.max(0,Math.min(100,Number(r.seconds)/max*100))+'%';bar.append(fill);chart.append(label,bar);}
+ for(const r of (rankData?.[rankPeriod]||[]).slice(0,3)){const cell=document.createElement('div'),title=document.createElement('strong'),name=document.createElement('p');title.textContent='#'+r.place;name.textContent=r.display_name+' · '+duration(r.seconds);cell.append(title,name);pod.append(cell);}
+ const roster=member.role==='owner'&&staffData?staffData.members:[{display_name:member.display_name,role:member.role,on_duty:attState?.on_duty,status:member.status}];
+ for(const m of roster){const row=document.createElement('div');row.className='shift v71-person';const self=m.user_id?m.user_id===member.user_id:m.display_name===member.display_name&&m.role===member.role;if(self&&!$('profile-avatar').hidden){const img=document.createElement('img');img.src=$('profile-avatar').src;img.alt='Profile photo';row.append(img);}const info=document.createElement('div'),name=document.createElement('strong'),status=document.createElement('p');name.textContent=m.display_name;status.textContent=m.role.toUpperCase()+' · '+(typeof m.on_duty==='boolean'?(m.on_duty?'ON DUTY':'OFF DUTY'):'DUTY UNKNOWN');info.append(name,status);row.append(info);team.append(row);}
+ if(member.role!=='owner'){const p=document.createElement('p');p.textContent='Only your own profile is available with current permissions.';team.append(p);}
+ for(const r of (attState?.history||[]).slice(0,5)){const p=document.createElement('p');p.textContent='Time IN: '+formatDate(r.time_in)+(r.time_out?' · Time OUT: '+formatDate(r.time_out):' · Active shift');logs.append(p);}if(!logs.childNodes.length)logs.textContent='No attendance records available.';
+ v71Update();
+}
+const v71Observer=new MutationObserver(v71Render);for(const id of ['rank-list','attendance-history','staff-list','profile-avatar','display-name'])v71Observer.observe($(id),{childList:true,subtree:true,characterData:true,attributes:true});
+setInterval(v71Update,1000);
 init();
 </script>
 </body>
