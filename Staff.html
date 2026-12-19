@@ -99,11 +99,13 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 .staff-section details[open] summary{margin-bottom:14px}
 .staff-section .status{margin:0}
 .staff-section input,.staff-section select{font-size:16px}
+
+.profile-v6{margin-top:16px;display:grid;gap:14px;min-width:0}.profile-v6 form{margin:0}.profile-v6 textarea{width:100%;background:#17151b;color:var(--text);border:1px solid #504653;border-radius:10px;padding:12px;font:inherit;resize:vertical}.profile-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--gold)}.profile-v6 summary{color:var(--gold);font-weight:700;cursor:pointer}.profile-v6 details[open] summary{margin-bottom:12px}.profile-v6 input{min-width:0}.profile-v6 .status{margin:0}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V5</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V6</div></div></div>
 <span class="tag">Staff access</span>
 </header>
 <main>
@@ -122,9 +124,15 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <section id="dashboard" hidden aria-labelledby="dashboard-title">
 <div class="hero"><div><h1 id="dashboard-title">Dashboard</h1><p id="welcome"></p></div><div class="actions"><button id="refresh" class="secondary">Refresh access</button><button id="logout">Sign out</button></div></div>
 <div class="tiles">
-<div class="card tile"><h2>My profile</h2><div class="value" id="display-name"></div><div id="role" class="value role"></div></div>
+<div class="card tile"><h2>My profile</h2><img id="profile-avatar" class="profile-avatar" alt="Profile photo" hidden><p id="profile-username"></p><div class="value" id="display-name"></div><div id="role" class="value role"></div></div>
 <div class="card tile"><h2>Membership</h2><div class="value active" id="member-status"></div><p>Verified by the staff database.</p></div>
 </div>
+<section class="card profile-v6" aria-labelledby="profile-settings-title">
+<div class="att-summary"><h2 id="profile-settings-title">Account Settings</h2><button id="profile-refresh" class="secondary" disabled>Refresh</button></div>
+<details><summary>Edit profile</summary><form id="profile-bio-form"><label>Biography <textarea id="profile-bio" maxlength="160" rows="3" disabled></textarea></label><button id="profile-bio-save" disabled>Save biography</button></form>
+<form id="profile-avatar-form"><label>Profile photo <input id="profile-file" type="file" accept="image/jpeg,image/png,image/webp" disabled></label><p>JPEG, PNG or WebP. Resized automatically.</p><button id="profile-avatar-save" disabled>Save photo</button><button type="button" id="profile-avatar-remove" class="secondary" disabled>Remove photo</button></form></details>
+<details><summary>Change password</summary><form id="profile-password-form"><label>New password <input id="profile-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required disabled></label><label>Confirm new password <input id="profile-confirm" type="password" autocomplete="new-password" required disabled></label><button id="profile-password-save" disabled>Change password</button></form></details>
+<p id="profile-status" class="status" role="status" aria-live="polite"></p></section>
 <section id="staff-management" class="card staff-section" hidden aria-labelledby="staff-title">
 <div class="att-summary"><h2 id="staff-title">Staff Members</h2><button id="staff-refresh" class="secondary" disabled>Refresh</button></div>
 <p id="staff-count"></p>
@@ -247,7 +255,7 @@ function notice(message, error=false) {
   $('notice').className='status'+(error?' error':'');
 }
 function hideDashboard() {
-  member=null; resetStaff(); resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
+  member=null; resetProfile(); resetStaff(); resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
   for(const id of ['display-name','role','member-status','welcome','dash-status']) $(id).textContent='';
 }
 function showMember(row) {
@@ -691,6 +699,17 @@ async function staffUpdate(e){
  }finally{if(gen===staffGeneration&&staffOwner()){staffBusy=false;staffControls();}}
 }
 
+
+let profileGen=0,profileBusy=false,profileReady=false;
+const profileIds=['profile-bio','profile-bio-save','profile-file','profile-avatar-save','profile-avatar-remove','profile-password','profile-confirm','profile-password-save'];
+function profileNotice(message='',error=false){$('profile-status').textContent=message;$('profile-status').className='status'+(error?' error':'');}
+function profileControls(){for(const id of profileIds)$(id).disabled=!member||profileBusy||!profileReady;$('profile-refresh').disabled=!member||profileBusy;}
+function resetProfile(){profileGen++;profileBusy=false;profileReady=false;for(const id of ['profile-bio','profile-file','profile-password','profile-confirm'])$(id).value='';$('profile-avatar').hidden=true;$('profile-avatar').removeAttribute('src');$('profile-username').textContent='';profileNotice();profileControls();}
+function renderProfile(data){if(!data||typeof data.bio!=='string')throw Error('Invalid profile');$('profile-bio').value=data.bio;$('profile-username').textContent=data.username?'@'+data.username:'';const avatar=data.avatar||data.avatar_data_url||data.avatar_url||data.avatar_base64;const valid=typeof avatar==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatar);$('profile-avatar').hidden=!valid;if(valid)$('profile-avatar').src=avatar;else $('profile-avatar').removeAttribute('src');profileReady=true;}
+async function profileAction(action,bio=null,avatar=null){if(!member||profileBusy||signingOut)return;profileBusy=true;const gen=profileGen;profileControls();profileNotice('Saving…');try{const {data,error}=await client.rpc('ethereal_staff_profile_v6',{p_action:action,p_bio:bio,p_avatar_base64:avatar});if(gen!==profileGen||!member)return;if(error)throw error;renderProfile(data);profileNotice(action==='state'?'':'Profile saved.');}catch{if(gen===profileGen&&member)profileNotice('Unable to verify profile. Refresh before retrying.',true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
+async function profilePhoto(e){e.preventDefault();const file=$('profile-file').files[0];if(!file||!profileReady||profileBusy)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>10*1024*1024){profileNotice('Choose a JPEG, PNG or WebP image under 10 MB.',true);return;}const gen=profileGen;profileBusy=true;profileControls();let encoded;try{const bitmap=await createImageBitmap(file);const canvas=document.createElement('canvas');const scale=Math.min(1,320/Math.max(bitmap.width,bitmap.height));canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='#211e25';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();for(let q=.85;q>=.25;q-=.1){encoded=canvas.toDataURL('image/jpeg',q).split(',')[1];if(encoded.length<=136536)break;}if(!encoded||atob(encoded).length>102400)throw Error('Too large');}catch{if(gen===profileGen)profileNotice('Unable to process image. Try another photo.',true);encoded=null;}finally{if(gen===profileGen){profileBusy=false;profileControls();}}if(gen===profileGen&&member&&encoded){$('profile-file').value='';await profileAction('save_avatar',null,encoded);}}
+async function profilePassword(e){e.preventDefault();if(!member||!profileReady||profileBusy)return;const password=$('profile-password').value;if(password!==$('profile-confirm').value||password.length<12||new TextEncoder().encode(password).length>72){profileNotice('Passwords must match and contain 12–72 bytes.',true);return;}if(!window.confirm('Change your account password?'))return;const gen=profileGen;profileBusy=true;profileControls();$('profile-password').value='';$('profile-confirm').value='';try{const {error}=await client.auth.updateUser({password});if(gen!==profileGen||!member)return;if(error)throw error;profileNotice('Password changed successfully.');}catch{if(gen===profileGen)profileNotice('Password change failed. Sign in again and retry.',true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
+
 async function logout(message='Signed out.', error=false) {
   if(signingOut)return;
   signingOut=true; generation++; hideDashboard(); $('signin').disabled=true;
@@ -771,6 +790,11 @@ async function init() {
  $('staff-target').addEventListener('change',staffSelect);
  $('staff-create-form').addEventListener('submit',staffCreate);
  $('staff-edit-form').addEventListener('submit',staffUpdate);
+ $('profile-refresh').addEventListener('click',()=>profileAction('state'));
+ $('profile-bio-form').addEventListener('submit',e=>{e.preventDefault();void profileAction('save_bio',$('profile-bio').value.trim());});
+ $('profile-avatar-form').addEventListener('submit',profilePhoto);
+ $('profile-avatar-remove').addEventListener('click',()=>{if(window.confirm('Remove your profile photo?'))void profileAction('remove_avatar');});
+ $('profile-password-form').addEventListener('submit',profilePassword);
  $('logout').addEventListener('click',()=>logout());
  $('refresh').addEventListener('click',()=>checkAccess());
  for(const e of ['pointerdown','keydown','touchstart','scroll'])window.addEventListener(e,()=>{
