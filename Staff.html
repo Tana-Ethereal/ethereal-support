@@ -38,11 +38,26 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 .shift strong{color:var(--gold)}
 .shift span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 #attendance-status{margin:0}
+.rank-section{margin-top:16px;display:grid;gap:15px}
+.rank-tabs{display:flex;gap:8px}
+.rank-tabs button{flex:1}
+.rank-tabs [aria-pressed="true"]{background:#d4ad74;border-color:#ebca91;color:#221824}
+.rank-list{display:grid;gap:8px}
+.rank-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 10px;border:1px solid var(--line);border-radius:10px}
+.rank-place{color:var(--gold);font-weight:700}
+.rank-name{font-weight:650;overflow-wrap:anywhere}
+.rank-amount{font-size:13px;text-align:right;color:var(--gold);font-variant-numeric:tabular-nums}
+.rank-row.me{border-color:#a88660;background:#332830}
+.rank-readout{font-size:32px;font-weight:700;color:var(--gold)}
+.rank-owner{border-top:1px solid var(--line);padding-top:16px;display:grid;gap:12px}
+.rank-owner input{color-scheme:dark}
+.rank-status{margin:0}
+@media(max-width:380px){.rank-row{grid-template-columns:26px minmax(0,1fr) auto;gap:6px;padding:9px 7px}.rank-amount{font-size:12px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V2</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true">☾</div><div><div class="name">ETHEREAL AQ</div><div class="sub">Staff Panel · V3</div></div></div>
 <span class="tag">Staff access</span>
 </header>
 <main>
@@ -75,7 +90,29 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 <div id="attendance-history"></div>
 </section>
 <p id="dash-status" class="status" role="status"></p>
-<div class="foot">Rankings and rewards are not enabled in this release.</div>
+<section class="card rank-section" aria-labelledby="ranking-title">
+<div class="att-summary"><h2 id="ranking-title">Helper Rankings</h2><button id="rank-refresh" class="secondary" disabled>Refresh</button></div>
+<div class="rank-tabs"><button id="rank-daily" class="secondary" aria-pressed="true">Daily</button><button id="rank-weekly" class="secondary" aria-pressed="false">Weekly</button></div>
+<p id="rank-period"></p>
+<div id="rank-list" class="rank-list"></div>
+<p id="rank-status" class="status rank-status" role="status"></p>
+<p>Completed eligible Helper shifts only. Calendar: São Paulo (BRT).</p>
+</section>
+<section class="card rank-section" aria-labelledby="reward-title">
+<h2 id="reward-title">Helper Tokens</h2>
+<div class="rank-readout" id="my-tokens">—</div><p>My earned tokens</p>
+<h2>My reward history</h2><div id="my-rewards" class="rank-list"></div>
+<h2>Latest daily winners</h2><p id="winners-date"></p><div id="latest-winners" class="rank-list"></div>
+<section id="rank-owner" class="rank-owner" hidden aria-labelledby="award-title">
+<h2 id="award-title">Award daily tokens</h2>
+<p>Review a completed day before granting +3, +2 and +1 tokens to the eligible top three. Check attendance for accuracy first. Awards cannot be repeated.</p>
+<label>Reward date <input id="award-date" type="date" disabled></label>
+<button id="award-preview" class="secondary" disabled>Preview winners</button>
+<div id="award-list" class="rank-list"></div>
+<button id="award-confirm" disabled>Confirm token awards</button>
+<p id="award-status" class="status rank-status" role="status"></p>
+</section>
+</section>
 </section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -93,6 +130,7 @@ const roles = new Set(['owner','moderator','helper']);
 let client = null, busy = false, checking = false, member = null, signingOut = false, locked = false, generation = 0;
 let lastActivity = Date.now();
 let attGeneration=0, attBusy=false;
+let rankGeneration=0, rankBusy=false, awardBusy=false, rankData=null, rankPeriod='daily', awardPreview=null;
 const IDLE = 3*60*60*1000;
 $('toggle-password').addEventListener('click',()=>{
  const show=$('password').type==='password';
@@ -105,10 +143,11 @@ function notice(message, error=false) {
   $('notice').className='status'+(error?' error':'');
 }
 function hideDashboard() {
-  member=null; resetAttendance(); $('dashboard').hidden=true; $('login').hidden=false;
+  member=null; resetAttendance(); resetRanking(); $('dashboard').hidden=true; $('login').hidden=false;
   for(const id of ['display-name','role','member-status','welcome','dash-status']) $(id).textContent='';
 }
 function showMember(row) {
+  if(member&&member.role!==row.role)resetRanking();
   member=row;
   $('display-name').textContent=row.display_name;
   $('welcome').textContent='Welcome, '+row.display_name+'.';
@@ -116,7 +155,9 @@ function showMember(row) {
   $('member-status').textContent='ACTIVE';
   $('dash-status').textContent='';
   $('login').hidden=true; $('dashboard').hidden=false;
+  $('rank-owner').hidden=row.role!=='owner';
   void loadAttendance('state');
+  void loadRanking();
 }
 function resetAttendance(){
   attGeneration++; attBusy=false;
@@ -160,6 +201,7 @@ async function loadAttendance(action){
     if(token!==attGeneration||!member)return;
     if(error||!data||typeof data.on_duty!=='boolean'||!Array.isArray(data.history))throw Error('Attendance unavailable');
     renderAttendance(data); state=data;
+    if(action==='out')void loadRanking();
     if(action!=='state'){
       $('attendance-status').textContent=data.changed?(action==='in'?'Time IN recorded.':'Time OUT recorded.'):(action==='in'?'A shift is already active.':'No active shift to end.');
       $('attendance-status').className='status ok';
@@ -178,6 +220,117 @@ async function loadAttendance(action){
       attBusy=false; $('attendance-refresh').disabled=false;
       if(state){$('time-in').disabled=state.on_duty; $('time-out').disabled=!state.on_duty;}
     }
+  }
+}
+function rankMessage(id,message,error=false){
+  $(id).textContent=message; $(id).className='status rank-status'+(error?' error':'');
+}
+function resetRanking(){
+  rankGeneration++; rankBusy=false; awardBusy=false; rankData=null; rankPeriod='daily';awardPreview=null;
+  $('rank-owner').hidden=true; $('rank-refresh').disabled=true; $('award-date').disabled=true;
+  $('award-date').value=''; $('award-preview').disabled=true; $('award-confirm').disabled=true;
+  for(const id of ['rank-list','my-rewards','latest-winners','award-list'])$(id).replaceChildren();
+  for(const id of ['rank-period','rank-status','winners-date','award-status'])$(id).textContent='';
+  $('my-tokens').textContent='—';
+}
+function isoDay(value){return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value);}
+function dayOffset(value,days){
+  const d=new Date(value+'T00:00:00Z'); d.setUTCDate(d.getUTCDate()+days); return d.toISOString().slice(0,10);
+}
+function rankRow(place,name,amount,me=false){
+  const row=document.createElement('div'); row.className='rank-row'+(me?' me':'');
+  const pos=document.createElement('span'); pos.className='rank-place';pos.textContent='#'+place;
+  const label=document.createElement('span');label.className='rank-name';label.textContent=name+(me?' (You)':'');
+  const val=document.createElement('span');val.className='rank-amount';val.textContent=amount;
+  row.append(pos,label,val);return row;
+}
+function renderRows(id,rows,empty,map){
+  const list=$(id); list.replaceChildren();
+  if(!rows.length){list.textContent=empty;return;}
+  for(const r of rows)list.append(map(r));
+}
+function renderRankPeriod(){
+  $('rank-daily').setAttribute('aria-pressed',String(rankPeriod==='daily'));
+  $('rank-weekly').setAttribute('aria-pressed',String(rankPeriod==='weekly'));
+  if(!rankData)return;
+  $('rank-period').textContent=rankPeriod==='daily'?rankData.today:rankData.week_start+' – '+dayOffset(rankData.week_start,6);
+  renderRows('rank-list',rankData[rankPeriod],'No eligible Helper shifts yet.',
+    r=>rankRow(r.place,r.display_name,duration(r.seconds),r.is_me===true));
+}
+function rewardRows(id,rows,empty){
+  renderRows(id,rows,empty,r=>rankRow(r.place,r.display_name,'+'+r.tokens+' Tokens'));
+}
+function clearPreview(message=''){
+  awardPreview=null; $('award-confirm').disabled=true;$('award-list').replaceChildren();
+  rankMessage('award-status',message);
+}
+function syncAwardControls(){
+  const allowed=!!(member?.role==='owner'&&rankData?.can_award===true);
+  $('rank-owner').hidden=!allowed;
+  $('award-date').disabled=!allowed||awardBusy||rankBusy;
+  $('award-preview').disabled=!allowed||awardBusy||rankBusy||!isoDay($('award-date').value);
+  $('award-confirm').disabled=!allowed||awardBusy||rankBusy||!awardPreview||awardPreview.day!==$('award-date').value||awardPreview.awarded||!awardPreview.winners.length||!awardPreview.fingerprint;
+}
+function renderRankData(data){
+  rankData=data; renderRankPeriod();
+  $('my-tokens').textContent=String(data.my_tokens);
+  renderRows('my-rewards',data.my_rewards,'No tokens awarded to your account yet.',r=>rankRow(r.place,r.award_day,'+'+r.tokens+' Tokens'));
+  $('winners-date').textContent=data.latest_award_day||'';
+  rewardRows('latest-winners',data.latest_winners,'No daily awards yet.');
+  if(member.role==='owner'&&data.can_award===true){
+    const day=$('award-date'), max=dayOffset(data.today,-1);
+    day.max=max;day.min=dayOffset(data.today,-366);
+    if(!isoDay(day.value)||day.value>max||day.value<day.min){day.value=max;clearPreview();}
+  }
+  syncAwardControls();
+}
+async function loadRanking(){
+  if(!member||rankBusy||signingOut||awardBusy)return;
+  rankBusy=true;const token=rankGeneration;
+  $('rank-refresh').disabled=true;syncAwardControls();
+  if(!rankData)rankMessage('rank-status','Loading ranking…');
+  try{
+    const {data,error}=await client.rpc('ethereal_staff_rank_v3',{p_action:'state'});
+    if(token!==rankGeneration||!member)return;
+    if(error||!data||!isoDay(data.today)||!isoDay(data.week_start)||!['daily','weekly','my_rewards','latest_winners'].every(k=>Array.isArray(data[k]))||!Number.isFinite(Number(data.my_tokens)))throw Error('Ranking unavailable');
+    renderRankData(data);rankMessage('rank-status','');
+  }catch{
+    if(token!==rankGeneration||!member)return;
+    rankData=null; clearPreview();syncAwardControls();
+    $('rank-period').textContent=''; $('rank-list').replaceChildren();$('my-tokens').textContent='—';
+    $('my-rewards').replaceChildren();$('latest-winners').replaceChildren();$('winners-date').textContent='';
+    rankMessage('rank-status','Ranking unavailable. Please refresh.',true);
+  }finally{
+    if(token===rankGeneration&&member){rankBusy=false;$('rank-refresh').disabled=false;syncAwardControls();}
+  }
+}
+async function awardAction(action){
+  if(member?.role!=='owner'||rankData?.can_award!==true||awardBusy||signingOut||rankBusy)return;
+  const day=$('award-date').value;
+  if(!isoDay(day)||day>$('award-date').max||day<$('award-date').min)return;
+  const prior=awardPreview;
+  if(action==='award'){
+    if(!prior||prior.day!==day||prior.awarded||!prior.winners.length||!prior.fingerprint)return;
+    if(!window.confirm('Grant the displayed tokens for '+day+'? This daily award cannot be repeated.'))return;
+  }
+  awardBusy=true; const token=rankGeneration;clearPreview();syncAwardControls();$('rank-refresh').disabled=true;
+  rankMessage('award-status',action==='award'?'Recording awards…':'Loading preview…');
+  let refresh=false;
+  try{
+    const {data,error}=await client.rpc('ethereal_staff_rank_v3',{
+      p_action:action,p_day:day,p_expected:action==='award'?prior.fingerprint:null
+    });
+    if(token!==rankGeneration||member?.role!=='owner')return;
+    if(error||!data||data.day!==day||typeof data.awarded!=='boolean'||!Array.isArray(data.winners))throw Error('Award unavailable');
+    awardPreview=data;
+    rewardRows('award-list',data.winners,'No eligible Helper shifts for this day.');
+    rankMessage('award-status',data.awarded?'Daily rewards recorded.':data.winners.length?'Review the winners, then confirm.':'No rewards to grant.');
+    refresh=data.awarded;
+  }catch{
+    if(token!==rankGeneration||member?.role!=='owner')return;
+    clearPreview();rankMessage('award-status','Could not verify the award. Preview again before retrying.',true);
+  }finally{
+    if(token===rankGeneration&&member){awardBusy=false;syncAwardControls();$('rank-refresh').disabled=false;if(refresh)void loadRanking();}
   }
 }
 async function logout(message='Signed out.', error=false) {
@@ -246,6 +399,12 @@ async function init() {
  $('time-in').addEventListener('click',()=>loadAttendance('in'));
  $('time-out').addEventListener('click',()=>loadAttendance('out'));
  $('attendance-refresh').addEventListener('click',()=>loadAttendance('state'));
+ $('rank-refresh').addEventListener('click',()=>loadRanking());
+ $('rank-daily').addEventListener('click',()=>{rankPeriod='daily';renderRankPeriod();});
+ $('rank-weekly').addEventListener('click',()=>{rankPeriod='weekly';renderRankPeriod();});
+ $('award-date').addEventListener('change',()=>{clearPreview();syncAwardControls();});
+ $('award-preview').addEventListener('click',()=>awardAction('preview'));
+ $('award-confirm').addEventListener('click',()=>awardAction('award'));
  $('logout').addEventListener('click',()=>logout());
  $('refresh').addEventListener('click',()=>checkAccess());
  for(const e of ['pointerdown','keydown','touchstart','scroll'])window.addEventListener(e,()=>{
