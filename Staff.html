@@ -872,8 +872,18 @@ async function logout(message='Signed out.', error=false) {
   $('signin').disabled=false;
 }
 
-function eaGate(n,msg){$('v71-loading').hidden=false;$('ea-fill').style.width=n+'%';$('ea-pct').textContent=n+'%';$('ea-msg').textContent=msg;}
-function eaClose(){ $('v71-loading').hidden=true; }
+let eaProgress=0, eaTarget=0, eaProgressTimer=null;
+function eaPaintProgress(){ $('ea-fill').style.width=eaProgress+'%'; $('ea-pct').textContent=eaProgress+'%'; }
+function eaGate(n,msg){
+ const gate=$('v71-loading');
+ if(gate.hidden){eaProgress=0;eaTarget=0;eaPaintProgress();gate.hidden=false;}
+ eaTarget=Math.max(eaTarget,n); $('ea-msg').textContent=msg;
+ if(eaProgressTimer===null)eaProgressTimer=setInterval(()=>{
+  if(eaProgress<eaTarget){eaProgress=Math.min(eaTarget,eaProgress+1);eaPaintProgress();}
+  if(eaProgress===100){clearInterval(eaProgressTimer);eaProgressTimer=null;setTimeout(()=>{if(eaProgress===100)eaClose();},350);}
+ },35);
+}
+function eaClose(){clearInterval(eaProgressTimer);eaProgressTimer=null;$('v71-loading').hidden=true;eaProgress=0;eaTarget=0;eaPaintProgress();}
 (function(){const LAND={"78":[[-92,-18],[12,28]],"74":[[-120,-62],[-58,-20],[56,66],[98,112],[136,152]],"70":[[-166,-62],[-56,-22],[18,32],[32,180],[-180,-170]],"66":[[-168,-86],[-82,-62],[-54,-24],[-24,-14],[12,180],[-180,-170]],"62":[[-166,-95],[-78,-64],[-50,-42],[5,34],[34,180],[-180,-172]],"58":[[-162,-130],[-130,-96],[-79,-58],[-6,-2],[5,18],[22,34],[34,140],[156,164]],"54":[[-128,-82],[-79,-56],[-10,-6],[-5,0],[6,138],[156,160]],"50":[[-128,-53],[-6,140]],"46":[[-124,-60],[-2,29],[33,48],[54,134]],"42":[[-124,-70],[-9,3],[11,15],[18,29],[34,50],[54,130],[140,142]],"38":[[-122,-76],[-9,0],[14,17],[20,24],[26,44],[44,50],[54,121],[126,129],[139,141]],"34":[[-118,-80],[-6,10],[35,121],[126,129],[131,135]],"30":[[-115,-81],[-17,122],[130,132]],"26":[[-113,-110],[-109,-97],[-82,-80],[-15,34],[37,50],[56,122]],"22":[[-105,-97],[-85,-74],[-17,36],[39,59],[69,108],[110,121]],"18":[[-105,-88],[-74,-68],[-17,37],[42,53],[73,83],[94,106]],"14":[[-96,-84],[-17,42],[43,48],[74,80],[94,109],[120,124]],"10":[[-86,-60],[-15,51],[76,80],[98,100],[105,109],[122,126]],"6":[[-79,-52],[-12,48],[80,82],[100,104],[116,119],[122,126]],"2":[[-78,-50],[9,43],[98,104],[109,118],[120,124]],"-2":[[-80,-44],[9,41],[100,106],[110,116],[120,123],[134,150]],"-6":[[-81,-35],[12,40],[102,106],[138,150]],"-10":[[-78,-36],[13,40],[124,127],[141,150]],"-14":[[-76,-39],[12,40],[47,50],[126,137],[142,144]],"-18":[[-70,-39],[12,36],[44,50],[123,146]],"-22":[[-70,-41],[14,35],[43,48],[114,151]],"-26":[[-70,-48],[15,33],[115,153]],"-30":[[-71,-50],[17,31],[115,153]],"-34":[[-72,-53],[18,28],[116,151]],"-38":[[-73,-57],[140,150],[173,178]],"-42":[[-74,-64],[145,148],[171,175]],"-46":[[-75,-66],[167,171]],"-50":[[-74,-68]],"-54":[[-71,-65]]};const c=document.getElementById('ea-dots'),x=c.getContext('2d');if(!x)return;x.fillStyle='#39393e';for(const [lat,ranges] of Object.entries(LAND)){for(let dy=0;dy<4;dy+=2){for(const [a,b] of ranges){for(let lon=a;lon<=b;lon+=2){x.beginPath();x.arc((lon+180)*4,(80-Number(lat)+dy)*4,2.8,0,Math.PI*2);x.fill();}}}}})();
 
 async function checkAccess() {
@@ -920,7 +930,7 @@ async function init() {
      if(!/^[a-z0-9_]{3,32}$/.test(username)){notice('Invalid username.',true);return;}
      const response=await fetch(CONFIG.url.replace(/\/$/,'')+'/functions/v1/staff-login-v1',{
        method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.key},
-       body:JSON.stringify({username,password}),cache:'no-store',credentials:'omit',redirect:'error'
+       body:JSON.stringify({username,password}),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)
      });
      if(!response.ok){notice(response.status===429?'Too many attempts. Please wait.':response.status>=500?'Sign-in service unavailable. Try again later.':'Sign-in failed. Check your username and password.',true);return;}
      eaGate(45,'Signing in'); const session=await response.json();
@@ -928,8 +938,8 @@ async function init() {
      const {error}=await client.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});
      if(error){await logout('Sign-in failed. Try again.',true);return;}
      lastActivity=Date.now(); await checkAccess();
-   } catch{notice('Connection unavailable. Try again.',true);}
-   finally {busy=false; if(member){eaGate(100,'Welcome');setTimeout(eaClose,350);}else eaClose(); if(!signingOut&&!locked)$('signin').disabled=false;}
+   } catch{notice('Connection unavailable. Please try again.',true);}
+   finally {busy=false; if(member){eaGate(100,'Welcome');}else eaClose(); if(!signingOut&&!locked)$('signin').disabled=false;}
  });
  $('time-in').addEventListener('click',()=>loadAttendance('in'));
  $('time-out').addEventListener('click',()=>loadAttendance('out'));
@@ -1115,7 +1125,7 @@ $('v78-register').addEventListener('submit',async e=>{
  v78RegisterBusy=true; $('v78-submit').disabled=true; $('v78-password').value=''; $('v78-confirm').value=''; notice('Submitting request…');
  try{const r=await fetch(CONFIG.url+'/functions/v1/staff-register-v78',{method:'POST',headers:{'Content-Type':'application/json',apikey:CONFIG.key},body:JSON.stringify({username,password,confirm_password}),credentials:'omit',cache:'no-store',redirect:'error'}); const d=await r.json();
  if(r.ok&&d.success===true&&d.status==='pending'){notice('Account created. Awaiting Owner approval.');$('v78-user').value='';}else notice(r.status===429?'Too many attempts. Please wait.':'Registration failed. Check your details or try again later.',true);
- }catch{notice('Connection unavailable. Try again.',true);}finally{v78RegisterBusy=false;$('v78-submit').disabled=false;}
+ }catch{notice('Connection unavailable. Please try again.',true);}finally{v78RegisterBusy=false;$('v78-submit').disabled=false;}
 });
 async function v78Requests(action='list',id=null,role=null){
  if(!staffOwner())return; const epoch=++v78Epoch,who=member; const valid=()=>epoch===v78Epoch&&staffOwner()&&member?.user_id===who?.user_id;
