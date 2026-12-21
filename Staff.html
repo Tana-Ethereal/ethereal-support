@@ -874,11 +874,11 @@ async function logout(message='Signed out.', error=false) {
 }
 
 let eaProgress=0, eaTarget=0, eaProgressTimer=null;
-function eaPaintProgress(){ $('ea-fill').style.width=eaProgress+'%'; $('ea-pct').textContent=eaProgress+'%'; }
+function eaPaintProgress(){ $('ea-fill').style.width=eaProgress+'%'; $('ea-pct').textContent=eaProgress+'%'; $('ea-msg').textContent=eaProgress===100?'Welcome!':eaProgress>=50?'Loading your dashboard...':eaProgress>=25?'Checking your session...':'Connecting...'; }
 function eaGate(n,msg){
  const gate=$('v71-loading');
  if(gate.hidden){eaProgress=0;eaTarget=0;eaPaintProgress();gate.hidden=false;}
- eaTarget=Math.max(eaTarget,n); $('ea-msg').textContent=msg;
+ eaTarget=Math.max(eaTarget,n); eaPaintProgress();
  if(eaProgressTimer===null)eaProgressTimer=setInterval(()=>{
   if(eaProgress<eaTarget){eaProgress=Math.min(eaTarget,eaProgress+1);eaPaintProgress();}
   if(eaProgress===100){clearInterval(eaProgressTimer);eaProgressTimer=null;setTimeout(()=>{if(eaProgress===100)eaClose();},350);}
@@ -889,7 +889,7 @@ function eaClose(){clearInterval(eaProgressTimer);eaProgressTimer=null;$('v71-lo
 
 async function checkAccess() {
   if(checking||signingOut)return;
-  checking=true; const token=++generation; if(!member)eaGate(55,'Verifying access');
+  checking=true; const token=++generation; if(!member)eaGate(49,'Checking your session');
   try {
     const {data: authData,error: authError}=await client.auth.getUser();
     if(token!==generation)return;
@@ -901,7 +901,7 @@ async function checkAccess() {
     if(!row||!roles.has(row.role)||row.status!=='active') {
       await logout('Access denied. Contact the Owner.',true); return;
     }
-    if(!member)eaGate(85,'Loading your dashboard');
+    if(!member)eaGate(99,'Loading your dashboard');
     showMember(row);
   } catch { if(token===generation)await logout('Connection unavailable. Staff access could not be verified.',true); }
   finally { checking=false; if(!busy)eaClose(); }
@@ -924,7 +924,7 @@ async function init() {
  $('signin').disabled=false; notice('Sign in with your account.');
  $('form').addEventListener('submit',async e=>{
    e.preventDefault(); if(busy||signingOut||locked)return; busy=true; $('signin').disabled=true;
-   notice('Signing in…'); eaGate(25,'Connecting');
+   notice('Signing in…'); eaGate(24,'Connecting');
    try {
      const username=$('username').value.trim().toLowerCase(), password=$('password').value;
      $('password').value='';
