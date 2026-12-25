@@ -366,6 +366,27 @@ body.ea-light #v74-copy{background:#e2edf4;border-color:#9cbacf;color:#245b7c}
  #dashboard .ea-play-card .ea-play-value{line-height:1.25}
 }
 </style>
+
+<style id="ea-player-report-style">
+.ea-player-reports{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:12px;min-width:0}
+.ea-player-reports[hidden]{display:none!important}
+.ea-player-reports summary{font-weight:750;color:var(--gold);padding:6px 0;cursor:pointer}
+.ea-player-reports form{display:grid;gap:11px;margin:10px 0}
+.ea-report-controls{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:9px;min-width:0}
+.ea-report-controls label{display:grid;gap:5px;min-width:0;font-size:12px;color:var(--muted)}
+.ea-report-controls :is(input,select){box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:16px}
+.ea-report-zero{display:flex;align-items:center;gap:9px;font-size:13px}
+.ea-report-zero input{width:18px;height:18px;accent-color:var(--gold)}
+.ea-report-note,#ea-report-status{font-size:12px;line-height:1.5;overflow-wrap:anywhere;margin:8px 0}
+.ea-report-results{display:grid;gap:8px;max-height:55vh;overflow:auto;min-width:0;margin:10px 0}
+.ea-report-card{border:1px solid var(--line);min-width:0;border-radius:11px;padding:10px}
+.ea-report-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ea-report-card-head strong{overflow-wrap:anywhere;min-width:0}
+.ea-report-card-head button{width:auto;padding:6px 12px;min-height:34px;flex:none}
+.ea-report-card pre{margin:8px 0 0;padding:10px 9px;border-left:2px solid var(--gold);border-radius:5px;background:var(--bg);color:var(--text);font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+#ea-report-copy-all{width:100%}
+@media(max-width:410px){.ea-report-controls{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body><style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden role="status" aria-live="polite"><canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas><div class="ea-gate"><div class="ea-title">ETHEREAL AQ</div><div class="ea-ref" aria-hidden="true">ETHEREAL AQ</div><div class="ea-sub">SUPPORT TEAM</div><div class="ea-track"><i id="ea-fill"></i></div><div class="ea-meta"><span id="ea-msg">Connecting</span><b id="ea-pct">0%</b></div></div></div>
 <div id="ea-da-banner" hidden role="alert"><strong>Disciplinary Action (DA)</strong><span id="ea-da-banner-reason"></span><span>You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</span></div><div id="ea-da-toast" hidden role="alert"></div>
@@ -419,6 +440,21 @@ body.ea-light #v74-copy{background:#e2edf4;border-color:#9cbacf;color:#245b7c}
 <section id="staff-management" data-v7-page="staff" class="card staff-section" hidden aria-labelledby="staff-title">
 <div class="att-summary"><h2 id="staff-title">Staff Members</h2><button id="staff-refresh" class="secondary" disabled>Refresh</button></div>
 <details id="v78-requests"><summary>Account Requests</summary><button type="button" id="v78-refresh" class="secondary">Refresh requests</button><p id="v78-status" role="status"></p><div id="v78-list"></div></details>
+<details id="ea-player-reports" class="ea-player-reports" hidden>
+ <summary>Player reports</summary>
+ <form id="ea-player-report-form">
+  <div class="ea-report-controls">
+   <label>Period<select id="ea-report-period" aria-label="Report period"><option value="day">Day</option><option value="week">Week</option><option value="month">Month</option></select></label>
+   <label>Date<input type="date" id="ea-report-date" required></label>
+  </div>
+  <label class="ea-report-zero"><input type="checkbox" id="ea-report-zero"> Include 0h players</label>
+  <button type="submit" class="secondary" id="ea-report-load">Load report</button>
+ </form>
+ <p class="muted ea-report-note">Completed eligible Helper shifts only · São Paulo time · calculated Coins are not awarded by this report.</p>
+ <p id="ea-report-status" role="status" aria-live="polite"></p>
+ <div id="ea-report-results" class="ea-report-results"></div>
+ <button id="ea-report-copy-all" class="secondary" type="button" disabled>Copy all</button>
+</details>
 <p id="staff-count"></p>
 <div id="staff-list" class="staff-list"></div>
 <p id="staff-status" class="status" role="status" aria-live="polite"></p>
@@ -1133,13 +1169,73 @@ async function init() {
  });
 }
 
+let eaReportOwner=null,eaReportSeq=0,eaReportText=[];
 let v7Page='home';
 function v7Navigate(page){
  if(['staff','logs'].includes(page)&&member?.role!=='owner')page='home';
- v7Page=page; $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
+ v7Page=page; eaReportAccess(page); $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
  for(const el of document.querySelectorAll('[data-v7-page]'))el.toggleAttribute('data-v7-hidden',!el.dataset.v7Page.split(' ').includes(page));
  for(const b of document.querySelectorAll('[data-v7-tab]')){b.setAttribute('aria-selected',String(b.dataset.v7Tab===page));if(['staff','logs'].includes(b.dataset.v7Tab))b.hidden=member?.role!=='owner';}
 }
+
+function eaReportAllowed(){return !!member&&member.role==='owner'&&!signingOut&&v7Page==='staff';}
+function eaReportAccess(page){
+ const allowed=member?.role==='owner'&&page==='staff',next=allowed?member.user_id:null,box=$('ea-player-reports');
+ if(next!==eaReportOwner||!allowed){
+  eaReportOwner=next;eaReportSeq++;eaReportText=[];box.open=false;
+  $('ea-report-status').textContent='';$('ea-report-results').replaceChildren();$('ea-report-copy-all').disabled=true;
+  $('ea-report-load').disabled=false;$('ea-report-period').value='day';$('ea-report-zero').checked=false;
+  const day=v80Day(Date.now());$('ea-report-date').value=day;$('ea-report-date').max=day;
+ }
+ box.hidden=!allowed;
+}
+function eaReportFormat(r,data){
+ const name=String(r.display_name||'Staff').replace(/[\r\n\x00-\x1f]/g,' ').replace(/`/g,"'").trim();
+ const range=data.from===data.to?data.from:data.from+' — '+data.to;
+ return [name,'TOTAL PLAYTIME: '+duration(Number(r.seconds)),'COMPLETED SHIFTS: '+r.shifts,'TOTAL COINS (CALCULATED): '+r.calculated_coins+' Coins','DATE: '+range+' (BRT)'].join('\n');
+}
+async function eaReportCopy(text){
+ if(!eaReportAllowed()||!text)return;
+ const owner=member.user_id,seq=eaReportSeq;
+ try{await navigator.clipboard.writeText(text);if(eaReportAllowed()&&member.user_id===owner&&seq===eaReportSeq)$('ea-report-status').textContent='Report copied.';}
+ catch{if(eaReportAllowed()&&member.user_id===owner&&seq===eaReportSeq)$('ea-report-status').textContent='Unable to copy. Select the report text manually.';}
+}
+async function eaReportLoad(){
+ if(!eaReportAllowed())return;
+ const owner=member.user_id,seq=++eaReportSeq,btn=$('ea-report-load'),out=$('ea-report-results'),status=$('ea-report-status');
+ const period=$('ea-report-period').value,date=$('ea-report-date').value,zero=$('ea-report-zero').checked;
+ eaReportText=[];out.replaceChildren();$('ea-report-copy-all').disabled=true;
+ if(!date||date>v80Day(Date.now())){status.textContent='Choose a valid report date.';return;}
+ btn.disabled=true;status.textContent='Loading report…';
+ const current=()=>eaReportAllowed()&&member.user_id===owner&&seq===eaReportSeq;
+ try{
+  const {data,error}=await client.rpc('ethereal_staff_player_reports_v79',{p_period:period,p_date:date,p_include_zero:zero});
+  if(!current())return;
+  if(error)throw Error(error.message);
+  if(!data||!Array.isArray(data.rows)||typeof data.from!=='string'||typeof data.to!=='string'||data.rows.some(r=>!Number.isSafeInteger(Number(r.seconds))||Number(r.seconds)<0||Number(r.calculated_coins)!==Math.floor(Number(r.seconds)/60)||!Number.isSafeInteger(Number(r.shifts))||Number(r.shifts)<0))throw Error('Invalid report result');
+  for(const row of data.rows){
+   const text=eaReportFormat(row,data);eaReportText.push(text);
+   const card=document.createElement('article');card.className='ea-report-card';
+   const h=document.createElement('div');h.className='ea-report-card-head';
+   const name=document.createElement('strong');name.textContent=row.display_name;
+   const copy=document.createElement('button');copy.type='button';copy.className='secondary';copy.textContent='Copy';copy.addEventListener('click',()=>eaReportCopy(text));
+   const pre=document.createElement('pre');pre.textContent=text;h.append(name,copy);card.append(h,pre);out.append(card);
+  }
+  $('ea-report-copy-all').disabled=!eaReportText.length;
+  const chars=eaReportText.join('\n\n').length;
+  status.textContent=data.from+' — '+data.to+' · '+eaReportText.length+' player'+(eaReportText.length===1?'':'s')+(chars>2000?' · '+chars+' characters. Use individual Copy buttons for shorter Discord messages.':'');
+  if(!eaReportText.length)out.textContent='No eligible completed shifts for this period.';
+ }catch(e){
+  if(current())status.textContent='Could not load player reports. Confirm the Player Reports SQL was installed in Ethereal AQ Supabase.';
+ }finally{if(current())btn.disabled=false;}
+}
+$('ea-player-report-form').addEventListener('submit',e=>{e.preventDefault();eaReportLoad();});
+for(const id of ['ea-report-period','ea-report-date','ea-report-zero'])$(id).addEventListener('change',()=>{
+ eaReportSeq++;eaReportText=[];$('ea-report-results').replaceChildren();$('ea-report-copy-all').disabled=true;$('ea-report-load').disabled=false;$('ea-report-status').textContent='Load the report for the selected period.';
+});
+$('ea-report-copy-all').addEventListener('click',()=>eaReportCopy(eaReportText.join('\n\n')));
+$('ea-player-reports').addEventListener('toggle',()=>{if($('ea-player-reports').open&&eaReportAllowed()&&!eaReportText.length&&!$('ea-report-load').disabled)eaReportLoad();});
+
 function v7Overview(){
  $('v7-duty').textContent=attState?(attState.on_duty?'ON DUTY':'OFF DUTY'):'—';
  $('v7-tokens').textContent=rankData?String(rankData.my_tokens):'—';
