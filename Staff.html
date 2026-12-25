@@ -231,31 +231,28 @@ body.ea-light :is(#profile-bio-save,#profile-avatar-save,#profile-password-save,
 </style><style>
 #dashboard .attendance.card{gap:14px;padding:18px!important}#attendance-refresh[hidden],#attendance-title[hidden]{display:none!important}.ea-shift-profile{display:flex;align-items:center;gap:14px;margin:2px 0 4px}.ea-shift-profile #ea-shift-profile-link{position:relative;width:64px;height:64px;min-height:0;padding:0;border:0;background:transparent;flex:0 0 64px}.ea-shift-profile #ea-shift-avatar{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;overflow:hidden;background:#233644;color:#7ccbff;font-size:25px}.ea-shift-profile img{width:100%;height:100%;object-fit:cover}.ea-shift-camera{position:absolute;right:-2px;bottom:-2px;background:#7ccbff;color:#10212d;border:2px solid var(--panel);border-radius:50%;width:24px;height:24px;display:grid;place-items:center}.ea-shift-camera svg{width:13px;height:13px}.attendance .v74-welcome{font-size:15px}.attendance .v74-welcome strong{font-size:23px}.attendance .v74-clock{padding:18px 8px}.attendance .v74-clock strong{color:var(--text);letter-spacing:.04em}.attendance .v74-clock p{font-size:13px;margin:8px 0 0}.ea-shift-state{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg)}.ea-shift-dot{width:11px;height:11px;border-radius:50%;background:#85858e;flex:none}.ea-shift-state:has(.active) .ea-shift-dot{background:#22c55e;animation:eaShiftPulse 1.5s infinite}@keyframes eaShiftPulse{0%,100%{box-shadow:0 0 0 0 #22c55e55}60%{box-shadow:0 0 0 6px #22c55e00}}.ea-shift-state #duty-state{font-size:19px}.ea-shift-state #duty-detail{margin:3px 0 0;color:var(--muted);font-size:13px}.ea-shift-totals{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center}.ea-shift-totals>div{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px 4px}.ea-shift-totals small{color:var(--muted);font-size:11px}.ea-shift-totals .value{font:700 clamp(15px,4.5vw,23px) monospace;margin-top:5px}.ea-shift-totals #v80-shift-coins{color:var(--gold)}.ea-shift-rate{text-align:center;font-size:11px;margin:0}.attendance .att-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.attendance .att-buttons button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:100px;border-radius:16px;padding:8px}.attendance .att-buttons strong{font-size:20px;letter-spacing:.08em}.attendance .att-buttons small{font-size:11px;letter-spacing:.05em}.attendance #time-in{background:#14251d;color:#36bc77;border:1px solid #28764e}.attendance #time-out{background:#321e24;color:#f19a9f;border:1px solid #82434c}.attendance .att-buttons button:disabled{opacity:.4}.attendance #v74-copy{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:13px}.attendance #v74-copy svg{width:18px;height:18px} @media(prefers-reduced-motion:reduce){.ea-shift-dot{animation:none!important}}
 </style><style id="ea-v79-support-team">
-/* Ethereal AQ V7.9 — compact, mobile-friendly support directory. */
-#v71-team{gap:8px}
-#v71-team .ea-support-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+/* Ethereal AQ: compact presence directory, independent of attendance. */
+#v71-team{gap:7px}
+#v71-team .ea-support-row{display:grid;grid-template-columns:39px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:var(--panel);min-width:0}
 #v71-team .ea-support-row[data-self="true"]{border-color:#669ccc;background:rgba(124,203,255,.065)}
-#v71-team .ea-support-row[data-duty="true"]{border-left:3px solid #35bd83;padding-left:10px}
-#v71-team .ea-support-avatar{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#203747;color:#a7dfff;font-size:18px;font-weight:750;border:1px solid #49677c}
+#v71-team .ea-support-avatar{position:relative;display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#203747;color:#a7dfff;font-size:17px;font-weight:750;border:1px solid #49677c}
 #v71-team .ea-support-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
-#v71-team .ea-support-link{position:absolute;left:-3px;top:-3px;display:grid;place-items:center;width:17px;height:17px;border-radius:5px;background:#5865f2;border:2px solid var(--panel);color:white;font-size:10px;font-weight:800;line-height:1}
+#v71-team .ea-support-link{position:absolute;left:-3px;top:-3px;display:grid;place-items:center;width:17px;height:17px;border-radius:6px;background:#5865f2;border:2px solid var(--panel);color:white;line-height:1}
 #v71-team .ea-support-dot{position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;border:2px solid var(--panel);background:#87939e}
 #v71-team .ea-support-dot[data-presence="online"]{background:#35bd83}
-#v71-team .ea-support-dot[data-presence="idle"]{background:#eeb84c}
-#v71-team .ea-support-dot[data-presence="dnd"]{background:#ed6570}
 #v71-team .ea-support-dot[data-presence="offline"]{background:#87939e}
 #v71-team .ea-support-dot[data-presence="unknown"],#v71-team .ea-support-dot[data-presence="unlinked"]{background:var(--panel);border:2px solid #87939e}
-#v71-team .ea-support-info{min-width:0;display:grid;gap:3px}
-#v71-team .ea-support-name{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 7px;min-width:0;line-height:1.25}
-#v71-team .ea-support-name strong{font-size:14px;color:var(--text);overflow-wrap:anywhere}
-#v71-team .ea-support-name span{color:var(--gold);font-size:11px;overflow-wrap:anywhere}
-#v71-team .ea-support-detail,#v71-team .ea-support-discord{font-size:11px;line-height:1.35;margin:0;color:var(--muted);overflow-wrap:anywhere}
-#v71-team .ea-support-duty{font-size:10px;font-weight:700;white-space:nowrap;align-self:center;color:var(--muted);text-transform:uppercase}
-#v71-team .ea-support-duty[data-duty="true"]{color:#35bd83}
+#v71-team .ea-support-info{min-width:0;display:grid;gap:4px}
+#v71-team .ea-support-name{display:flex;align-items:center;flex-wrap:wrap;gap:3px 7px;min-width:0;line-height:1.2}
+#v71-team .ea-support-name strong{font-size:14px;color:var(--text);overflow-wrap:anywhere;min-width:0}
+#v71-team .ea-support-name .ea-support-handle{color:var(--gold);font-size:11px;overflow-wrap:anywhere;min-width:0}
+#v71-team .ea-support-name .ea-support-presence{margin-left:auto;flex:none;font-size:10px;font-weight:700;line-height:1.25;color:var(--muted);white-space:nowrap}
+#v71-team .ea-support-name .ea-support-presence[data-presence="online"]{color:#35bd83}
+#v71-team .ea-support-detail{font-size:11px;line-height:1.35;margin:0;color:var(--muted);overflow-wrap:anywhere}
 #v71-team .ea-support-note{font-size:11px;color:var(--muted);margin:2px 0 0;line-height:1.4}
 body.ea-light #v71-team .ea-support-avatar{background:#dceaf3;color:#214c68;border-color:#a0bdce}
-body.ea-light #v71-team .ea-support-duty[data-duty="true"]{color:#187542}
-@media(max-width:365px){#v71-team .ea-support-row{grid-template-columns:38px minmax(0,1fr) auto;padding:9px 8px;gap:7px}#v71-team .ea-support-row[data-duty="true"]{padding-left:6px}#v71-team .ea-support-avatar{width:38px;height:38px}#v71-team .ea-support-duty{font-size:9px}}
+body.ea-light #v71-team .ea-support-name .ea-support-presence[data-presence="online"]{color:#187542}
+@media(max-width:365px){#v71-team .ea-support-row{grid-template-columns:36px minmax(0,1fr);padding:8px;gap:8px}#v71-team .ea-support-avatar{width:36px;height:36px}#v71-team .ea-support-name strong{font-size:13px}}
 </style>
 </head>
 <body><style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden role="status" aria-live="polite"><canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas><div class="ea-gate"><div class="ea-title">ETHEREAL AQ</div><div class="ea-ref" aria-hidden="true">ETHEREAL AQ</div><div class="ea-sub">SUPPORT TEAM</div><div class="ea-track"><i id="ea-fill"></i></div><div class="ea-meta"><span id="ea-msg">Connecting</span><b id="ea-pct">0%</b></div></div></div>
@@ -1199,7 +1196,7 @@ for(const id of ['ea-winner-x','ea-winner-close','ea-winner-ok'])$(id).onclick=(
 
 // Read-only roster. Discord presence is independent of Time IN/OUT.
 let eaSupportRows=null,eaSupportFailed=false,eaSupportBusy=false,eaSupportEpoch=0,eaSupportOwner=null;
-const eaSupportPresenceLabels={online:'Online',idle:'Idle',dnd:'Do not disturb',offline:'Offline',unknown:'Awaiting sync',unlinked:'Not linked'};
+const eaSupportPresenceLabels={online:'Online',offline:'Offline',unknown:'Awaiting sync',unlinked:'Not linked'};
 function eaSupportReset(){
  eaSupportEpoch++;eaSupportBusy=false;eaSupportRows=null;eaSupportFailed=false;eaSupportOwner=null;
  $('v71-team').replaceChildren();$('v80-team-count').textContent='';
@@ -1231,28 +1228,30 @@ function eaSupportAvatar(r,self,presence){
  return wrap;
 }
 function eaSupportStatus(r){
- const value=Object.hasOwn(eaSupportPresenceLabels,r.discord_status)?r.discord_status:'unknown';
+ const raw=r.discord_status;
+ const value=['online','idle','dnd'].includes(raw)?'online':Object.hasOwn(eaSupportPresenceLabels,raw)?raw:'unknown';
  if(r.discord_linked===false)return 'unlinked';
- // A stale sync is unknown, never an invented offline status.
- if(['online','idle','dnd','offline'].includes(value)){
+ if(['online','offline'].includes(value)){
   const at=Date.parse(r.discord_updated_at||'');
   if(!Number.isFinite(at)||Date.now()-at>300000)return 'unknown';
  }
  return value;
 }
 function eaSupportDetail(r){
- if(r.on_duty===true)return 'On duty'+(Number.isFinite(Date.parse(r.active_since))?' · '+eaSupportElapsed(r.active_since):'');
+ // The line is the last recorded staff attendance activity, not Discord last seen.
  const t=Date.parse(r.last_activity||'');
  if(!Number.isFinite(t))return eaSupportRows!==null?'No activity recorded':'Last activity unavailable';
  const days=Math.floor(Math.max(0,Date.now()-t)/86400000);
  if(days>=45)return 'No activity in '+days+' days';
- return 'Last active '+eaSupportElapsed(r.last_activity)+' ago';
+ const date=new Intl.DateTimeFormat('en-US',{timeZone:'America/Sao_Paulo',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(t));
+ return 'Last active '+eaSupportElapsed(r.last_activity)+' ago · '+date;
 }
 function eaSupportElapsed(value){
  const minutes=Math.max(0,Math.floor((Date.now()-Date.parse(value))/60000));
  if(minutes<1)return 'less than 1 min';
- if(minutes>=1440)return Math.floor(minutes/1440)+'d '+Math.floor(minutes%1440/60)+'h';
- if(minutes>=60)return Math.floor(minutes/60)+'h '+(minutes%60)+'m';
+ const d=Math.floor(minutes/1440),h=Math.floor(minutes%1440/60);
+ if(d)return d+' '+(d===1?'day':'days');
+ if(h)return h+'h '+(minutes%60)+'m';
  return minutes+' min';
 }
 function eaSupportRender(){
@@ -1265,18 +1264,17 @@ function eaSupportRender(){
  for(const r of rows){
   const self=!!r.user_id&&r.user_id===member.user_id;
   const presence=eaSupportStatus(r);
-  const row=document.createElement('div');row.className='ea-support-row';row.dataset.self=String(self);row.dataset.duty=String(r.on_duty===true);
+  const row=document.createElement('div');row.className='ea-support-row';row.dataset.self=String(self);
   const info=document.createElement('div');info.className='ea-support-info';
   const heading=document.createElement('div');heading.className='ea-support-name';
   const name=document.createElement('strong');name.textContent=r.display_name;heading.append(name);
-  if(r.username){const handle=document.createElement('span');handle.textContent='@'+String(r.username).replace(/^@/,'');handle.title='Staff username';heading.append(handle);}
-  const status=document.createElement('p');status.className='ea-support-discord';status.textContent=r.role[0].toUpperCase()+r.role.slice(1)+' · Discord: '+eaSupportPresenceLabels[presence];
-  const detail=document.createElement('p');detail.className='ea-support-detail';detail.textContent=eaSupportDetail(r);if(Number.isFinite(Date.parse(r.last_activity)))detail.title=formatDate(r.last_activity);detail.dataset.supportRow=String(rows.indexOf(r));
-  info.append(heading,status,detail);
-  const duty=document.createElement('span');duty.className='ea-support-duty';duty.dataset.duty=String(r.on_duty===true);duty.textContent=r.on_duty===true?'On duty':r.on_duty===false?'Off duty':'Unknown';
-  row.append(eaSupportAvatar(r,self,presence),info,duty);team.append(row);
+  if(r.username){const handle=document.createElement('span');handle.className='ea-support-handle';handle.textContent='@'+String(r.username).replace(/^@/,'');handle.title='Staff username';heading.append(handle);}
+  const status=document.createElement('span');status.className='ea-support-presence';status.dataset.presence=presence;status.textContent=eaSupportPresenceLabels[presence];status.title='Discord: '+eaSupportPresenceLabels[presence];status.setAttribute('aria-label',status.title);heading.append(status);
+  const detail=document.createElement('p');detail.className='ea-support-detail';detail.textContent=eaSupportDetail(r);detail.title=Number.isFinite(Date.parse(r.last_activity))?'Last recorded staff attendance: '+formatDate(r.last_activity):'Staff attendance activity';detail.dataset.supportRow=String(rows.indexOf(r));
+  info.append(heading,detail);
+  row.append(eaSupportAvatar(r,self,presence),info);team.append(row);
  }
- if(eaSupportRows===null&&rows.length){const note=document.createElement('p');note.className='ea-support-note';note.textContent=eaSupportFailed?'Discord sync is unavailable. Duty data is shown separately.':'Loading Discord presence…';team.append(note);}
+ if(eaSupportRows===null&&rows.length){const note=document.createElement('p');note.className='ea-support-note';note.textContent=eaSupportFailed?'Discord sync is unavailable. Retrying automatically.':'Loading Discord presence…';team.append(note);}
 }
 async function eaSupportRefresh(){
  if(!member||signingOut||document.hidden||!client||eaSupportBusy)return;
