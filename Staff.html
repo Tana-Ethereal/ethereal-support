@@ -538,6 +538,69 @@ body.ea-light #dashboard .ea-cyber-rewards .ea-play-coin{
   #dashboard .ea-cyber-rewards .ea-play-coin svg{animation:none!important;transform:none!important}
 }
 </style>
+<style id="ea-profile-studio-v1">
+/* ETHEREAL AQ — Profile Studio V1.0. Original cosmetic palette and CSS art. */
+#ea-pc-studio{max-width:960px;margin:18px auto;padding:clamp(14px,3vw,24px);min-width:0;box-sizing:border-box}
+#ea-pc-studio .pc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+#ea-pc-studio h2,#ea-pc-dialog h2{margin:0;font-size:20px;letter-spacing:.02em}
+#ea-pc-studio .pc-layout{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1fr);gap:20px;align-items:start}
+#ea-pc-studio .pc-preview-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:5px}
+#ea-pc-studio .pc-preview-title strong{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+#ea-pc-studio .pc-preview-title button{padding:5px 9px;min-height:30px;font-size:11px}
+.pc-sample{isolation:isolate;position:relative;overflow:hidden;min-width:0;border:1px solid #315268;border-radius:18px;background:#101b26;color:#edf6ff}
+.pc-sample .pc-banner{height:112px;background:linear-gradient(145deg,#1d344a,#111d2c 66%,#2c3158);position:relative;overflow:hidden}
+.pc-sample[data-pc-banner="lunar_horizon"] .pc-banner,.pc-art[data-pc-banner="lunar_horizon"]{background:radial-gradient(circle at 74% 35%,#e2f7ff 0 10%,transparent 11%),radial-gradient(ellipse at 36% 130%,#4b7bb1 0 57%,transparent 58%),linear-gradient(135deg,#162035,#325c88 62%,#8aadd7)}
+.pc-sample[data-pc-banner="aurora_sky"] .pc-banner,.pc-art[data-pc-banner="aurora_sky"]{background:radial-gradient(ellipse at 12% 80%,#147d82 0%,transparent 62%),linear-gradient(125deg,#102238 15%,#38bba899 32%,#6964caaa 49%,#213052 62%,#151c33 80%);background-size:150% 150%;animation:pc-aurora 7s ease-in-out infinite alternate}
+@keyframes pc-aurora{to{background-position:100% 70%}}
+.pc-sample .pc-identity{padding:0 18px 18px;position:relative;z-index:1;min-height:110px}
+.pc-sample .pc-avatar{position:relative;margin-top:-38px;width:76px;height:76px;border-radius:50%;background:#253d54;color:#e3f7ff;border:4px solid #101b26;display:grid;place-items:center;font-size:28px;font-weight:800;box-sizing:border-box}
+.pc-avatar img,.pc-art-avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.pc-sample .pc-name{display:table;max-width:100%;margin:10px 0 3px;font-size:18px;font-weight:800;overflow-wrap:anywhere}
+.pc-sample .pc-sub{color:#a3b6cb;font-size:12px;margin:0;overflow-wrap:anywhere}
+.pc-sample .pc-bio{color:#c1cddc;font-size:12px;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+[data-pc-frame="celestial_orbit"]{box-shadow:0 0 0 2px #7ccbff,0 0 0 5px #346a90,0 0 17px #77caff8c!important;animation:pc-orbit 2.9s ease-in-out infinite alternate}
+[data-pc-frame="winter_crown"]{box-shadow:0 0 0 2px #e0faff,0 0 0 5px #8bbee5,0 0 0 7px #9d8fda88,0 0 19px #c4dcffb3!important;animation:pc-winter 3.4s ease-in-out infinite alternate}
+@keyframes pc-orbit{to{filter:brightness(1.2) drop-shadow(0 0 5px #69c5ff)}}
+@keyframes pc-winter{to{filter:brightness(1.13)}}
+[data-pc-nameplate="frost_signal"]{background:linear-gradient(105deg,#19354d,#2d6586)!important;color:#c2ebff!important;border:1px solid #598eb3!important;border-radius:7px;padding:3px 8px!important}
+[data-pc-nameplate="violet_nova"]{background:linear-gradient(110deg,#30274f,#5d367e,#30274f)!important;background-size:170% 100%!important;color:#f5deff!important;border:1px solid #9c72c7!important;border-radius:7px;padding:3px 8px!important;animation:pc-aurora 5s ease-in-out infinite alternate}
+.pc-sample .pc-particles,.pc-art .pc-particles{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.pc-particles i{display:none;position:absolute;left:var(--px);top:var(--py);width:var(--ps);height:var(--ps);border-radius:50%;background:#cbeaff;box-shadow:0 0 8px #7ccbff;animation:pc-spark var(--pd) var(--delay) ease-in-out infinite}
+[data-pc-effect="stardust"] .pc-particles i,[data-pc-effect="winter_glow"] .pc-particles i{display:block}
+[data-pc-effect="winter_glow"] .pc-particles i{border-radius:1px;transform:rotate(45deg);background:#ecfaff;box-shadow:0 0 9px #aedfff;animation:pc-snow var(--pd) var(--delay) linear infinite}
+@keyframes pc-spark{0%,100%{opacity:.15;translate:0 8px}50%{opacity:1;translate:4px -8px}}
+@keyframes pc-snow{0%{opacity:0;translate:-6px -25px}20%{opacity:.8}90%{opacity:.9}100%{opacity:0;translate:12px 70px}}
+#ea-pc-studio .pc-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0 0 12px}
+#ea-pc-studio .pc-tabs button{margin:0;padding:10px 6px;font-size:12px;background:var(--panel);color:var(--muted);border:1px solid #365268;border-radius:10px;white-space:normal;text-align:center}
+#ea-pc-studio .pc-tabs button[aria-pressed="true"]{color:var(--text);border-color:#7ccbff;box-shadow:inset 0 -2px #7ccbff}
+#ea-pc-studio .pc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#ea-pc-studio .pc-item{width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;gap:7px;text-align:left;margin:0;padding:9px;background:var(--panel);color:var(--text);border:1px solid #345066;border-radius:13px;box-sizing:border-box;min-width:0}
+#ea-pc-studio .pc-item[aria-pressed="true"]{border-color:#7ccbff;box-shadow:0 0 0 1px #7ccbff,0 3px 15px #7ccbff23}
+#ea-pc-studio .pc-item strong{font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+#ea-pc-studio .pc-item small{font-size:11px;color:var(--muted)}
+#ea-pc-studio .pc-item[data-owned="true"] small{color:#7ccbff}
+.pc-art{height:82px;position:relative;overflow:hidden;border-radius:8px;display:grid;place-items:center;background:radial-gradient(ellipse at center,#2b4660,#111b2b);color:#e3f5ff}
+.pc-art-avatar{display:grid;place-items:center;width:42px;height:42px;background:#20394d;border-radius:50%;font-weight:800;font-size:17px}
+.pc-art-name{font-size:13px;font-weight:800}
+#ea-pc-studio .pc-actions{margin-top:14px;display:grid;gap:8px}
+#ea-pc-studio .pc-actions button,#ea-pc-grant{width:100%;margin:0}
+#ea-pc-studio #ea-pc-confirm{background:#7ccbff;border:1px solid #7ccbff;color:#102132;font-weight:800}
+#ea-pc-studio #ea-pc-status{min-height:15px;margin:0;font-size:12px;overflow-wrap:anywhere}
+#ea-pc-studio .pc-error{color:#ef8b8b!important}
+#ea-pc-studio .pc-owner{margin-top:20px;padding-top:15px;border-top:1px solid #365268}
+#ea-pc-studio .pc-owner summary{font-weight:700}
+#ea-pc-studio .pc-owner form{display:grid;gap:10px;margin-top:12px}
+#ea-pc-studio .pc-owner label{min-width:0}
+#ea-pc-studio .pc-owner select{width:100%;max-width:100%;box-sizing:border-box}
+#ea-pc-dialog{width:min(420px,calc(100% - 28px));max-height:85dvh;overflow:auto;box-sizing:border-box;padding:17px;border-radius:21px;background:var(--panel);color:var(--text);border:1px solid #365268}
+#ea-pc-dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+#ea-pc-dialog .pc-dialog-head{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:14px}
+#ea-pc-dialog button{width:auto;min-width:35px;padding:6px 12px;margin:0}
+#v71-team button.pc-roster-link{display:inline-flex;width:auto;align-items:center;gap:4px;font-size:12px;margin:0;padding:3px 6px;background:transparent;border:1px solid #365268;color:var(--muted);border-radius:7px}
+#ea-shift-avatar[data-pc-frame],#ea-brand-avatar[data-pc-frame],#v71-team .ea-support-avatar[data-pc-frame]{position:relative}
+@media(max-width:700px){#ea-pc-studio .pc-layout{grid-template-columns:minmax(0,1fr);gap:16px}#ea-pc-studio{margin:12px auto;padding:14px}.pc-sample .pc-banner{height:92px}.pc-art{height:70px}}
+@media(prefers-reduced-motion:reduce){[data-pc-frame],[data-pc-nameplate],.pc-sample .pc-banner,.pc-art,.pc-particles i{animation:none!important}.pc-particles i{opacity:.55}}
+</style>
 </head>
 <body><style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden role="status" aria-live="polite"><canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas><div class="ea-gate"><div class="ea-title">ETHEREAL AQ</div><div class="ea-ref" aria-hidden="true">ETHEREAL AQ</div><div class="ea-sub">SUPPORT TEAM</div><div class="ea-track"><i id="ea-fill"></i></div><div class="ea-meta"><span id="ea-msg">Connecting</span><b id="ea-pct">0%</b></div></div></div>
 <div id="ea-da-banner" hidden role="alert"><strong>Disciplinary Action (DA)</strong><span id="ea-da-banner-reason"></span><span>You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</span></div><div id="ea-da-toast" hidden role="alert"></div>
@@ -568,7 +631,7 @@ body.ea-light #dashboard .ea-cyber-rewards .ea-play-coin{
 </section>
 <section id="dashboard" data-ea-page="home" hidden aria-labelledby="dashboard-title">
 <div class="hero"><div><h1 id="dashboard-title">Dashboard</h1><p id="welcome"></p></div><div class="actions"><button id="refresh" class="secondary" aria-label="Refresh access" title="Refresh access"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6"/></svg></button><button id="logout" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg></button></div></div>
-<nav class="v7-nav" aria-label="Staff navigation" role="tablist"><button type="button" role="tab" data-v7-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</button><button type="button" role="tab" data-v7-tab="attendance" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l-4 3"/></svg>Time In</button><button type="button" role="tab" data-v7-tab="rank" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 1h10"/></svg>Rankings</button><button type="button" role="tab" data-v7-tab="discipline" aria-selected="false">Disciplinary Action</button><button type="button" role="tab" data-v7-tab="staff" aria-selected="false" hidden>Staff Members</button><button type="button" role="tab" data-v7-tab="account" aria-selected="false">Account Settings</button><button type="button" role="tab" data-v7-tab="live" aria-selected="false">Live Staff Status</button><button type="button" role="tab" data-v7-tab="notifications" aria-selected="false">Notifications <span id="v77-count"></span></button><button type="button" role="tab" data-v7-tab="logs" aria-selected="false" hidden>Activity Logs</button></nav>
+<nav class="v7-nav" aria-label="Staff navigation" role="tablist"><button type="button" role="tab" data-v7-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</button><button type="button" role="tab" data-v7-tab="attendance" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l-4 3"/></svg>Time In</button><button type="button" role="tab" data-v7-tab="rank" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 1h10"/></svg>Rankings</button><button type="button" role="tab" data-v7-tab="discipline" aria-selected="false">Disciplinary Action</button><button type="button" role="tab" data-v7-tab="staff" aria-selected="false" hidden>Staff Members</button><button type="button" role="tab" data-v7-tab="account" aria-selected="false">Account Settings</button><button type="button" role="tab" data-v7-tab="cosmetics" aria-selected="false">Profile Studio</button><button type="button" role="tab" data-v7-tab="live" aria-selected="false">Live Staff Status</button><button type="button" role="tab" data-v7-tab="notifications" aria-selected="false">Notifications <span id="v77-count"></span></button><button type="button" role="tab" data-v7-tab="logs" aria-selected="false" hidden>Activity Logs</button></nav>
 
 <section class="card v71" data-v7-page="live" data-v7-hidden><h2>Live Staff Status</h2><p>Updates every 30 seconds. On Duty indicates an open shift.</p><div id="v77-live" class="v77-list" aria-live="polite"></div></section>
 <section class="card v71" data-v7-page="notifications" data-v7-hidden><h2>Notifications</h2><form id="v77-publish" hidden><label>Title<input id="v77-title" maxlength="120" required></label><label>Message<textarea id="v77-message" maxlength="2000" required></textarea></label><label>Category<select id="v77-category"><option value="announcement">Announcement</option><option value="update">Update</option><option value="warning">Warning</option><option value="event">Event</option></select></label><button>Publish notification</button><p id="v77-publish-status" role="status"></p></form><div id="v77-notifications" class="v77-list" aria-live="polite"></div></section>
@@ -584,10 +647,40 @@ body.ea-light #dashboard .ea-cyber-rewards .ea-play-coin{
 </div>
 <section class="card profile-v6" data-v7-page="account" aria-labelledby="profile-settings-title">
 <div class="att-summary"><h2 id="profile-settings-title">Account Settings</h2><button id="profile-refresh" class="secondary" disabled>Refresh</button></div>
-<details><summary>Edit profile</summary><form id="profile-bio-form"><label>Biography <textarea id="profile-bio" maxlength="160" rows="3" disabled></textarea></label><button id="profile-bio-save" disabled>Save biography</button></form>
+<button class="secondary" id="ea-pc-open" type="button">Open Profile Studio</button><details><summary>Edit profile</summary><form id="profile-bio-form"><label>Biography <textarea id="profile-bio" maxlength="160" rows="3" disabled></textarea></label><button id="profile-bio-save" disabled>Save biography</button></form>
 <form id="profile-avatar-form"><label>Profile photo <input id="profile-file" type="file" accept="image/gif,image/jpeg,image/png,image/webp" disabled></label><p>GIF, JPEG, PNG or WebP. Maximum 5 MB.</p><button id="profile-avatar-save" disabled>Save photo</button><button type="button" id="profile-avatar-remove" class="secondary" disabled>Remove photo</button></form></details>
 <details><summary>Country</summary><form id="v74-country-form"><label>Country code (BR = Brazil, PH = Philippines, US = United States)<input id="v74-country" maxlength="2" pattern="[A-Za-z]{2}" placeholder="BR"></label><button>Save country</button><p id="v74-country-status" role="status"></p></form></details><details><summary>Change password</summary><form id="profile-password-form"><label>New password <input id="profile-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required disabled></label><label>Confirm new password <input id="profile-confirm" type="password" autocomplete="new-password" required disabled></label><button id="profile-password-save" disabled>Change password</button></form></details>
 <p id="profile-status" class="status" role="status" aria-live="polite"></p></section>
+<section id="ea-pc-studio" class="card" data-v7-page="cosmetics" data-v7-hidden aria-labelledby="ea-pc-title">
+  <div class="pc-head"><h2 id="ea-pc-title">Profile Studio</h2><button type="button" class="secondary" id="ea-pc-retry">Reload</button></div>
+  <div class="pc-layout">
+    <div><div class="pc-preview-title"><strong id="ea-pc-preview-label">Profile preview</strong><button type="button" class="secondary" id="ea-pc-reset">Reset preview</button></div><div id="ea-pc-preview"></div></div>
+    <div>
+      <div class="pc-tabs" id="ea-pc-tabs" role="group" aria-label="Cosmetic categories">
+        <button type="button" data-pc-slot="frame" aria-pressed="true">Avatar frames</button>
+        <button type="button" data-pc-slot="banner" aria-pressed="false">Banners</button>
+        <button type="button" data-pc-slot="nameplate" aria-pressed="false">Nameplates</button>
+        <button type="button" data-pc-slot="effect" aria-pressed="false">Profile effects</button>
+      </div>
+      <div class="pc-grid" id="ea-pc-items"></div>
+      <div class="pc-actions">
+        <button type="button" id="ea-pc-confirm" disabled>Select a cosmetic</button>
+        <button type="button" class="secondary" id="ea-pc-remove" hidden>Unequip current item</button>
+        <p id="ea-pc-status" role="status" aria-live="polite">Loading your collection…</p>
+      </div>
+    </div>
+  </div>
+  <details class="pc-owner" id="ea-pc-owner" hidden>
+    <summary>Manage exclusive rewards</summary>
+    <form id="ea-pc-grant-form">
+      <label>Staff member<select id="ea-pc-target" required></select></label>
+      <label>Exclusive cosmetic<select id="ea-pc-reward" required></select></label>
+      <button type="submit" id="ea-pc-grant" disabled>Grant reward</button>
+      <p id="ea-pc-grant-status" role="status" aria-live="polite"></p>
+    </form>
+  </details>
+</section>
+
 <section id="staff-management" data-v7-page="staff" class="card staff-section" hidden aria-labelledby="staff-title">
 <div class="att-summary"><h2 id="staff-title">Staff Members</h2><button id="staff-refresh" class="secondary" disabled>Refresh</button></div>
 <details id="v78-requests"><summary>Account Requests</summary><button type="button" id="v78-refresh" class="secondary">Refresh requests</button><p id="v78-status" role="status"></p><div id="v78-list"></div></details>
@@ -696,6 +789,11 @@ body.ea-light #dashboard .ea-cyber-rewards .ea-play-coin{
 </section>
 </section>
 </main>
+<dialog id="ea-pc-dialog" aria-labelledby="ea-pc-dialog-title">
+  <div class="pc-dialog-head"><h2 id="ea-pc-dialog-title">Staff profile</h2><button type="button" class="secondary" id="ea-pc-dialog-close" aria-label="Close profile">✕</button></div>
+  <div id="ea-pc-other"></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -726,7 +824,7 @@ function notice(message, error=false) {
   $('notice').className='status'+(error?' error':'');
 }
 function hideDashboard() {
-  member=null; eaSupportReset(); if($('ea-winner-dialog').open)$('ea-winner-dialog').close(); eaHeaderClear(); v77Clear(); v74Clear(); v7Navigate('home'); resetProfile(); resetStaff(); resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
+  member=null; eaPCReset(); eaSupportReset(); if($('ea-winner-dialog').open)$('ea-winner-dialog').close(); eaHeaderClear(); v77Clear(); v74Clear(); v7Navigate('home'); resetProfile(); resetStaff(); resetAttendance(); resetRanking(); resetDiscipline(); $('dashboard').hidden=true; $('login').hidden=false;
   for(const id of ['display-name','role','member-status','welcome','dash-status']) $(id).textContent='';
 }
 function showMember(row) {
@@ -752,6 +850,7 @@ function showMember(row) {
   void v77Refresh();
   void finalRefresh();
   void eaSupportRefresh();
+  eaPCOnMember();
 }
 function resetAttendance(){
   attGeneration++; attBusy=false; attState=null; $('time-in').removeAttribute('data-da-blocked');
@@ -1324,7 +1423,7 @@ let eaReportOwner=null,eaReportSeq=0,eaReportText=[];
 let v7Page='home';
 function v7Navigate(page){
  if(['staff','logs'].includes(page)&&member?.role!=='owner')page='home';
- v7Page=page; eaReportAccess(page); $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
+ v7Page=page; if(page==="cosmetics"&&member){eaPCOnMember();eaPCRender();} eaReportAccess(page); $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
  for(const el of document.querySelectorAll('[data-v7-page]'))el.toggleAttribute('data-v7-hidden',!el.dataset.v7Page.split(' ').includes(page));
  for(const b of document.querySelectorAll('[data-v7-tab]')){b.setAttribute('aria-selected',String(b.dataset.v7Tab===page));if(['staff','logs'].includes(b.dataset.v7Tab))b.hidden=member?.role!=='owner';}
 }
@@ -1671,7 +1770,7 @@ function eaSupportRender(){
   const status=document.createElement('span');status.className='ea-support-presence';status.dataset.presence=presence;status.textContent=eaSupportPresenceLabels[presence];status.title='Discord: '+eaSupportPresenceLabels[presence];status.setAttribute('aria-label',status.title);heading.append(status);
   const detail=document.createElement('p');detail.className='ea-support-detail';detail.textContent=eaSupportDetail(r);detail.title=Number.isFinite(Date.parse(r.last_activity))?'Last recorded staff attendance: '+formatDate(r.last_activity):'Staff attendance activity';detail.dataset.supportRow=String(rows.indexOf(r));
   info.append(heading,detail);
-  row.append(eaSupportAvatar(r,self,presence),info);team.append(row);
+  const avatar=eaSupportAvatar(r,self,presence);eaPCRoster(r,avatar,name,heading);row.append(avatar,info);team.append(row);
  }
  if(eaSupportRows===null&&rows.length){const note=document.createElement('p');note.className='ea-support-note';note.textContent=eaSupportFailed?'Discord sync is unavailable. Retrying automatically.':'Loading Discord presence…';team.append(note);}
 }
@@ -1685,7 +1784,7 @@ async function eaSupportRefresh(){
   const {data,error}=await client.rpc('ethereal_staff_support_team_v79');
   if(!valid())return;
   if(error||!Array.isArray(data)||!data.every(r=>r&&typeof r.user_id==='string'&&typeof r.display_name==='string'&&roles.has(r.role)&&typeof r.on_duty==='boolean'))throw Error('Support roster unavailable');
-  eaSupportRows=data.filter(eaSupportMaySee);eaSupportFailed=false;eaSupportRender();
+  eaSupportRows=data.filter(eaSupportMaySee);eaSupportFailed=false;eaSupportRender();if(v7Page==="cosmetics")eaPCOwnerRender();
  }catch(e){if(valid()){eaSupportRows=null;eaSupportFailed=true;eaSupportRender();console.warn('Support Team V7.9: unable to read roster.');}}
  finally{if(epoch===eaSupportEpoch)eaSupportBusy=false;}
 }
@@ -1699,6 +1798,211 @@ function eaSupportTick(){
 setInterval(eaSupportRefresh,30000);
 setInterval(eaSupportTick,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void eaSupportRefresh();});
+
+/* Profile Studio: separate from attendance, ranking and currency state. */
+const eaPCSlots=['frame','banner','nameplate','effect'];
+const eaPCArt=Object.freeze({
+ celestial_orbit:'frame',winter_crown:'frame',lunar_horizon:'banner',aurora_sky:'banner',
+ frost_signal:'nameplate',violet_nova:'nameplate',stardust:'effect',winter_glow:'effect'
+});
+let eaPCState=null,eaPCVisible={},eaPCBusy=false,eaPCPublicBusy=false,eaPCEpoch=0,eaPCSlot='frame',eaPCSelected=null;
+let eaPCUser=null,eaPCFailed=false;
+const eaPCValid=(id,slot)=>typeof id==='string'&&Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot;
+function eaPCItems(value){
+ const out={};
+ for(const slot of eaPCSlots){const id=value?.[slot];if(eaPCValid(id,slot))out[slot]=id;}
+ return out;
+}
+function eaPCData(value){
+ if(!value||!Array.isArray(value.catalog))throw Error('Profile Studio returned an invalid response.');
+ const catalog=value.catalog.filter(c=>c&&eaPCValid(c.id,c.slot)&&typeof c.title==='string'&&['free','exclusive'].includes(c.availability)).map(c=>({...c,owned:c.owned===true}));
+ return {catalog,equipped:eaPCItems(value.equipped)};
+}
+function eaPCNotice(text='',error=false){const el=$('ea-pc-status');el.textContent=text;el.classList.toggle('pc-error',error);}
+function eaPCNew(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
+function eaPCAttr(el,slot,id){
+ if(!el)return;
+ const attr='data-pc-'+slot;
+ if(eaPCValid(id,slot)){if(el.getAttribute(attr)!==id)el.setAttribute(attr,id);}
+ else el.removeAttribute(attr);
+}
+function eaPCPhoto(userId){
+ if(userId===member?.user_id){const p=$('profile-avatar');if(p&&!p.hidden&&p.getAttribute('src'))return p.getAttribute('src');}
+ const rows=finalAvatars.filter(a=>a.user_id===userId);
+ return rows.length===1?finalURLs.get(rows[0].avatar_path)||'':'';
+}
+function eaPCAvatar(name,url,className='pc-avatar'){
+ const el=eaPCNew('span',className);const initial=String(name||'?').slice(0,1).toUpperCase();el.textContent=initial;
+ if(url){const img=document.createElement('img');img.src=url;img.alt='';img.onerror=()=>{el.textContent=initial;};el.replaceChildren(img);}
+ return el;
+}
+function eaPCParticles(){
+ const el=eaPCNew('span','pc-particles');el.setAttribute('aria-hidden','true');
+ for(let n=0;n<12;n++){
+  const p=document.createElement('i');
+  p.style.setProperty('--px',((n*37+13)%93)+'%');p.style.setProperty('--py',((n*29+12)%95)+'%');
+  p.style.setProperty('--ps',(n%3+2)+'px');p.style.setProperty('--pd',(3.2+n%4*.65)+'s');p.style.setProperty('--delay',(-n*.63)+'s');el.append(p);
+ }
+ return el;
+}
+function eaPCCard(row,items,bio=''){
+ const root=eaPCNew('article','pc-sample');eaPCAttr(root,'banner',items.banner);eaPCAttr(root,'effect',items.effect);
+ const banner=eaPCNew('div','pc-banner');banner.setAttribute('aria-hidden','true');
+ const identity=eaPCNew('div','pc-identity');const avatar=eaPCAvatar(row.display_name,eaPCPhoto(row.user_id));eaPCAttr(avatar,'frame',items.frame);
+ const name=eaPCNew('strong','pc-name',row.display_name||'Staff');eaPCAttr(name,'nameplate',items.nameplate);
+ identity.append(avatar,name,eaPCNew('p','pc-sub',String(row.role||'Staff').toUpperCase()));
+ if(bio)identity.append(eaPCNew('p','pc-bio',bio));
+ root.append(banner,identity,eaPCParticles());return root;
+}
+function eaPCOwn(){return eaPCState?.equipped||{};}
+function eaPCFor(row){return row.user_id===member?.user_id?eaPCOwn():eaPCItems(eaPCVisible[row.user_id]);}
+function eaPCSelf(){
+ const e=member?eaPCOwn():{};
+ for(const id of ['profile-avatar','ea-shift-avatar','ea-brand-avatar'])eaPCAttr($(id),'frame',e.frame);
+ eaPCAttr($('display-name'),'nameplate',e.nameplate);
+}
+function eaPCPreview(){
+ const root=$('ea-pc-preview');root.replaceChildren();
+ if(!member)return;
+ const item=eaPCState?.catalog.find(c=>c.id===eaPCSelected&&c.slot===eaPCSlot);
+ const actual=eaPCOwn();const e={...actual};
+ if(item)e[item.slot]=item.id;
+ $('ea-pc-preview-label').textContent=item&&actual[item.slot]!==item.id?'Preview · not equipped':'Your profile';
+ root.append(eaPCCard(member,e,$('profile-bio-display').hidden?'':$('profile-bio-display').textContent));
+}
+function eaPCArtTile(item){
+ const art=eaPCNew('div','pc-art');
+ if(item.slot==='frame'){const av=eaPCAvatar(member?.display_name,eaPCPhoto(member?.user_id),'pc-art-avatar');eaPCAttr(av,'frame',item.id);art.append(av);}
+ if(item.slot==='banner')eaPCAttr(art,'banner',item.id);
+ if(item.slot==='nameplate'){const t=eaPCNew('span','pc-art-name',member?.display_name||'Staff');eaPCAttr(t,'nameplate',item.id);art.append(t);}
+ if(item.slot==='effect'){eaPCAttr(art,'effect',item.id);art.append(eaPCAvatar(member?.display_name,eaPCPhoto(member?.user_id),'pc-art-avatar'),eaPCParticles());}
+ return art;
+}
+function eaPCOwnerRender(){
+ const owner=!!member&&member.role==='owner';$('ea-pc-owner').hidden=!owner;
+ const target=$('ea-pc-target'),reward=$('ea-pc-reward'),prevT=target.value,prevR=reward.value;
+ target.replaceChildren();reward.replaceChildren();
+ const option=(value,label)=>{const o=eaPCNew('option','',label);o.value=value;return o;};
+ target.append(option('','Select a member'));reward.append(option('','Select a reward'));
+ if(owner&&eaPCState){
+  const map=new Map();
+  for(const r of eaSupportRows??[]){if(r.user_id&&eaSupportMaySee(r))map.set(r.user_id,r);}
+  map.set(member.user_id,member);
+  for(const r of map.values())target.append(option(r.user_id,r.display_name));
+  for(const c of eaPCState.catalog.filter(c=>c.availability==='exclusive'))reward.append(option(c.id,c.title));
+ }
+ if([...target.options].some(o=>o.value===prevT))target.value=prevT;
+ if([...reward.options].some(o=>o.value===prevR))reward.value=prevR;
+ $('ea-pc-grant').disabled=!owner||eaPCBusy||!eaPCState||!target.value||!reward.value;
+}
+function eaPCRender(){
+ const root=$('ea-pc-items');root.replaceChildren();
+ const state=eaPCState;
+ for(const b of $('ea-pc-tabs').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.pcSlot===eaPCSlot));
+ const cards=state?.catalog.filter(c=>c.slot===eaPCSlot)||[];
+ for(const c of cards){
+  const b=eaPCNew('button','pc-item');b.type='button';b.dataset.item=c.id;b.dataset.owned=String(c.owned);b.setAttribute('aria-pressed',String(c.id===eaPCSelected));
+  b.disabled=eaPCBusy;
+  b.append(eaPCArtTile(c),eaPCNew('strong','',c.title),eaPCNew('small','',state.equipped[c.slot]===c.id?'Equipped':c.owned?'Unlocked':c.availability==='free'?'Free':'Exclusive reward'));
+  b.onclick=()=>{eaPCSelected=c.id;eaPCRender();};root.append(b);
+ }
+ if(!state)root.append(eaPCNew('p','muted',eaPCFailed?'Collection unavailable.':'Loading collection…'));
+ const item=cards.find(c=>c.id===eaPCSelected),confirm=$('ea-pc-confirm');
+ const equipped=state?.equipped[eaPCSlot];
+ confirm.textContent=eaPCBusy?'Please wait…':!item?'Select a cosmetic':equipped===item.id?'Equipped':item.owned?'Equip cosmetic':item.availability==='free'?'Claim free reward':'Locked · Owner reward';
+ confirm.disabled=eaPCBusy||!item||equipped===item.id||(!item.owned&&item.availability!=='free');
+ $('ea-pc-remove').hidden=!equipped;$('ea-pc-remove').disabled=eaPCBusy;
+ $('ea-pc-retry').disabled=eaPCBusy;$('ea-pc-reset').disabled=eaPCBusy;
+ eaPCPreview();eaPCOwnerRender();
+}
+function eaPCReset(){
+ eaPCEpoch++;eaPCUser=null;eaPCBusy=eaPCPublicBusy=false;eaPCState=null;eaPCVisible={};eaPCSlot='frame';eaPCSelected=null;eaPCFailed=false;
+ if($('ea-pc-dialog').open)$('ea-pc-dialog').close();$('ea-pc-other').replaceChildren();
+ $('ea-pc-owner').open=false;$('ea-pc-grant-status').textContent='';
+ eaPCNotice('Loading your collection…');eaPCSelf();eaPCRender();
+}
+function eaPCOnMember(){
+ if(!member||signingOut)return;
+ const identity=member.user_id+':'+member.role;
+ if(identity!==eaPCUser){
+  eaPCReset();eaPCUser=identity;
+  void eaPCAction('state');void eaPCPublicRefresh();
+ }else eaPCSelf();
+}
+async function eaPCAction(action,args={}){
+ if(!member||signingOut||!client||eaPCBusy)return false;
+ const id=member.user_id,role=member.role,epoch=eaPCEpoch;
+ const current=()=>eaPCEpoch===epoch&&member?.user_id===id&&member?.role===role&&!signingOut;
+ eaPCBusy=true;eaPCFailed=false;eaPCNotice(action==='state'?'Loading your collection…':'Saving…');eaPCRender();
+ try{
+  const {data,error}=await client.rpc('ethereal_profile_cosmetics_v1',{p_action:action,...args});
+  if(!current())return false;
+  if(error)throw error;
+  eaPCState=eaPCData(data);eaPCSelf();
+  if(action==='grant')$('ea-pc-grant-status').textContent='Exclusive reward granted.';
+  eaPCNotice(({claim:'Reward unlocked. Equip it when you are ready.',equip:'Cosmetic equipped.',unequip:'Cosmetic removed.',grant:'Reward granted.'})[action]||'');
+  if(action==='equip'||action==='unequip'){eaSupportRender();void eaPCPublicRefresh();}
+  return true;
+ }catch(e){
+  if(current()){
+   eaPCFailed=!eaPCState;
+   const missing=['PGRST202','42883'].includes(String(e?.code));
+   const msg=missing?'Profile Studio needs its SQL installation. Contact the Owner.':action==='state'?'Could not load your collection. Try Reload.':'Could not save the change. Try again.';
+   eaPCNotice(msg,true);
+   if(action==='grant')$('ea-pc-grant-status').textContent=msg;
+  }
+  return false;
+ }finally{if(current()){eaPCBusy=false;eaPCRender();}}
+}
+async function eaPCPublicRefresh(){
+ if(!member||signingOut||!client||eaPCPublicBusy||document.hidden)return;
+ const id=member.user_id,role=member.role,epoch=eaPCEpoch;
+ const current=()=>eaPCEpoch===epoch&&member?.user_id===id&&member?.role===role&&!signingOut;
+ eaPCPublicBusy=true;
+ try{
+  const {data,error}=await client.rpc('ethereal_profile_visible_v1');
+  if(!current()||error||!data||typeof data!=='object'||Array.isArray(data))return;
+  const next={};
+  for(const [uid,items] of Object.entries(data))if(/^[0-9a-f-]{36}$/i.test(uid))next[uid]=eaPCItems(items);
+  eaPCVisible=next;eaSupportRender();
+ }catch{}finally{if(current())eaPCPublicBusy=false;}
+}
+function eaPCRoster(row,avatar,name,heading){
+ if(!row.user_id||!eaSupportMaySee(row))return;
+ const style=eaPCFor(row);eaPCAttr(avatar,'frame',style.frame);eaPCAttr(name,'nameplate',style.nameplate);
+ const button=eaPCNew('button','pc-roster-link','Profile');button.type='button';button.setAttribute('aria-label','View profile of '+row.display_name);
+ button.onclick=()=>{
+  if(!member||!eaSupportMaySee(row))return;
+  const current=(eaSupportRows??eaSupportFallback()).find(x=>x.user_id===row.user_id);
+  if(!current||!eaSupportMaySee(current))return;
+  $('ea-pc-other').replaceChildren(eaPCCard(current,eaPCFor(current)));
+  if(!$('ea-pc-dialog').open)$('ea-pc-dialog').showModal();
+ };heading.append(button);
+}
+$('ea-pc-tabs').addEventListener('click',e=>{
+ const b=e.target.closest('[data-pc-slot]');if(!b||eaPCBusy)return;
+ eaPCSlot=b.dataset.pcSlot;eaPCSelected=eaPCOwn()[eaPCSlot]||null;eaPCRender();
+});
+$('ea-pc-reset').onclick=()=>{eaPCSelected=null;eaPCPreview();eaPCRender();};
+$('ea-pc-retry').onclick=()=>{void eaPCAction('state');void eaPCPublicRefresh();};
+$('ea-pc-confirm').onclick=()=>{
+ const item=eaPCState?.catalog.find(c=>c.id===eaPCSelected);if(!item||eaPCBusy)return;
+ if(item.owned)void eaPCAction('equip',{p_item:item.id});
+ else if(item.availability==='free')void eaPCAction('claim',{p_item:item.id});
+};
+$('ea-pc-remove').onclick=()=>{eaPCSelected=null;void eaPCAction('unequip',{p_slot:eaPCSlot});};
+$('ea-pc-dialog-close').onclick=()=>$('ea-pc-dialog').close();
+$('ea-pc-target').onchange=eaPCOwnerRender;$('ea-pc-reward').onchange=eaPCOwnerRender;
+$('ea-pc-grant-form').onsubmit=e=>{
+ e.preventDefault();if(member?.role!=='owner'||eaPCBusy)return;
+ const t=$('ea-pc-target'),r=$('ea-pc-reward');if(!t.value||!r.value)return;
+ if(!window.confirm('Grant '+r.selectedOptions[0].textContent+' to '+t.selectedOptions[0].textContent+'?'))return;
+ void eaPCAction('grant',{p_item:r.value,p_target:t.value});
+};
+$('ea-pc-open').onclick=()=>{if(member)document.querySelector('[data-v7-tab="cosmetics"]').click();};
+new MutationObserver(()=>{if(member&&v7Page==='cosmetics')eaPCPreview();}).observe($('profile-avatar'),{attributes:true,attributeFilter:['hidden','src']});
+new MutationObserver(()=>{if(member&&v7Page==='cosmetics')eaPCPreview();}).observe($('profile-bio-display'),{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+setInterval(()=>{if(member&&!document.hidden){void eaPCPublicRefresh();if(v7Page==='cosmetics'&&!eaPCBusy)void eaPCAction('state');}},60000);
 
 init();
 </script>
