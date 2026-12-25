@@ -387,11 +387,127 @@ body.ea-light #v74-copy{background:#e2edf4;border-color:#9cbacf;color:#245b7c}
 #ea-report-copy-all{width:100%}
 @media(max-width:410px){.ea-report-controls{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style id="ea-cyber-rewards-v79">
+/* Ethereal AQ — Cyber Monday visual update. Only Playtime Rewards and IODA. */
+#dashboard .ea-cyber-card {
+  --cyber:#79eaff;--cyber-bright:#c7f9ff;--cyber-ink:#e8f4ff;--cyber-muted:#9aafc3;
+  --cyber-edge:#22495e;--cyber-dark:#070e18;--cyber-track:#192c3d;
+  position:relative;isolation:isolate;min-width:0;
+  padding:14px!important;gap:12px;border:1px solid var(--cyber-edge);
+  border-radius:15px;
+  background:linear-gradient(140deg,#0d1c2a 0%,#080e16 44%,#0b121d 100%);
+  box-shadow:inset 0 1px 0 #7aeaff16,0 6px 22px #0004;
+}
+#dashboard .ea-cyber-card::before,#dashboard .ea-cyber-card::after {
+  content:"";position:absolute;pointer-events:none;width:37px;height:17px;z-index:1;
+}
+#dashboard .ea-cyber-card::before {top:-1px;left:15px;border-top:2px solid var(--cyber);transform:skewX(-38deg);filter:drop-shadow(0 0 5px #58d9ff88)}
+#dashboard .ea-cyber-card::after {bottom:-1px;right:15px;border-bottom:2px solid #5489fd;transform:skewX(-38deg)}
+#dashboard .ea-cyber-card .ea-play-heading {color:var(--cyber-ink);font-size:18px;font-weight:780;gap:10px}
+#dashboard .ea-cyber-card .ea-play-heading>span,
+#dashboard .ea-cyber-card :is(.ea-play-coin,.ea-play-star) {
+  border:1px solid #376c87;border-radius:9px;color:var(--cyber);
+  background:linear-gradient(145deg,#173747,#0a1825);box-shadow:inset 0 0 10px #5de3ff14,0 0 14px #36ceff18;
+  animation:none;
+}
+#dashboard .ea-cyber-card .ea-play-heading>span {width:36px;height:36px}
+#dashboard .ea-cyber-card :is(.ea-play-coin,.ea-play-star){width:39px;height:39px}
+#dashboard .ea-cyber-card :is(.ea-play-coin,.ea-play-star) svg{width:23px;height:23px;filter:drop-shadow(0 0 4px #7aeaff44)}
+#dashboard .ea-cyber-card .ea-play-inner {
+  position:relative;min-width:0;padding:13px 12px;border:1px solid #37677f;border-radius:11px;
+  background:linear-gradient(100deg,#142c40a0,#0b1420ef 48%,#101c2bde),
+    repeating-linear-gradient(90deg,transparent 0 23px,#81eaff0c 23px 24px),
+    repeating-linear-gradient(0deg,#183040 0 23px,#447a8b 23px 24px);
+  box-shadow:inset 0 1px 0 #8aeaff25,inset 3px 0 0 #54ddff80;
+}
+#dashboard .ea-cyber-card .ea-play-top{
+  display:grid;grid-template-columns:39px minmax(0,1fr) auto;gap:7px 9px;align-items:center;
+}
+#dashboard .ea-cyber-card .ea-play-value {line-height:1.4;min-width:0;overflow-wrap:anywhere}
+#dashboard .ea-cyber-card .ea-play-value small,#dashboard .ea-cyber-card .ea-play-note,
+#dashboard .ea-cyber-card .ea-play-bottom,#dashboard .ea-cyber-card .ea-ioda-line small{color:var(--cyber-muted)}
+#dashboard .ea-cyber-card .ea-play-value>b{color:var(--cyber-ink);font-weight:750;line-height:1.32}
+#dashboard .ea-cyber-card #ea-coins-today{
+  display:inline-block;max-width:100%;font-size:clamp(25px,7.5vw,38px);font-weight:800;
+  letter-spacing:-.06em;line-height:1.12;color:var(--cyber);
+  text-shadow:0 0 16px #6deaff45;overflow-wrap:anywhere;
+}
+#dashboard .ea-cyber-card .ea-play-badge {
+  align-self:start;justify-self:end;border:1px solid #3a758d;border-radius:6px;
+  background:linear-gradient(145deg,#143749,#0c2537);color:var(--cyber-bright);
+  padding:6px 7px;box-shadow:inset 0 0 10px #4fe1ff14;font-size:9.5px;white-space:nowrap;
+}
+#dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress){
+  height:10px;width:100%;border:1px solid #305368;border-radius:4px;background:var(--cyber-track);
+  box-shadow:0 0 7px #49dfff16;
+}
+#dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress)::-webkit-progress-bar{background:var(--cyber-track);border-radius:3px}
+#dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress)::-webkit-progress-value {
+  background:repeating-linear-gradient(110deg,transparent 0 10px,#061f3a29 10px 12px),linear-gradient(90deg,#3277f2,#45cfff 68%,#9af5ff);
+  border-radius:3px;box-shadow:0 0 10px #5deaff72;
+}
+#dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress)::-moz-progress-bar{background:linear-gradient(90deg,#3277f2,#45cfff 68%,#9af5ff);border-radius:3px}
+#dashboard .ea-cyber-card .ea-play-bottom{margin-top:10px;gap:5px 8px;font-size:11px;line-height:1.4}
+#dashboard .ea-cyber-card .ea-play-bottom>span:first-child{color:var(--cyber-ink);font-weight:650}
+#dashboard .ea-cyber-card .ea-play-periods {gap:7px}
+#dashboard .ea-cyber-card .ea-play-periods>div {
+  position:relative;min-width:0;gap:5px;padding:10px 8px;border:1px solid #2b4a60;border-radius:9px;
+  background:linear-gradient(155deg,#122536,#0b1521 78%);box-shadow:inset 0 1px 0 #7aeaff14;
+}
+#dashboard .ea-cyber-card .ea-play-periods>div::before{content:"";position:absolute;top:0;left:9px;width:22px;height:2px;background:var(--cyber);opacity:.65}
+#dashboard .ea-cyber-card .ea-play-periods>div small{font-size:10.5px;color:var(--cyber-muted)}
+#dashboard .ea-cyber-card .ea-play-periods>div strong{color:var(--cyber-ink);font-size:clamp(11px,3.4vw,14px);font-variant-numeric:tabular-nums}
+#dashboard .ea-cyber-card .ea-play-periods>div b{color:var(--cyber);font-size:10.5px}
+#dashboard .ea-cyber-card .ea-ioda-line{margin:15px 0 8px;gap:6px 9px}
+#dashboard .ea-cyber-card .ea-ioda-line strong{font-size:clamp(18px,5.4vw,24px);color:var(--cyber);text-shadow:0 0 13px #6deaff35}
+#dashboard .ea-cyber-card .ea-ioda-milestones{gap:4px;margin:8px 0 4px}
+#dashboard .ea-cyber-card .ea-ioda-milestones span{
+  border:1px solid #31495e;background:#142334;border-radius:5px;
+  padding:6px 1px;color:var(--cyber-muted);font-size:9px;font-weight:750;
+}
+#dashboard .ea-cyber-card .ea-ioda-milestones span[data-earned="true"]{
+  border-color:#4fd4ed;background:linear-gradient(140deg,#185979,#123b56);color:var(--cyber-bright);
+  box-shadow:inset 0 0 7px #55daff22,0 0 8px #5ce8ff18;
+}
+#dashboard .ea-cyber-card .ea-ioda-milestones span[data-next="true"]{border:1px dashed var(--cyber);color:var(--cyber-bright)}
+#dashboard .ea-cyber-card .ea-play-note{line-height:1.5;font-size:11px}
+/* The same technology-inspired details remain legible in the light theme. */
+body.ea-light #dashboard .ea-cyber-card{
+  --cyber:#126891;--cyber-bright:#105375;--cyber-ink:#102b43;--cyber-muted:#4c657a;
+  --cyber-edge:#91b3c9;--cyber-dark:#eef6fb;--cyber-track:#d1e2ee;
+  background:linear-gradient(140deg,#e9f4fb,#fff 65%,#e7f0fa);box-shadow:0 6px 18px #234b7315;
+}
+body.ea-light #dashboard .ea-cyber-card .ea-play-inner{background:linear-gradient(110deg,#e1f1fc,#f4f9fd);border-color:#9dbed1;box-shadow:inset 3px 0 0 #3095be}
+body.ea-light #dashboard .ea-cyber-card :is(.ea-play-heading>span,.ea-play-coin,.ea-play-star,.ea-play-badge){background:#dcedf8;border-color:#7baac4;color:#145b7c;box-shadow:none}
+body.ea-light #dashboard .ea-cyber-card .ea-play-periods>div {background:#edf5fa;border-color:#a5c1d4;box-shadow:none}
+body.ea-light #dashboard .ea-cyber-card .ea-ioda-milestones span{background:#e5eff7;border-color:#aac1d1}
+body.ea-light #dashboard .ea-cyber-card .ea-ioda-milestones span[data-earned="true"]{background:#b9e4f2;border-color:#3689ac;color:#154b6b;box-shadow:none}
+body.ea-light #dashboard .ea-cyber-card .ea-ioda-milestones span[data-next="true"]{border-color:#126891;color:#126891}
+body.ea-light #dashboard .ea-cyber-card :is(#ea-coins-today,.ea-ioda-line strong){text-shadow:none}
+body.ea-light #dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress){border-color:#8baec5}
+body.ea-light #dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress)::-webkit-progress-value{background:linear-gradient(90deg,#2077be,#2daac5);box-shadow:none}
+@media(max-width:390px){
+  #dashboard .ea-cyber-card .ea-play-top{grid-template-columns:39px minmax(0,1fr)}
+  #dashboard .ea-cyber-card .ea-play-badge{grid-column:2;justify-self:start}
+  #dashboard .ea-cyber-card .ea-play-periods>div{padding:9px 6px}
+}
+@media(max-width:350px){
+  #dashboard .ea-cyber-card{padding:11px!important}
+  #dashboard .ea-cyber-card .ea-play-inner{padding:11px 9px}
+  #dashboard .ea-cyber-card .ea-ioda-milestones{gap:3px}
+  #dashboard .ea-cyber-card .ea-ioda-milestones span{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  #dashboard .ea-cyber-card *,#dashboard .ea-cyber-card *::before,#dashboard .ea-cyber-card *::after{animation:none!important;transition:none!important}
+  #dashboard .ea-cyber-card :is(.ea-celestial-progress,#v74-progress)::-webkit-progress-value{transition:none}
+}
+</style>
+
 </head>
 <body><style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden role="status" aria-live="polite"><canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas><div class="ea-gate"><div class="ea-title">ETHEREAL AQ</div><div class="ea-ref" aria-hidden="true">ETHEREAL AQ</div><div class="ea-sub">SUPPORT TEAM</div><div class="ea-track"><i id="ea-fill"></i></div><div class="ea-meta"><span id="ea-msg">Connecting</span><b id="ea-pct">0%</b></div></div></div>
 <div id="ea-da-banner" hidden role="alert"><strong>Disciplinary Action (DA)</strong><span id="ea-da-banner-reason"></span><span>You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</span></div><div id="ea-da-toast" hidden role="alert"></div>
 <header>
-<div class="brand"><div class="moon" aria-hidden="true" id="ea-brand-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></div><div><div class="name">ETHEREAL AQ</div></div></div>
+<div class="brand"><div class="moon" aria-hidden="true" id="ea-brand-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></div><div><div class="name">ETHR AQ</div></div></div>
 <div id="ea-header-tools" hidden><button id="ea-inbox" aria-label="Announcements" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13l4-8h10l4 8v6H3zM3 13h5l2 3h4l2-3h5"/></svg><svg class="ea-inbox-orbit" viewBox="0 0 40 40" aria-hidden="true"><rect class="orbit-track" x="2" y="2" width="36" height="36" rx="11" pathLength="100"/><rect class="orbit-run" x="2" y="2" width="36" height="36" rx="11" pathLength="100"/></svg><span id="ea-unread"></span></button><span id="ea-role"></span><button id="ea-theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></button><button id="ea-exit" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m-1-8h12m-5-5 5 5-5 5"/></svg><span>Log<br>out</span></button><div id="ea-announcements" hidden><h3>ANNOUNCEMENTS</h3><div id="ea-ann-list">Loading…</div><button id="ea-ann-open" class="secondary">View all</button></div></div>
 </header>
 <main>
@@ -520,7 +636,7 @@ body.ea-light #v74-copy{background:#e2edf4;border-color:#9cbacf;color:#245b7c}
 <p class="muted">Log out ends your active shift when the server confirms it. If disconnected, reconnect and use Time OUT.</p>
 <div id="attendance-history" hidden aria-hidden="true"></div>
 </section>
-<section class="card ea-play-card" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span>Playtime Rewards</h2><div class="ea-play-inner"><div class="ea-play-top"><span class="ea-play-coin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span><div class="ea-play-value"><small id="ea-play-date">—</small><small id="ea-play-time">—</small><div><strong id="ea-coins-today">—</strong> <small>Coins</small><span id="v74-coins" hidden>—</span></div></div><b class="ea-play-badge">60 COINS / HR</b></div><progress id="ea-play-daily-progress" class="ea-celestial-progress" max="86400" value="0" aria-label="Daily recorded playtime" hidden></progress><div class="ea-play-bottom"><span id="ea-play-today">— / 24h today</span><span>12:00 AM – 11:59 PM</span></div></div><div class="ea-play-periods" id="ea-play-periods"><div><strong id="ea-play-daily">—</strong><small>Today</small><b id="ea-play-daily-coins">— Coins</b></div><div><strong id="ea-play-weekly">—</strong><small>This week</small><b id="ea-play-weekly-coins">— Coins</b></div><div><strong id="ea-play-monthly">—</strong><small>This month</small><b id="ea-play-monthly-coins">— Coins</b></div></div><p id="v74-periods" class="ea-play-note"></p><p class="ea-play-note">Calculated from completed shifts only. Finish your shift to update rewards. Not yet credited in-game.</p></section><section class="card ea-play-card" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>IODA Tokens</h2><div class="ea-play-inner ea-ioda-inner"><div class="ea-play-top"><span class="ea-play-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span><div class="ea-play-value"><b>Item of Digital Awesomeness</b><small>1 token per 12h of playtime · 7 tokens = IODA</small></div><b id="ea-ioda-remaining" class="ea-play-badge">— LEFT</b></div><div class="ea-ioda-line"><strong id="v74-ioda">—</strong><small id="ea-ioda-reset">—</small></div><progress class="ea-token" id="v74-progress" max="84" value="0" aria-label="IODA playtime progress"></progress><div id="ea-ioda-milestones" class="ea-ioda-milestones" role="img" aria-label="IODA token milestones" hidden><span data-token="1" aria-hidden="true">12h</span><span data-token="2" aria-hidden="true">24h</span><span data-token="3" aria-hidden="true">36h</span><span data-token="4" aria-hidden="true">48h</span><span data-token="5" aria-hidden="true">60h</span><span data-token="6" aria-hidden="true">72h</span><span data-token="7" aria-hidden="true">84h</span></div><div class="ea-play-bottom"><span id="ea-ioda-hours">— / 84h this month</span><span>12h × 7 = IODA</span></div><p id="v74-left" class="ea-play-note"></p></div><p class="ea-play-note">Tokens accumulate with your playtime and reset on the 1st of every month. Reach 7 tokens to complete an IODA cycle. Redemption is not available yet.</p></section><section class="card ea-play-card" data-v7-page="attendance"><div class="ea-winners-head"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>Helper Tokens</h2><small id="ea-att-winners-date">Daily · 12:00 AM BRT</small></div><div id="ea-att-winners" class="rank-list" aria-live="polite">Loading…</div></section><p id="dash-status" class="status" role="status"></p>
+<section class="card ea-play-card ea-cyber-card ea-cyber-rewards" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span>Playtime Rewards</h2><div class="ea-play-inner"><div class="ea-play-top"><span class="ea-play-coin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span><div class="ea-play-value"><small id="ea-play-date">—</small><small id="ea-play-time">—</small><div><strong id="ea-coins-today">—</strong> <small>Coins</small><span id="v74-coins" hidden>—</span></div></div><b class="ea-play-badge">60 COINS / HR</b></div><progress id="ea-play-daily-progress" class="ea-celestial-progress" max="86400" value="0" aria-label="Daily recorded playtime" hidden></progress><div class="ea-play-bottom"><span id="ea-play-today">— / 24h today</span><span>12:00 AM – 11:59 PM</span></div></div><div class="ea-play-periods" id="ea-play-periods"><div><strong id="ea-play-daily">—</strong><small>Today</small><b id="ea-play-daily-coins">— Coins</b></div><div><strong id="ea-play-weekly">—</strong><small>This week</small><b id="ea-play-weekly-coins">— Coins</b></div><div><strong id="ea-play-monthly">—</strong><small>This month</small><b id="ea-play-monthly-coins">— Coins</b></div></div><p id="v74-periods" class="ea-play-note"></p><p class="ea-play-note">Calculated from completed shifts only. Finish your shift to update rewards. Not yet credited in-game.</p></section><section class="card ea-play-card ea-cyber-card ea-cyber-ioda" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>IODA Tokens</h2><div class="ea-play-inner ea-ioda-inner"><div class="ea-play-top"><span class="ea-play-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span><div class="ea-play-value"><b>Item of Digital Awesomeness</b><small>1 token per 12h of playtime · 7 tokens = IODA</small></div><b id="ea-ioda-remaining" class="ea-play-badge">— LEFT</b></div><div class="ea-ioda-line"><strong id="v74-ioda">—</strong><small id="ea-ioda-reset">—</small></div><progress class="ea-token" id="v74-progress" max="84" value="0" aria-label="IODA playtime progress"></progress><div id="ea-ioda-milestones" class="ea-ioda-milestones" role="img" aria-label="IODA token milestones" hidden><span data-token="1" aria-hidden="true">12h</span><span data-token="2" aria-hidden="true">24h</span><span data-token="3" aria-hidden="true">36h</span><span data-token="4" aria-hidden="true">48h</span><span data-token="5" aria-hidden="true">60h</span><span data-token="6" aria-hidden="true">72h</span><span data-token="7" aria-hidden="true">84h</span></div><div class="ea-play-bottom"><span id="ea-ioda-hours">— / 84h this month</span><span>12h × 7 = IODA</span></div><p id="v74-left" class="ea-play-note"></p></div><p class="ea-play-note">Tokens accumulate with your playtime and reset on the 1st of every month. Reach 7 tokens to complete an IODA cycle. Redemption is not available yet.</p></section><section class="card ea-play-card" data-v7-page="attendance"><div class="ea-winners-head"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>Helper Tokens</h2><small id="ea-att-winners-date">Daily · 12:00 AM BRT</small></div><div id="ea-att-winners" class="rank-list" aria-live="polite">Loading…</div></section><p id="dash-status" class="status" role="status"></p>
 <section class="card rank-section" data-v7-page="rank" aria-labelledby="ranking-title">
 <div class="att-summary"><h2 id="ranking-title">LEADERBOARD</h2><button id="rank-refresh" class="secondary" disabled>Refresh</button></div>
 <div id="v71-podium" class="v71-podium"></div><div class="rank-tabs leaderboard-period-tabs"><button id="rank-daily" class="secondary" aria-pressed="true">Today</button><button id="rank-weekly" class="secondary" aria-pressed="false">This week</button><button id="rank-monthly" class="secondary" aria-pressed="false">This month</button></div>
