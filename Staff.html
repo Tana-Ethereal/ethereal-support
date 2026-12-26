@@ -2332,7 +2332,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <section class="card profile-v6" data-v7-page="account" aria-labelledby="profile-settings-title">
 <div class="att-summary"><h2 id="profile-settings-title">Account Settings</h2></div>
 <button class="secondary" id="ea-pc-open" type="button">Open Profile Studio</button><details><summary>Edit profile</summary><form id="profile-bio-form"><label>Biography <textarea id="profile-bio" maxlength="160" rows="3" disabled></textarea></label><button id="profile-bio-save" disabled>Save biography</button></form>
-<form id="profile-avatar-form"><label>Profile photo <input id="profile-file" type="file" accept="image/gif,image/jpeg,image/png,image/webp" disabled></label><p>GIF, JPEG, PNG or WebP. Maximum 5 MB.</p><button id="profile-avatar-save" disabled>Save photo</button><button type="button" id="profile-avatar-remove" class="secondary" disabled>Remove photo</button></form></details>
+<form id="profile-avatar-form"><label>Profile photo <input id="profile-file" type="file" accept="image/gif,image/jpeg,image/png,image/webp,.gif,.jpg,.jpeg,.png,.webp" disabled></label><p>GIF, JPEG, PNG or WebP. Maximum 20 MB. Animated GIFs retain their animation.</p><button id="profile-avatar-save" disabled>Save photo</button><button type="button" id="profile-avatar-remove" class="secondary" disabled>Remove photo</button></form></details>
 <details><summary>Country</summary><form id="v74-country-form"><label>Country code (BR = Brazil, PH = Philippines, US = United States)<input id="v74-country" maxlength="2" pattern="[A-Za-z]{2}" placeholder="BR"></label><button>Save country</button><p id="v74-country-status" role="status"></p></form></details><details><summary>Change password</summary><form id="profile-password-form"><label>New password <input id="profile-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required disabled></label><label>Confirm new password <input id="profile-confirm" type="password" autocomplete="new-password" required disabled></label><button id="profile-password-save" disabled>Change password</button></form></details>
 <p id="profile-status" class="status" role="status" aria-live="polite"></p></section>
 <section id="ea-pc-studio" class="card" data-v7-page="cosmetics" data-v7-hidden aria-label="Profile Studio">
@@ -3225,7 +3225,75 @@ function profileControls(){for(const id of profileIds)$(id).disabled=!member||pr
 function resetProfile(){finalEpoch++;finalBusy=false;finalData={};finalAvatars=[];finalURLs.clear();profileGen++;profileBusy=false;profileReady=false;for(const id of ['profile-bio','profile-file','profile-password','profile-confirm'])$(id).value='';$('profile-avatar').hidden=true;$('profile-avatar').removeAttribute('src');$('profile-username').textContent='';$('profile-bio-display').textContent='';$('profile-bio-display').hidden=true;profileNotice();profileControls();}
 function renderProfile(data){if(!data||typeof data.bio!=='string')throw Error('Invalid profile');$('profile-bio').value=data.bio;$('profile-bio-display').textContent=data.bio;$('profile-bio-display').hidden=!data.bio.trim();$('profile-username').textContent=data.username?'@'+data.username:'';const avatar=data.avatar||data.avatar_data_url||data.avatar_url||data.avatar_base64;const valid=typeof avatar==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatar);$('profile-avatar').hidden=!valid;if(valid)$('profile-avatar').src=avatar;else $('profile-avatar').removeAttribute('src');profileReady=true;}
 async function profileAction(action,bio=null,avatar=null){if(!member||profileBusy||signingOut)return;profileBusy=true;const gen=profileGen;profileControls();profileNotice(action==='state'?'Loading profile…':'Saving…');try{const {data,error}=await client.rpc('ethereal_staff_profile_v6',{p_action:action,p_bio:bio,p_avatar_base64:avatar});if(gen!==profileGen||!member)return;if(error)throw error;renderProfile(data);if(action==='save_bio'&&data.bio!==bio)throw Error('Biography was not confirmed');profileNotice(action==='state'?'':action==='save_bio'?'Biography saved.':'Profile saved.');}catch{if(gen===profileGen&&member)profileNotice('Unable to verify profile. Reopen Account Settings to check before retrying.',true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
-async function profilePhoto(e){e.preventDefault();const f=$('profile-file').files[0];if(!f||!member||profileBusy)return;const ext={'image/gif':'gif','image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type];if(!ext||f.size>5242880){profileNotice('Choose a supported image under 5 MB.',true);return;}const gen=profileGen;profileBusy=true;profileControls();let path;try{const {data,error}=await client.auth.getUser();if(error||!data.user||gen!==profileGen)throw Error('Session unavailable');path=data.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await client.storage.from('ethereal-staff-avatars').upload(path,f,{contentType:f.type});if(upload.error)throw upload.error;try{await v77RPC('save_avatar',{p_avatar_path:path});}catch(err){await client.storage.from('ethereal-staff-avatars').remove([path]);throw err;}if(gen===profileGen){$('profile-file').value='';profileNotice('Photo saved.');await finalRefresh();}}catch(e){if(gen===profileGen)profileNotice('Photo upload failed: '+e.message,true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
+const PROFILE_PHOTO_MAX=20*1024*1024;
+async function profilePhotoFormat(file){
+ // Safari and file providers may supply an empty or incorrect MIME type.
+ // Identify supported image signatures without resizing or flattening animated GIFs.
+ const b=new Uint8Array(await file.slice(0,16).arrayBuffer());
+ const starts=(...bytes)=>bytes.every((v,i)=>b[i]===v);
+ const ascii=(offset,s)=>[...s].every((v,i)=>b[offset+i]===v.charCodeAt(0));
+ if(ascii(0,'GIF87a')||ascii(0,'GIF89a'))return {mime:'image/gif',ext:'gif'};
+ if(starts(0xff,0xd8,0xff))return {mime:'image/jpeg',ext:'jpg'};
+ if(starts(0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a))return {mime:'image/png',ext:'png'};
+ if(ascii(0,'RIFF')&&ascii(8,'WEBP'))return {mime:'image/webp',ext:'webp'};
+ return null;
+}
+function profileUploadError(err){
+ const message=String(err?.message||'Unknown error');
+ const code=String(err?.statusCode??err?.status??err?.code??'');
+ if(code==='413'||/too large|maximum allowed size|file size limit|payload size|entity size|size exceeded/i.test(message))
+  return 'Storage rejected the file size. Check the 20 MB limit in the staff avatars bucket and try again.';
+ if(code==='415'||/mime type|content.?type|unsupported media/i.test(message))
+  return 'Storage rejected this image format. Check the allowed image types in the staff avatars bucket.';
+ return 'Photo upload failed: '+message;
+}
+async function profilePhoto(e){
+ e.preventDefault();
+ if(!member||profileBusy||signingOut||!profileReady)return;
+ const f=$('profile-file').files[0];
+ if(!f){profileNotice('Choose an image first.',true);return;}
+ if(!f.size){profileNotice('The selected image is empty. Choose another file.',true);return;}
+ if(f.size>PROFILE_PHOTO_MAX){profileNotice('This image is '+(f.size/1048576).toFixed(1)+' MB. Maximum allowed: 20 MB.',true);return;}
+ const gen=profileGen,who=member;
+ const active=()=>gen===profileGen&&member?.user_id===who.user_id&&!signingOut;
+ profileBusy=true;profileControls();profileNotice('Checking image…');
+ let path=null;
+ try{
+  const format=await profilePhotoFormat(f);
+  if(!active())return;
+  if(!format){profileNotice('Unsupported image. Choose a valid GIF, JPEG, PNG or WebP file.',true);return;}
+  const {data,error}=await client.auth.getUser();
+  if(!active())return;
+  if(error||!data?.user||data.user.id!==who.user_id)throw Error('Session unavailable. Sign in again.');
+  path=data.user.id+'/'+crypto.randomUUID()+'.'+format.ext;
+  // Blob.slice preserves every original byte, including all animation frames.
+  const original=f.slice(0,f.size,format.mime);
+  profileNotice('Uploading '+format.ext.toUpperCase()+' · '+(f.size/1048576).toFixed(1)+' MB…');
+  const bucket=client.storage.from('ethereal-staff-avatars');
+  const upload=await bucket.upload(path,original,{contentType:format.mime,upsert:false});
+  if(upload.error)throw upload.error;
+  if(!active()){try{await bucket.remove([path]);}catch{}return;}
+  try{await v77RPC('save_avatar',{p_avatar_path:path});}
+  catch(err){
+   // Only clean up a definitely rejected database change, not an uncertain network result.
+   if(/^[0-9A-Z]{5}$/.test(String(err?.code||''))){try{await bucket.remove([path]);}catch{}}
+   if(active())profileNotice('Unable to confirm photo save. Reopen Account Settings before retrying.',true);
+   return;
+  }
+  if(!active())return;
+  $('profile-file').value='';
+  profileNotice('Photo saved.');
+  try{
+   const signed=await bucket.createSignedUrl(path,300);
+   if(active()&&signed.data?.signedUrl){
+    finalURLs.set(path,signed.data.signedUrl);
+    $('profile-avatar').src=signed.data.signedUrl;$('profile-avatar').hidden=false;
+   }
+  }catch{}
+  if(active())try{await finalRefresh();}catch{}
+ }catch(err){if(active())profileNotice(profileUploadError(err),true);}
+ finally{if(gen===profileGen){profileBusy=false;profileControls();}}
+}
 async function profilePassword(e){e.preventDefault();if(!member||!profileReady||profileBusy)return;const password=$('profile-password').value;if(password!==$('profile-confirm').value||new TextEncoder().encode(password).length<12||new TextEncoder().encode(password).length>72){profileNotice('Passwords must match and contain 12–72 bytes.',true);return;}if(!window.confirm('Change your account password?'))return;const gen=profileGen;profileBusy=true;profileControls();$('profile-password').value='';$('profile-confirm').value='';try{const {error}=await client.auth.updateUser({password});if(gen!==profileGen||!member)return;if(error)throw error;profileNotice('Password changed successfully.');}catch(error){if(gen===profileGen){const messages={same_password:'Choose a password different from your current password.',weak_password:'Choose a stronger password.',reauthentication_needed:'Supabase requires recent authentication. Sign out and sign in again, then retry.',session_not_found:'Session expired. Sign in again.',over_request_rate_limit:'Too many requests. Wait before retrying.',user_not_found:'Account not found. Contact the Owner.'};const code=String(error?.code||'');profileNotice(messages[code]||('Password change failed'+(/^[a-z0-9_]{1,80}$/.test(code)?' ('+code+')':'')+'. Sign in again and retry.'),true);}}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
 
 async function logout(message='Signed out.', error=false) {
