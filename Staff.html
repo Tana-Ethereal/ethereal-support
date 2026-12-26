@@ -81,6 +81,27 @@ body:has(#login:not([hidden])) main{max-width:540px;padding:clamp(20px,5vw,40px)
 .da-log{display:grid;gap:12px;overflow-wrap:anywhere}
 .da-log .shift{padding:9px 0}
 .da-admin button{width:100%;min-width:0;max-width:100%}
+/* Owner-reviewed disciplinary management */
+.da-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.da-metric{min-width:0;padding:13px 12px;border:1px solid var(--line);border-left:3px solid var(--da-tone,var(--gold));border-radius:13px;background:color-mix(in srgb,var(--panel) 92%,var(--da-tone,var(--gold)) 8%);display:grid;gap:3px}
+.da-metric span{font-size:12px;font-weight:650;color:var(--text);line-height:1.35;overflow-wrap:anywhere}
+.da-metric b{font:800 1.8rem/1.25 system-ui,sans-serif;color:var(--da-tone,var(--gold));font-variant-numeric:tabular-nums}
+.da-good{--da-tone:#66c99b}.da-warning{--da-tone:#e9bd75}.da-blocked{--da-tone:#f28e94}.da-leave{--da-tone:#7ccbff}.da-other{--da-tone:var(--muted)}
+.da-policy{padding:12px 13px;border:1px solid color-mix(in srgb,var(--gold) 35%,var(--line));border-radius:12px;font-size:13px;line-height:1.5;color:var(--muted);background:color-mix(in srgb,var(--panel) 93%,var(--gold) 7%)}
+.da-policy b{color:var(--text)}
+#da-roster{gap:8px;max-height:440px;overflow:auto;scrollbar-width:thin}
+.da-member{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.da-member[data-selected]{border-color:var(--gold)}
+.da-member .da-who{min-width:0;display:grid;gap:3px}
+.da-member .da-who strong{font-size:14px;overflow-wrap:anywhere}
+.da-member .da-who small{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
+.da-member .da-chip{justify-self:start;padding:3px 7px;border-radius:7px;color:var(--da-tone);background:color-mix(in srgb,var(--da-tone) 12%,transparent);font-size:10px;font-weight:750;line-height:1.35;overflow-wrap:anywhere}
+.da-member .da-view{width:auto;font-size:12px;padding:8px 10px;min-height:38px}
+.da-actions{display:grid;grid-template-columns:1fr;gap:8px}
+#da-apply{background:#713443;border-color:#a95967;color:#fff}
+body.ea-light .da-good{--da-tone:#19704a}body.ea-light .da-warning{--da-tone:#956014}body.ea-light .da-blocked{--da-tone:#a12e43}body.ea-light .da-leave{--da-tone:#216c9d}
+@media(min-width:700px){.da-overview{grid-template-columns:repeat(4,minmax(0,1fr))}.da-actions{grid-template-columns:1fr 1fr}}
+
 
 /* Staff management, contained within the existing Ethereal visual system. */
 .staff-section{margin-top:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0}
@@ -203,6 +224,7 @@ body.ea-light :is(#profile-bio-save,#profile-avatar-save,#profile-password-save,
 </style>
 <style id="ea-play-polish">.ea-play-card{display:grid;gap:10px}.ea-play-heading{display:flex;align-items:center;gap:10px;font-size:16px}.ea-play-heading span{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#172b38;border:1px solid #365b73;color:var(--gold)}.ea-play-card svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.ea-play-inner{padding:12px;border:1px solid #365b73;border-radius:13px;background:radial-gradient(ellipse at 12% 30%,#203c4e,#17191d 75%);min-width:0}.ea-play-top{display:flex;align-items:center;gap:8px}.ea-play-coin,.ea-play-star{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:50%;color:#16364b;background:linear-gradient(135deg,#e0f5ff,#7ccbff,#3985ad);box-shadow:0 0 15px #7ccbff55}.ea-play-coin{animation:eaCoinSpin 3s ease-in-out infinite}.ea-play-star{border-radius:10px}.ea-play-value{flex:1;min-width:0;line-height:1.25}.ea-play-value small{display:block;color:var(--muted);font-size:10px}.ea-play-value b{font-size:12px}.ea-play-value strong{font:800 25px ui-monospace,monospace;color:var(--gold)}.ea-play-value div small{display:inline;font-size:10px}.ea-play-badge{font:700 9px ui-monospace,monospace;color:var(--gold);background:#7ccbff15;border-radius:5px;padding:5px;white-space:nowrap}.ea-play-bottom{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:10px;margin-top:12px}.ea-play-periods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.ea-play-periods>div{background:#17191d;border:1px solid var(--line);border-radius:8px;text-align:center;padding:9px 3px}.ea-play-periods strong,.ea-play-periods small,.ea-play-periods b{display:block}.ea-play-periods strong{font:700 12px ui-monospace,monospace}.ea-play-periods small{color:var(--muted);font-size:10px}.ea-play-periods b{color:var(--gold);font:700 10px ui-monospace,monospace}.ea-play-note{font-size:11px;line-height:1.45}.ea-ioda-line{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:12px 0 5px}.ea-ioda-line strong{font:800 15px ui-monospace,monospace;color:var(--gold)}.ea-ioda-line small{font-size:10px;color:var(--muted)}.ea-play-card #v74-progress{display:block;height:12px;appearance:none;border:0;border-radius:20px;overflow:hidden;background:#252d34}.ea-play-card #v74-progress::-webkit-progress-bar{background:#252d34;border-radius:20px}.ea-play-card #v74-progress::-webkit-progress-value{background:linear-gradient(90deg,#3985ad,#a9e4ff);border-radius:20px;transition:width .5s}.ea-play-card #v74-progress::-moz-progress-bar{background:#7ccbff}.ea-ioda-inner .ea-play-note{margin-top:8px}@keyframes eaCoinSpin{0%,100%{transform:rotateY(0)}50%{transform:rotateY(180deg)}}body.ea-light .ea-play-inner,body.ea-light .ea-play-periods>div{background:#e2e8ee;border-color:var(--line)}@media(prefers-reduced-motion:reduce){.ea-play-coin{animation:none}}</style>
 <style>#attendance-history{display:none!important}.ea-winners-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.ea-winners-head small{color:var(--muted);font-size:12px;text-align:right}.ea-winners-head .ea-play-heading{margin:0}.ea-winners-head+div .compact-reward{grid-template-columns:minmax(0,1fr) auto}.ea-winners-head+div .compact-who{flex-wrap:nowrap}.ea-winners-head+div .compact-avatar{width:30px;height:30px}</style><style>.v78-tabs{display:flex;gap:8px;margin:12px 0}.v78-tabs button{flex:1;font-size:14px}.v78-tabs button[aria-pressed=true],#v78-submit{background:#7ccbff;color:#081923}#v78-register[hidden],#form[hidden]{display:none!important}.v78-request{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid #354653}#v78-requests{margin:12px 0}#v78-register{display:grid;gap:12px}</style><style id="ea-v79-da-style">
+#ea-da-warning{background:#392c15;color:#ffe8be;border-bottom:1px solid #94713a;padding:10px 14px;text-align:center;font-size:12px;line-height:1.45}#ea-da-warning strong,#ea-da-warning span{display:block}#ea-da-warning strong{font-size:14px}body.ea-light #ea-da-warning{background:#fff1d7;color:#64400b;border-color:#c9a869}
 #ea-da-banner{background:#481b24;color:#ffe2e5;border-bottom:1px solid #a74355;padding:10px 14px;text-align:center;font-size:12px;line-height:1.45}#ea-da-banner strong,#ea-da-banner span{display:block}#ea-da-banner strong{font-size:14px}#ea-da-dialog{position:fixed;border-color:#9d4859;padding:24px 20px 20px;max-height:85vh;overflow:auto}#ea-da-title{padding-right:28px}#ea-da-reason{color:#ffb1b1;font-weight:700;margin:12px 0 6px}#ea-da-message{margin-bottom:20px}#ea-da-x{position:absolute;right:8px;top:8px;min-height:32px;width:32px;padding:0;background:transparent;border:0;font-size:24px;color:var(--text)}#ea-da-ok{background:#7ccbff;color:#081923;border-color:#38bdf8}#ea-da-toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:92vw;z-index:9998;background:#541e29;color:#fff;border:1px solid #d66a7e;border-radius:12px;padding:12px 16px;box-shadow:0 6px 24px #0008;font-size:13px}#time-in[data-da-blocked]{opacity:.65;border-color:#a74355;cursor:pointer}body.ea-light #ea-da-reason{color:#9c3045}
 </style><style id="ea-v80-rating">.ea-rating-line{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}.ea-rating-line strong{font-size:14px;line-height:1.45;min-width:0}.ea-rating-line span{flex:none;border:1px solid currentColor;border-radius:99px;padding:5px 10px;font-size:11px;font-weight:800;letter-spacing:.07em}.ea-rating-line [data-level=low]{color:#ef7777;background:#ef777715}.ea-rating-line [data-level=fair]{color:#e7b85c;background:#e7b85115}.ea-rating-line [data-level=good]{color:#69d6a0;background:#69d6a015}.ea-rating-line [data-level=great]{color:#7ccbff;background:#7ccbff15}.ea-rating-line [data-level=excellent]{color:#c5a0ff;background:#c5a0ff15}.ea-rating-line [data-level=none]{color:var(--muted)}#v71-chart .v72-chart{min-height:145px}body.ea-light .ea-rating-line [data-level=low]{color:#a32d38}body.ea-light .ea-rating-line [data-level=fair]{color:#805600}body.ea-light .ea-rating-line [data-level=good]{color:#246b49}body.ea-light .ea-rating-line [data-level=great]{color:#23648a}body.ea-light .ea-rating-line [data-level=excellent]{color:#6733a0}</style><style>.v80-count{margin-left:auto;font-size:11px;color:var(--muted);font-weight:600;white-space:nowrap}.v80-filters,#v71-team,#v71-logs{display:grid;gap:8px;min-width:0}.v80-filters input{min-width:0;max-width:100%;text-align:center;color-scheme:dark}.v80-filters button{justify-self:start}.v80-person,.v80-log{display:flex;align-items:center;gap:9px;padding:12px 9px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0}.v80-person[data-self=true]{border-color:#7660ae;background:#9933ff12}.v80-person img,.v80-log img{width:36px;height:36px;border-radius:50%;object-fit:cover}.v80-info{flex:1;min-width:0;overflow-wrap:anywhere}.v80-info p{font-size:11px}.v80-name{font-weight:700}.v80-handle{color:var(--gold);font-size:11px}.v80-state{font-size:10px;font-weight:700;white-space:nowrap}.v80-state[data-on=true]{color:var(--green)}.v80-state[data-on=false]{color:var(--muted)}.v80-event{font-size:10px;font-weight:800;padding:3px 5px;border-radius:6px;background:#1c4735;color:#9bd9b7}.v80-event.out{background:#48252b;color:#ffb1b1}.v80-amount{text-align:right;font:700 11px ui-monospace,monospace;white-space:nowrap}.v80-amount span{display:block;color:var(--gold)}.v80-log details{min-width:0}.v80-log summary{cursor:pointer}.v80-log details p{font-size:10px;white-space:normal}.v80-scroll{max-height:520px;overflow:auto}</style><style id="v80-mobile-log-fix">
 .v80-filters {width:100%;max-width:100%;min-width:0;grid-template-columns:minmax(0,1fr);box-sizing:border-box;}
@@ -2171,7 +2193,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 </style>
 </head>
 <body><style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden role="status" aria-live="polite"><canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas><div class="ea-gate"><div class="ea-title">ETHEREAL AQ</div><div class="ea-ref" aria-hidden="true">ETHEREAL AQ</div><div class="ea-sub">SUPPORT TEAM</div><div class="ea-track"><i id="ea-fill"></i></div><div class="ea-meta"><span id="ea-msg">Connecting</span><b id="ea-pct">0%</b></div></div></div>
-<div id="ea-da-banner" hidden role="alert"><strong>Disciplinary Action (DA)</strong><span id="ea-da-banner-reason"></span><span>You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</span></div><div id="ea-da-toast" hidden role="alert"></div>
+<div id="ea-da-warning" hidden role="status" aria-live="polite"><strong>Inactivity Warning</strong><span id="ea-da-warning-text"></span><span>Time IN is still available. Contact the Owner if you need an authorized absence.</span></div><div id="ea-da-banner" hidden role="alert"><strong>Disciplinary Action (DA)</strong><span id="ea-da-banner-reason"></span><span>You can no longer Time IN or Time OUT. Please contact the Owner to get your access back.</span></div><div id="ea-da-toast" hidden role="alert"></div>
 <header>
 <div class="brand"><div class="moon" aria-hidden="true" id="ea-brand-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></div><div><div class="name">ETHR AQ</div></div></div>
 <div id="ea-header-tools" hidden><button id="ea-inbox" aria-label="Announcements" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13l4-8h10l4 8v6H3zM3 13h5l2 3h4l2-3h5"/></svg><svg class="ea-inbox-orbit" viewBox="0 0 40 40" aria-hidden="true"><rect class="orbit-track" x="2" y="2" width="36" height="36" rx="11" pathLength="100"/><rect class="orbit-run" x="2" y="2" width="36" height="36" rx="11" pathLength="100"/></svg><span id="ea-unread"></span></button><span id="ea-role"></span><button id="ea-theme" aria-label="Toggle theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/></svg></button><button id="ea-exit" aria-label="Log out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5m-1-8h12m-5-5 5 5-5 5"/></svg><span>Log<br>out</span></button><div id="ea-announcements" hidden><h3>ANNOUNCEMENTS</h3><div id="ea-ann-list">Loading…</div><button id="ea-ann-open" class="secondary">View all</button></div></div>
@@ -2422,15 +2444,22 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <p id="da-status" class="status" role="status"></p>
 <section id="da-owner" class="da-admin" hidden aria-labelledby="da-admin-title">
 <h2 id="da-admin-title">Manage Helpers</h2>
-<p id="da-roster-status"></p>
+<div class="da-policy"><b>Owner approval required.</b> Helpers receive an inactivity warning after 72 hours. Attendance is restricted only when the Owner confirms disciplinary action.</div>
+<div class="da-overview" aria-label="Active Helper status overview">
+ <div class="da-metric da-good"><span>In good standing</span><b id="da-count-good">—</b></div>
+ <div class="da-metric da-warning"><span>Inactivity warning</span><b id="da-count-warning">—</b></div>
+ <div class="da-metric da-blocked"><span>Disciplinary Action</span><b id="da-count-blocked">—</b></div>
+ <div class="da-metric da-leave"><span>Authorized absence</span><b id="da-count-leave">—</b></div>
+</div>
+<p id="da-roster-status" aria-live="polite"></p>
 <div id="da-roster" class="da-log"></div>
 <label>Staff member <select id="da-target" disabled><option value="">Select a Helper</option></select></label>
 <button id="da-inspect" class="secondary" disabled>View member</button>
 <div id="da-target-info" class="da-summary" hidden></div>
 <div id="da-target-history" class="da-log"></div>
 <label>Reason or explanation <textarea id="da-reason" maxlength="500" placeholder="Required for each action" disabled></textarea></label>
-<button id="da-apply" disabled>Apply disciplinary action</button>
-<button id="da-restore" class="secondary" disabled>Restore access</button>
+<div class="da-actions"><button id="da-apply" disabled>Apply disciplinary action</button>
+<button id="da-restore" class="secondary" disabled>Restore access</button></div>
 <h2>Authorized absence</h2>
 <label>Start date <input id="da-start" type="date" disabled></label>
 <label>End date <input id="da-end" type="date" disabled></label>
@@ -2639,6 +2668,38 @@ function daLog(id,rows,absence=false){
   el.append(card);
  }
 }
+function daBucket(r){
+ const d=r.discipline;
+ return d.blocked?'blocked':r.member_status!=='active'?'other':d.on_leave?'leave':d.warning?'warning':'good';
+}
+function daRenderRoster(){
+ const root=$('da-roster');root.replaceChildren();
+ const counts={good:0,warning:0,blocked:0,leave:0};
+ const active=daRoster.filter(r=>r.role==='helper'&&r.member_status==='active');
+ for(const r of active)counts[daBucket(r)]++;
+ for(const k of Object.keys(counts))$('da-count-'+k).textContent=String(counts[k]);
+ const order={blocked:0,warning:1,leave:2,good:3,other:4};
+ const rows=[...daRoster].sort((a,b)=>order[daBucket(a)]-order[daBucket(b)]||String(a.display_name).localeCompare(String(b.display_name)));
+ $('da-roster-status').textContent=active.length+' active Helper'+(active.length===1?'':'s')+(rows.length>active.length?' · '+(rows.length-active.length)+' other account(s)':'');
+ if(!rows.length){root.textContent='No Helpers registered yet.';return;}
+ for(const r of rows){
+  const item=document.createElement('div');item.className='da-member';
+  item.dataset.daUser=r.user_id;
+  const who=document.createElement('div');who.className='da-who';
+  const name=document.createElement('strong');name.textContent=r.display_name;
+  const role=document.createElement('small');role.textContent=String(r.role).toUpperCase()+' · '+(r.member_status==='active'?(r.discipline.on_duty?'On duty':Number(r.discipline.inactive_days||0)+' inactive day(s)'):String(r.member_status));
+  const chip=document.createElement('span');chip.className='da-chip da-'+daBucket(r);chip.textContent=daBucket(r)==='other'?'ACCOUNT '+String(r.member_status).toUpperCase():daLabel(r.discipline);
+  who.append(name,role,chip);
+  const b=document.createElement('button');b.type='button';b.className='secondary da-view';b.textContent='View';b.setAttribute('aria-label','View '+r.display_name);
+  b.onclick=()=>{
+   if(member?.role!=='owner'||daBusy||daManageBusy||!daState||$('da-owner').hidden)return;
+   $('da-target').value=r.user_id;
+   clearDASelection();$('da-reason').value='';daMessage('da-admin-status','');daControls();
+   void daManage('inspect');
+  };
+  item.append(who,b);root.append(item);
+ }
+}
 function daOption(id,value,label){const option=document.createElement('option');option.value=value;option.textContent=label;$(id).append(option);}
 function clearDASelection(){
  daSelected=null;$('da-target-info').hidden=true;$('da-target-info').textContent='';
@@ -2646,8 +2707,9 @@ function clearDASelection(){
  $('da-cancel-id').replaceChildren();daOption('da-cancel-id','','Select an absence');
 }
 function resetDiscipline(){
- eaDAClear();daGeneration++;daBusy=false;daManageBusy=false;daState=null;daRoster=[];daToday=null;clearDASelection();
+ eaDAClear();$('ea-da-warning').hidden=true;$('ea-da-warning-text').textContent='';daGeneration++;daBusy=false;daManageBusy=false;daState=null;daRoster=[];daToday=null;clearDASelection();
  $('da-owner').hidden=true;$('da-refresh').disabled=true;$('da-state').textContent='Checking…';$('da-state').className='value';
+ for(const k of ['good','warning','blocked','leave'])$('da-count-'+k).textContent='—';
  for(const id of ['da-detail','da-status','da-roster-status','da-admin-status'])$(id).textContent='';
  for(const id of ['da-history','da-absences','da-roster','da-target'])$(id).replaceChildren();
  daOption('da-target','','Select a Helper');$('da-target').value='';
@@ -2666,24 +2728,31 @@ function daControls(){
  $('da-restore').disabled=!selected||!d.blocked;
  $('da-start').disabled=!isHelper;$('da-end').disabled=!isHelper;$('da-absence').disabled=!isHelper;
  $('da-cancel-id').disabled=!selected;$('da-cancel').disabled=!selected||!$('da-cancel-id').value;
+ for(const row of $('da-roster').querySelectorAll('.da-member')){
+  row.toggleAttribute('data-selected',row.dataset.daUser===$('da-target').value);
+  row.querySelector('button').disabled=!allowed;
+ }
 }
 function renderDA(data){
  daState=data.discipline;daToday=data.today;
  $('da-state').textContent=daLabel(daState);$('da-state').className=daClass(daState);
  const active=data.history.find(r=>!r.resolved_at);
  eaDisciplineNotice(active);
+ const warning=member.role==='helper'&&daState.warning&&!daState.blocked&&!daState.on_duty&&!daState.on_leave;
+ const warningText=warning?'You have been inactive for '+Number(daState.inactive_days||0)+' days.':'';
+ if($('ea-da-warning-text').textContent!==warningText)$('ea-da-warning-text').textContent=warningText;
+ $('ea-da-warning').hidden=!warning;
  $('da-detail').textContent=daState.blocked?'Time IN / OUT are blocked. Contact the Owner.'+(active?' Reason: '+active.reason:''):daState.warning?'Inactive for '+daState.inactive_days+' days. Please contact the Owner if you need an absence.':daState.on_leave?'Your inactivity warning is paused during authorized absence.':'No active disciplinary restriction.';
  daLog('da-history',data.history);daLog('da-absences',data.absences,true);
  const owner=member.role==='owner'&&data.can_manage===true;$('da-owner').hidden=!owner;
  if(owner){
   const prior=$('da-target').value;daRoster=Array.isArray(data.roster)?data.roster:[];
   $('da-target').replaceChildren();daOption('da-target','','Select a Helper');
-  $('da-roster').replaceChildren();
-  for(const r of daRoster){daOption('da-target',r.user_id,r.display_name+' · '+r.role.toUpperCase()+' · '+daLabel(r.discipline));if(r.discipline.warning||r.discipline.blocked){const item=document.createElement('p');item.textContent=r.display_name+' · '+daLabel(r.discipline);$('da-roster').append(item);}}
-  $('da-roster-status').textContent=daRoster.length?daRoster.length+' staff member(s) listed.':'No Helpers registered yet.';
+  for(const r of daRoster){daOption('da-target',r.user_id,r.display_name+' · '+r.role.toUpperCase()+' · '+daLabel(r.discipline));}
+  daRenderRoster();
   if(daRoster.some(r=>r.user_id===prior)){$('da-target').value=prior;}else{clearDASelection();$('da-target').value='';}
   for(const id of ['da-start','da-end']){$(id).min=daToday;if(!isoDay($(id).value)||$(id).value<daToday)$(id).value=daToday;}
- }else{daRoster=[];clearDASelection();}
+ }else{daRoster=[];clearDASelection();$('da-roster').replaceChildren();for(const k of ['good','warning','blocked','leave'])$('da-count-'+k).textContent='—';}
  daControls();syncAttendanceControls();
 }
 async function loadDiscipline(){
@@ -2696,7 +2765,7 @@ async function loadDiscipline(){
   renderDA(data);daMessage('da-status','');
  }catch{
   if(gen!==daGeneration||!member)return;
-  daState=null;daRoster=[];clearDASelection();$('da-owner').hidden=true;
+  daState=null;daRoster=[];clearDASelection();$('da-owner').hidden=true;$('ea-da-warning').hidden=true;$('ea-da-warning-text').textContent='';
   $('da-state').textContent='STATUS UNAVAILABLE';$('da-state').className='value da-warn';
   $('da-detail').textContent='';$('da-history').replaceChildren();$('da-absences').replaceChildren();
   daMessage('da-status','Unable to verify attendance access. Please refresh.',true);
@@ -2721,7 +2790,7 @@ async function daManage(action){
    if(action==='absence'&&(!isoDay(start)||!isoDay(end)||start<daToday||end<start)){daMessage('da-admin-status','Select valid absence dates.',true);return;}
    if(action==='cancel_absence'&&!record)return;
    const labels={apply:'Apply disciplinary action to ',resolve:'Restore attendance access for ',absence:'Authorize absence for ',cancel_absence:'Cancel the selected absence for '};
-   if(!window.confirm(labels[action]+target.display_name+'?'))return;
+   if(!window.confirm(labels[action]+target.display_name+'?'+(action==='apply'?'\n\nReason: '+reason+'\n\nTime IN / OUT will be blocked until you restore access. Completed shifts are not deleted.':'')))return;
  }
  daManageBusy=true;const gen=daGeneration;daControls();
  daMessage('da-admin-status',action==='inspect'?'Loading member…':'Saving…');
