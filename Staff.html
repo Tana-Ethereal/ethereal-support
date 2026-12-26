@@ -2219,7 +2219,88 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <form id="profile-avatar-form"><label>Profile photo <input id="profile-file" type="file" accept="image/gif,image/jpeg,image/png,image/webp" disabled></label><p>GIF, JPEG, PNG or WebP. Maximum 5 MB.</p><button id="profile-avatar-save" disabled>Save photo</button><button type="button" id="profile-avatar-remove" class="secondary" disabled>Remove photo</button></form></details>
 <details><summary>Country</summary><form id="v74-country-form"><label>Country code (BR = Brazil, PH = Philippines, US = United States)<input id="v74-country" maxlength="2" pattern="[A-Za-z]{2}" placeholder="BR"></label><button>Save country</button><p id="v74-country-status" role="status"></p></form></details><details><summary>Change password</summary><form id="profile-password-form"><label>New password <input id="profile-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required disabled></label><label>Confirm new password <input id="profile-confirm" type="password" autocomplete="new-password" required disabled></label><button id="profile-password-save" disabled>Change password</button></form></details>
 <p id="profile-status" class="status" role="status" aria-live="polite"></p></section>
-<section id="ea-pc-studio" class="card" data-v7-page="cosmetics" data-v7-hidden aria-labelledby="ea-pc-title">
+<section id="ea-pc-studio" class="card" data-v7-page="cosmetics" data-v7-hidden aria-label="Profile Studio">
+
+  <div class="ea-anime-mode-tabs" role="group" aria-label="Profile Studio mode">
+    <button type="button" id="ea-mode-anime" aria-pressed="true">Anime Studio</button>
+    <button type="button" id="ea-mode-shop" aria-pressed="false">Cosmetic Shop</button>
+  </div>
+  <style>
+    #ea-pc-studio .ea-anime-mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
+    #ea-pc-studio .ea-anime-mode-tabs button{min-height:44px;padding:8px 10px;color:var(--fg,#eff3f7);background:var(--card2,#181c21);border:1px solid var(--line,#34434c);border-radius:11px;font-weight:700;font-size:13px;cursor:pointer}
+    #ea-pc-studio .ea-anime-mode-tabs button[aria-pressed="true"]{border-color:#86cfff;box-shadow:inset 3px 0 #86cfff}
+    #ea-anime-studio-host{display:block;width:100%;max-width:670px;margin:0 auto}
+  </style>
+  <div id="ea-anime-studio-host"></div>
+  <template id="ea-anime-studio-template"><div id="anime-portrait-studio" >
+<style>
+#anime-portrait-studio{padding:7px;color:#f1f4f8;font:14px/1.4 Inter,system-ui,sans-serif}
+#anime-portrait-studio *{box-sizing:border-box}
+#anime-portrait-studio .lp-shell{padding:13px;border:1px solid #52655b;border-radius:18px;background:#141918}
+#anime-portrait-studio .lp-brand{display:flex;align-items:center;gap:10px;padding-right:60px;margin-bottom:13px}
+#anime-portrait-studio .lp-logo{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;background:#233b31;border:1px solid #789c80;border-radius:12px;color:#c4dfbe;font-size:22px}
+#anime-portrait-studio .lp-brand b{display:block;font-size:16px;letter-spacing:.08em}
+#anime-portrait-studio .lp-brand small{color:#b4c4b8;font-size:12px}
+#anime-portrait-studio .lp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 8px}
+#anime-portrait-studio h2{font-size:18px;margin:0}
+#anime-portrait-studio button{font:600 12px/1.3 Inter,system-ui,sans-serif;color:#eaf5ff;background:#25332d;border:1px solid #596f61;border-radius:9px;min-height:44px}
+#anime-portrait-studio .lp-pause{padding:8px 12px}
+#anime-portrait-studio .lp-profile{position:relative;overflow:hidden;border:1px solid #6b8274;border-radius:14px;background:#202a25}
+#anime-portrait-studio .lp-banner{display:block;width:100%;height:auto;aspect-ratio:2.3;object-fit:cover}
+#anime-portrait-studio .lp-effect{display:block;position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;aspect-ratio:2.3}
+#anime-portrait-studio .lp-me{min-height:78px;padding:8px 10px 8px 93px;display:flex;align-items:center;position:relative}
+#anime-portrait-studio .lp-avatar{position:absolute;left:10px;top:-28px;width:76px;height:76px;border-radius:50%;background:#243a30;border:1px solid #8aa695}
+#anime-portrait-studio .lp-name{display:block;width:100%;height:auto;max-height:60px;object-fit:contain}
+#anime-portrait-studio .lp-equipped{display:grid;grid-template-columns:1fr 1fr;gap:5px 7px;padding:9px;border-top:1px solid #405468}
+#anime-portrait-studio .lp-equipped div{background:#18232f;border-radius:6px;padding:6px 7px;min-width:0}
+#anime-portrait-studio .lp-equipped small{display:block;color:#a5b9cc;font-size:10.5px}
+#anime-portrait-studio .lp-equipped b{display:block;overflow-wrap:anywhere;font-size:11px}
+#anime-portrait-studio .lp-total{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 11px;border-radius:10px;border:1px solid #566e5e;background:#222f27;margin:10px 0 13px;font-size:12px;color:#c4d4e2}
+#anime-portrait-studio .lp-total strong{color:#efd08a;font-size:15px;white-space:nowrap}
+#anime-portrait-studio .lp-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-bottom:11px}
+#anime-portrait-studio label{display:block;font-size:11px;color:#afc4d8;margin-bottom:4px}
+#anime-portrait-studio select{width:100%;min-height:44px;border-radius:9px;border:1px solid #576e61;background:#222f29;color:#f4f7fa;color-scheme:dark;font:600 12px Inter,system-ui,sans-serif;padding:7px 9px}
+#anime-portrait-studio .lp-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:10px 0}
+#anime-portrait-studio .lp-tabs button{padding:6px 2px;min-width:0}
+#anime-portrait-studio .lp-tabs button[aria-pressed=true]{border-color:#a8ccaa;background:#405a48;color:#fff}
+#anime-portrait-studio .lp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#anime-portrait-studio .lp-card{background:#202924;border:1px solid #4b6151;border-radius:12px;padding:7px;text-align:left;position:relative;min-width:0}
+#anime-portrait-studio .lp-card[aria-pressed=true]{background:#304638;border-color:#abceac;box-shadow:0 0 0 1px #abceac}
+#anime-portrait-studio .lp-card canvas{display:block;width:100%;height:auto;aspect-ratio:1.62;border:1px solid #4b6479;border-radius:8px;background:#142739}
+#anime-portrait-studio .lp-card b{display:block;font-size:13px;margin:8px 0 5px;overflow-wrap:anywhere}
+#anime-portrait-studio .lp-card small{font-size:12px;color:#ebcb86;display:block}
+#anime-portrait-studio .lp-tick{position:absolute;right:11px;top:11px;width:25px;height:25px;border:1px solid #a3d7f3;background:#192b20e8;border-radius:50%;display:grid;place-items:center;color:#def5de;font-size:16px}
+#anime-portrait-studio [hidden]{display:none!important}
+@media(max-width:365px){#anime-portrait-studio .lp-shell{padding:9px}#anime-portrait-studio .lp-tabs button{font-size:11px}#anime-portrait-studio .lp-card b{font-size:12px}#anime-portrait-studio .lp-total strong{font-size:13px}#anime-portrait-studio .lp-filters{grid-template-columns:1fr}}
+
+#anime-portrait-studio{padding:0}
+#anime-portrait-studio .lp-notice{font-size:12px;color:#b4c4b8;margin:10px 0 0}
+#anime-portrait-studio button{cursor:pointer}
+#anime-portrait-studio button:focus-visible,#anime-portrait-studio select:focus-visible{outline:2px solid #c4dfbe;outline-offset:2px}
+</style>
+<div class="lp-shell">
+<div class="lp-brand"><span class="lp-logo">✦</span><div><b>ETHEREAL AQ</b><small>Profile Studio · <span data-collection>Crimson Owl</span></small></div></div>
+<div class="lp-row"><h2>Live Preview</h2><button type="button" class="lp-pause cursor-interaction" data-pause aria-pressed="false">Pausar</button></div>
+<div class="lp-profile">
+<canvas class="lp-banner" width="600" height="260" aria-label="Selected profile banner"></canvas>
+<canvas class="lp-effect" width="600" height="260" aria-label="Selected animated visual effects"></canvas>
+<div class="lp-me"><canvas class="lp-avatar" width="180" height="180" aria-label="Selected avatar frame"></canvas><canvas class="lp-name" width="350" height="100" aria-label="Your profile nameplate"></canvas></div>
+
+</div>
+<p class="lp-notice">Preview only · No Coins are spent and no items are purchased.</p>
+<div class="lp-total" aria-live="polite"><span data-summary>4 items selected · Simulação</span><strong data-total>160,000 Coins</strong></div>
+<div class="lp-filters"><div><label for="lp-anime">Anime</label><select id="lp-anime"><option value="0">Tokyo Ghoul</option><option value="1">Fire Force</option><option value="2">Solo Leveling</option><option value="3">Akame ga Kill!</option><option value="4">Demon Slayer</option><option value="5">Sword Art Online</option><option value="6">Gachiakuta</option><option value="7">Overlord</option><option value="8">BLUE LOCK</option><option value="9">Tower of God</option><option value="10">Clevatess</option><option value="11">I've Been Killing Slimes</option></select></div><div><label for="lp-character">Character</label><select id="lp-character"><option value="0">Eto Yoshimura</option></select></div></div>
+<div class="lp-row"><h2 data-char>Eto Yoshimura</h2><span style="color:#acbfd2;font-size:12px">16 cosmetics</span></div>
+<div class="lp-tabs" role="group" aria-label="Cosmetic categories"><button type="button" class="cursor-interaction" data-tab="0" aria-pressed="true">Frames</button><button type="button" class="cursor-interaction" data-tab="1" aria-pressed="false">Banners</button><button type="button" class="cursor-interaction" data-tab="2" aria-pressed="false">Nameplates</button><button type="button" class="cursor-interaction" data-tab="3" aria-pressed="false">Effects</button></div>
+<div class="lp-grid">
+<button type="button" class="lp-card cursor-interaction" data-card="0" aria-pressed="true"><canvas width="400" height="248"></canvas><span class="lp-tick">✓</span><b></b><small></small></button>
+<button type="button" class="lp-card cursor-interaction" data-card="1" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small></button>
+<button type="button" class="lp-card cursor-interaction" data-card="2" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small></button>
+<button type="button" class="lp-card cursor-interaction" data-card="3" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small></button>
+</div>
+</div>
+</div></template>
+  <div id="ea-pc-shop-mode" hidden>
   <div class="pc-head"><h2 id="ea-pc-title">Profile Studio <span class="pc-shop-word">/ Shop</span></h2><div class="pc-head-actions"><button type="button" class="secondary" id="ea-pc-live-toggle" aria-pressed="true">Animated: On</button><button type="button" class="secondary" id="ea-pc-retry">Reload</button></div></div>
   <div class="pc-wallet" aria-label="Profile Studio wallet"><div><small>Available Coins</small><strong id="ea-pc-balance">—</strong><small id="ea-pc-wallet-detail">Loading balance…</small></div><small id="ea-pc-wallet-mode">Accumulated playtime balance</small></div>
   <section id="ea-pc-featured" class="pc-featured" hidden aria-labelledby="ea-pc-featured-title"><div class="pc-feature-heading"><h3 id="ea-pc-featured-title">Featured collections</h3><span>Explore styles</span></div><div id="ea-pc-collections" class="pc-collections"></div></section>
@@ -2255,6 +2336,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
       <p id="ea-pc-grant-status" role="status" aria-live="polite"></p>
     </form>
   </details>
+  </div>
 </section>
 
 <section id="staff-management" data-v7-page="staff" class="card staff-section" hidden aria-labelledby="staff-title">
@@ -4862,5 +4944,263 @@ document.addEventListener('click', function(event) {
 </script>
 <script>
 (function(){const avatar=document.getElementById('ea-shift-avatar');function sync(){const source=document.getElementById('profile-avatar');const header=document.querySelector('#ea-brand-avatar img');const url=(!source.hidden&&source.getAttribute('src'))?source.src:header?.src;const name=document.getElementById('v74-name').textContent;if(url){let img=avatar.querySelector('img');if(!img){img=document.createElement('img');img.alt='';avatar.replaceChildren(img);}if(img.src!==url)img.src=url;}else{const letter=(name||'?').charAt(0).toUpperCase();if(avatar.textContent!==letter||avatar.children.length)avatar.textContent=letter;}}setInterval(sync,1000);sync();document.getElementById('ea-shift-profile-link').addEventListener('click',()=>document.querySelector('[data-v7-tab="account"]')?.click());})();
-</script></body>
+</script>
+<script id="ea-anime-studio-integration">
+(()=>{
+const host=document.getElementById('ea-anime-studio-host'),tpl=document.getElementById('ea-anime-studio-template'),shop=document.getElementById('ea-pc-shop-mode'),animeBtn=document.getElementById('ea-mode-anime'),shopBtn=document.getElementById('ea-mode-shop'),section=document.getElementById('ea-pc-studio');
+if(!host||!tpl||!shop||!animeBtn||!shopBtn||!section)return;
+let mounted=false,refreshAnime=()=>{};
+function mountAnime(){
+ if(mounted){refreshAnime();return}
+ const shadow=host.attachShadow({mode:'open'});shadow.appendChild(tpl.content.cloneNode(true));mounted=true;
+
+(()=>{
+const r=shadow.getElementById('anime-portrait-studio'),cards=[...r.querySelectorAll('[data-card]')],cs=cards.map(q=>q.querySelector('canvas')),cx=cs.map(c=>c.getContext('2d')),tabs=[...r.querySelectorAll('[data-tab]')],co=r.querySelector('#lp-anime'),ch=r.querySelector('#lp-character'),pause=r.querySelector('[data-pause]'),banner=r.querySelector('.lp-banner'),effectCanvas=r.querySelector('.lp-effect'),avatar=r.querySelector('.lp-avatar'),nameplate=r.querySelector('.lp-name'),T=Math.PI*2;
+const previewText=(id,fallback,max)=>String(document.getElementById(id)?.textContent?.trim()||fallback).toUpperCase().slice(0,max);
+const previewName=()=>previewText('display-name','TANA',24),previewRole=()=>previewText('role','OWNER',24);
+const spaced=s=>s.length<=5?[...s].join(' '):s;
+const surface=document.createElement('canvas');surface.width=400;surface.height=248;const temp=surface.getContext('2d');
+const themes=[
+['Crimson Owl','#111c1a','#4c283b','#ed4b68','#a0b99b','owl',['One-Eyed Eclipse','Midnight Author','Forbidden Manuscript','Crimson Feathers']],
+['Inferno Brigade','#25141b','#7f3522','#ff8140','#ffe29a','flame',['Blazing Halo','Inferno City','Ember Brigade','Firestorm']],
+['Shadow Ascension','#11152f','#39265d','#9377ff','#7cbcff','shadow',['Shadow Crown','Abyssal Legion','Ascension Sigil','Spectral Arise']],
+['Crimson Rebellion','#26151f','#58252c','#e95b69','#ffaa98','blade',['Scarlet Rose','Night Rebellion','Crimson Oath','Blade Petals']],
+['Wisteria Moon','#192b35','#59426b','#bb90dd','#e2d5fa','moon',['Moonlit Wisteria','Midnight Mountain','Lunar Breath','Wisteria Drift']],
+['Crystal Horizon','#11283d','#375e86','#70d7fc','#dbfaff','crystal',['Digital Halo','Floating Citadel','Crystal Access','Sword Particles']],
+['Scrapyard Reborn','#292a1b','#66552a','#d6d94b','#f6d6a0','scrap',['Reclaimed Gear','Rooftop Wasteland','Rust Tag','Scrap Sparks']],
+['Eternal Sovereign','#1e182e','#48384c','#dfb559','#e2d2bd','crown',['Sovereign Crown','Eternal Fortress','Royal Insignia','Golden Relics']],
+['Striker Zone','#101a35','#254486','#50aaff','#bfecff','football',['Striker Halo','Electric Arena','Match Pass','Goal Rush']],
+['Ascending Floors','#142d37','#2c5962','#78e4d2','#e6f1bd','tower',['Trial Halo','Infinite Spire','Tower Passage','Ascension Stars']],
+['Beastbound Kingdom','#252520','#49533b','#e7a75e','#d3cf9f','beast',['Wild Sovereign','Ancient Wilds','Beast Seal','Claw Eclipse']],
+['Cozy Witchwood','#4f456f','#8e92c1','#f7b6d7','#e1efac','slime',['Clover Charm','Witchwood Cottage','Potion Label','Bouncy Slimes']]
+];
+function dot(c,x,y,s,col){c.beginPath();c.arc(x,y,s,0,T);c.fillStyle=col;c.fill()}
+function ell(c,x,y,rx,ry,a,col,stroke,w=1){c.beginPath();c.ellipse(x,y,Math.max(.02,rx),Math.max(.02,ry),a,0,T);if(col){c.fillStyle=col;c.fill()}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}}
+function poly(c,p,col,stroke,w=1){c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fillStyle=col;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}}
+function line(c,x,y,X,Y,col,w=1){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.lineWidth=w;c.lineCap='round';c.strokeStyle=col;c.stroke()}
+function gl(c,x,y,s,col){let g=c.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');dot(c,x,y,s,g)}
+function bg(c,h){let g=c.createLinearGradient(0,0,400,248);g.addColorStop(0,h[1]);g.addColorStop(1,h[2]);c.fillStyle=g;c.fillRect(0,0,400,248);gl(c,200,100,180,h[3])}
+function diamond(c,x,y,s,clr){poly(c,[[x,y-s],[x+s*.62,y],[x,y+s],[x-s*.62,y]],clr)}
+function star(c,x,y,s,col){poly(c,Array.from({length:8},(_,i)=>{let a=i*T/8,k=i%2?s*.23:s;return[x+Math.cos(a)*k,y+Math.sin(a)*k]}),col)}
+function flower(c,x,y,s,A,B){for(let j=0;j<5;j++){let a=j*T/5;ell(c,x+Math.cos(a)*s*.56,y+Math.sin(a)*s*.56,s*.55,s*.34,a,A,B,.7)}dot(c,x,y,s*.22,B)}
+function symbol(c,h,x,y,s,a=0,time=0){
+const A=h[3],B=h[4],D=h[1];c.save();c.translate(x,y);c.rotate(a);c.scale(s/40,s/40);
+switch(h[5]){
+case 'mask':
+ poly(c,[[-27,-14],[-9,-31],[12,-28],[27,-12],[24,13],[0,30],[-24,13]],D,B,2);ell(c,-10,-4,10,4,-.2,A);ell(c,9,-3,8,4,.2,B);for(let i=-2;i<=2;i++)line(c,i*7,10,i*7,20,B,1.4);break;
+case 'wing':
+ for(let i=0;i<6;i++){let a=-.7+i*.21; c.save();c.rotate(a);poly(c,[[0,26],[-9,-3],[-30,-35],[-32,-9],[-9,30]],i%2?A:B,D,1);poly(c,[[0,26],[9,-3],[30,-35],[32,-9],[9,30]],i%2?A:B,D,1);c.restore()}diamond(c,0,13,8,B);break;
+case 'flower':
+ flower(c,0,0,30,A,B);for(let i=0;i<5;i++){let a=i*T/5;ell(c,Math.cos(a)*29,Math.sin(a)*29,10,4,a,B+'99')}break;
+case 'scissor':
+ c.rotate(.4);poly(c,[[-4,0],[-30,-31],[-6,-8],[5,4]],B,D,1);poly(c,[[4,0],[30,-31],[6,-8],[-5,4]],A,D,1);ell(c,-10,20,11,14,.1,null,A,6);ell(c,10,20,11,14,-.1,null,B,6);dot(c,0,2,4,D);break;
+case 'cat':
+ poly(c,[[-27,-31],[-9,-17],[9,-17],[27,-31],[29,3],[19,24],[0,31],[-19,24],[-29,3]],A,B,1.5);ell(c,-10,0,3,6,0,D);ell(c,10,0,3,6,0,D);poly(c,[[0,9],[-4,6],[4,6]],D);line(c,-15,9,-32,4,B,1.6);line(c,15,9,32,4,B,1.6);break;
+case 'sun':
+ for(let i=0;i<12;i++){let a=i*T/12;poly(c,[[Math.cos(a-.12)*19,Math.sin(a-.12)*19],[Math.cos(a)*35,Math.sin(a)*35],[Math.cos(a+.12)*19,Math.sin(a+.12)*19]],A)}dot(c,0,0,23,B);dot(c,0,0,17,A);break;
+case 'shield':
+ poly(c,[[-25,-26],[0,-34],[25,-26],[23,13],[0,34],[-23,13]],A,B,2);poly(c,[[-17,-20],[0,-26],[17,-20],[15,9],[0,23],[-15,9]],D);diamond(c,0,-1,14,B);break;
+case 'ice':
+ for(let i=0;i<6;i++){let a=i*T/6;line(c,0,0,Math.cos(a)*33,Math.sin(a)*33,B,3);for(let j of [-1,1])line(c,Math.cos(a)*22,Math.sin(a)*22,Math.cos(a)*22+Math.cos(a+j*2.4)*11,Math.sin(a)*22+Math.sin(a+j*2.4)*11,A,3)}diamond(c,0,0,12,B);break;
+case 'star':
+ for(let i=0;i<2;i++)star(c,i?13:-7,i?17:-3,i?16:31,i?B:A);break;
+case 'heart':
+ c.beginPath();c.moveTo(0,28);c.bezierCurveTo(-55,-4,-26,-40,0,-15);c.bezierCurveTo(26,-40,55,-4,0,28);c.fillStyle=A;c.fill();star(c,-13,-10,7,B);break;
+case 'butterfly':
+ for(let sign of [-1,1]){c.save();c.scale(sign,1);c.beginPath();c.moveTo(0,0);c.bezierCurveTo(7,-40,46,-34,31,-3);c.bezierCurveTo(48,30,10,33,0,0);c.fillStyle=A;c.fill();c.strokeStyle=B;c.lineWidth=1.5;c.stroke();ell(c,19,-10,8,3,-.5,B);ell(c,16,15,6,4,.5,B);c.restore()}ell(c,0,0,3,20,0,D);break;
+case 'bolt':
+ poly(c,[[-3,-37],[-25,5],[-5,5],[-12,34],[28,-10],[5,-10],[15,-37]],A,B,1.5);break;
+case 'wave':
+ c.beginPath();c.moveTo(-34,18);c.quadraticCurveTo(-21,-26,12,-22);c.quadraticCurveTo(35,-17,24,6);c.quadraticCurveTo(17,-10,8,-4);c.quadraticCurveTo(-4,5,11,14);c.quadraticCurveTo(25,24,36,13);c.lineTo(31,25);c.lineTo(-31,25);c.closePath();c.fillStyle=A;c.fill();c.strokeStyle=B;c.lineWidth=2;c.stroke();break;
+case 'arrow':
+ for(let i=0;i<3;i++){let x=-15+i*15;line(c,x,29,x,-26,B,2);poly(c,[[x,-38],[x-7,-21],[x+7,-21]],A);poly(c,[[x,20],[x-7,9],[x-7,21],[x,30],[x+7,21],[x+7,9]],A)}break;
+case 'umbrella':
+ c.beginPath();c.arc(0,0,30,Math.PI,T);c.lineTo(30,0);c.closePath();c.fillStyle=A;c.fill();c.strokeStyle=B;c.lineWidth=2;c.stroke();line(c,0,0,0,27,B,4);c.beginPath();c.arc(7,27,7,0,Math.PI);c.strokeStyle=B;c.lineWidth=4;c.stroke();break;
+case 'potion':
+ c.beginPath();c.roundRect(-17,-13,34,42,12);c.fillStyle=A;c.fill();c.strokeStyle=B;c.lineWidth=2;c.stroke();poly(c,[[-8,-14],[-8,-30],[8,-30],[8,-14]],B);line(c,-10,-31,10,-31,D,5);dot(c,-6,8,4,B);dot(c,7,0,3,B);dot(c,4,19,5,B);break;
+
+case 'owl':
+ for(let side of [-1,1]){c.save();c.scale(side,1);for(let i=0;i<5;i++)poly(c,[[0,3],[15+i*5,-22+i*4],[42-i*3,-28+i*8],[20+i*3,17-i*3]],i%2?D:A,B,.65);c.restore()}poly(c,[[0,-29],[-17,-12],[-10,16],[0,27],[10,16],[17,-12]],D,B,1);ell(c,0,-2,12,6,0,A);ell(c,0,-2,3,6,0,D);break;
+case 'flame':
+ c.beginPath();c.moveTo(0,30);c.bezierCurveTo(-35,14,-12,-2,-13,-23);c.quadraticCurveTo(1,-9,4,-33);c.bezierCurveTo(11,-16,38,10,15,27);c.closePath();c.fillStyle=A;c.fill();c.beginPath();c.moveTo(0,28);c.quadraticCurveTo(-14,6,3,-7);c.quadraticCurveTo(23,11,9,28);c.fillStyle=B;c.fill();break;
+case 'shadow': poly(c,[[0,-35],[-25,-7],[-22,20],[0,32],[22,20],[25,-7]],D,A,2);poly(c,[[-22,-13],[-13,-34],[-8,-8],[0,-38],[8,-8],[15,-34],[23,-13],[10,-4]],A);line(c,-16,3,-5,7,B,3);line(c,16,3,5,7,B,3);break;
+case 'blade':case 'crystal':
+ if(h[5]==='crystal')for(let i=0;i<4;i++){let a=i*T/4;diamond(c,Math.cos(a)*31,Math.sin(a)*31,5,B)}
+ c.rotate(.62);poly(c,[[0,-41],[-7,-24],[-6,16],[6,16],[7,-24]],B,A,1);line(c,0,-30,0,13,A,1.8);poly(c,[[-16,11],[0,15],[16,11],[13,19],[-13,19]],A);line(c,0,19,0,32,D,8);dot(c,0,34,5,A);break;
+case 'moon': dot(c,0,-4,25,B);dot(c,10,-10,23,D);flower(c,-17,17,12,A,B);flower(c,18,21,9,A,B);break;
+case 'scrap':
+ for(let i=0;i<8;i++){let q=i*T/8;poly(c,[[Math.cos(q-.16)*22,Math.sin(q-.16)*22],[Math.cos(q-.16)*32,Math.sin(q-.16)*32],[Math.cos(q+.16)*32,Math.sin(q+.16)*32],[Math.cos(q+.16)*22,Math.sin(q+.16)*22]],A)}dot(c,0,0,25,A);dot(c,0,0,16,D);poly(c,[[-19,13],[5,-14],[17,-2],[-8,25]],B,D,1);break;
+case 'crown':poly(c,[[-31,-15],[-14,-3],[-13,-27],[0,-8],[13,-27],[14,-3],[31,-15],[23,20],[-23,20]],A,B,1.6);diamond(c,0,4,9,D);line(c,-20,25,20,25,B,3);break;
+case 'football':dot(c,0,0,28,B);poly(c,Array.from({length:5},(_,i)=>[Math.cos(i*T/5-Math.PI/2)*11,Math.sin(i*T/5-Math.PI/2)*11]),D);for(let i=0;i<5;i++){let a=i*T/5-Math.PI/2,xx=Math.cos(a)*23,yy=Math.sin(a)*23;poly(c,Array.from({length:5},(_,j)=>[xx+Math.cos(j*T/5+a)*7,yy+Math.sin(j*T/5+a)*7]),D);line(c,Math.cos(a)*11,Math.sin(a)*11,xx,yy,A,1.5)}break;
+case 'tower':
+ for(let i=0;i<4;i++){let y=22-i*16,w=34-i*6;poly(c,[[-w,y],[0,y-13],[w,y], [0,y+12]],i%2?A:B,D,1);poly(c,[[-w,y],[0,y+12],[0,y+17],[-w,y+5]],D)}diamond(c,0,-34,7,A);break;
+case 'beast':
+ poly(c,[[-24,-11],[-36,-36],[-12,-24],[0,-31],[12,-24],[36,-36],[24,-11],[21,13],[0,32],[-21,13]],D,B,2);poly(c,[[-18,-5],[-3,0],[-9,7]],A);poly(c,[[18,-5],[3,0],[9,7]],A);poly(c,[[0,15],[-6,10],[6,10]],B);break;
+case 'slime':
+ c.beginPath();c.moveTo(-28,14);c.quadraticCurveTo(-35,-8,-12,-20);c.quadraticCurveTo(0,-36,18,-18);c.quadraticCurveTo(45,12,24,20);c.quadraticCurveTo(0,29,-28,14);c.fillStyle=A;c.fill();c.strokeStyle=B;c.lineWidth=1.5;c.stroke();dot(c,-9,1,3,D);dot(c,10,1,3,D);ell(c,0,9,5,2,0,D);ell(c,-12,-10,8,3,-.5,'#ffffff60');break;
+}
+c.restore()
+}
+function particles(c,h,t,n=26){for(let i=0;i<n;i++){let x=(i*71+t*(8+i%7)*3)%400,y=(i*47+t*(4+i%6)*2)%248,s=2+i%4;let a=.4+.5*Math.sin(t*1.5+i)**2;c.globalAlpha=a;if(h[5]==='slime'){ell(c,x,y,s,s,0,h[4])}else if(h[5]==='moon'||h[5]==='blade'){ell(c,x,y,s+2,s*.45,t+i,h[3])}else if(h[5]==='flame'){poly(c,[[x,y-2*s],[x-s,y+s],[x+s,y+s]],h[3])}else if(h[5]==='owl'){ell(c,x,y,s*.4,s*1.8,t+i,h[3])}else star(c,x,y,s,h[4]);c.globalAlpha=1}}
+function frame(c,h,t){bg(c,h);let A=h[3],B=h[4];gl(c,200,124,118,A);dot(c,200,124,81,h[1]);ell(c,200,124,77,77,0,null,A,3);dot(c,200,124,60,h[2]);dot(c,200,105,15,B+'88');ell(c,200,146,29,18,0,B+'88');for(let i=0;i<9;i++){let a=i*T/9+t*.15;symbol(c,h,200+Math.cos(a)*78,124+Math.sin(a)*78,15,a+Math.PI/2,t)}ell(c,200,124,88,88,0,null,B,1.2);symbol(c,h,200,40+Math.sin(t*1.5)*3,23,0,t);particles(c,h,t,22)}
+function hill(c,h,x,y,w,z){poly(c,[[x-w,y],[x,y-z],[x+w,y]],h[2]);poly(c,[[x-w*.27,y-z*.73],[x,y-z],[x+w*.30,y-z*.7],[x,y-z*.8]],h[4]+'88')}
+function scenery(c,h,t){bg(c,h);const A=h[3],B=h[4],D=h[1],kind=h[5];dot(c,312,45,32,B+'66');if(kind==='football'){poly(c,[[0,145],[400,145],[400,248],[0,248]],'#233b65');for(let j=0;j<6;j++)line(c,0,150+j*19,400,150+j*19,'#4063a7',1);ellipseField(c);for(let x of [26,374]){line(c,x,20,x,99,B,3);for(let i=0;i<4;i++)dot(c,x-12+i*8,22,3,A)}symbol(c,h,200+Math.sin(t*1.3)*104,166+Math.cos(t*1.3)*36,34,t*2,t)}
+else if(kind==='tower'||kind==='crown'||kind==='crystal'){for(let i=0;i<7;i++){let x=30+i*56,hh=54+((i*37)%66);let y=206;poly(c,[[x-18,y],[x-18,y-hh],[x,y-hh-22],[x+18,y-hh],[x+18,y]],D,A,1);for(let j=0;j<3;j++)line(c,x-9,y-hh+15+j*19,x+9,y-hh+15+j*19,B+'99',2)}if(kind==='tower'){for(let i=0;i<6;i++){let ww=103-i*12,y=195-i*24;poly(c,[[200-ww/2,y],[200,y-19],[200+ww/2,y],[200,y+14]],i%2?A:h[2],B,1.2)}gl(c,200,45,35,A);symbol(c,h,200,54+Math.sin(t)*8,20,0,t)}else{symbol(c,h,200,95+Math.sin(t)*8,47,0,t)}}
+else if(kind==='moon'||kind==='beast'||kind==='slime'){hill(c,h,70,175,135,109);hill(c,h,238,180,146,129);poly(c,[[0,188],[82,154],[198,187],[300,158],[400,181],[400,248],[0,248]],D);if(kind==='slime'){c.fillStyle='#e3d1be';c.fillRect(145,139,101,70);poly(c,[[132,141],[196,94],[260,141]],'#765777',B,2);c.fillStyle='#735b7a';c.fillRect(186,174,21,35);dot(c,166,162,9,B);dot(c,226,162,9,B);for(let i=0;i<4;i++)symbol(c,h,47+i*97,215+Math.sin(t*2+i)*8,16,0,t)}else{symbol(c,h,200,116+Math.sin(t*.9)*5,45,kind==='moon'?-.15:0,t);for(let i=0;i<6;i++){let x=i*79-5;line(c,x,215,x,159,D,5);for(let j=0;j<3;j++)poly(c,[[x,145+j*14],[x-19-j*3,168+j*14],[x+19+j*3,168+j*14]],D,A+'80',1)}}}
+else{for(let i=0;i<13;i++){let x=i*34,hh=55+(i*37)%109;c.fillStyle=i%2?D:h[2];c.fillRect(x,248-hh,29,hh);for(let j=0;j<5;j++)if((i+j)%3===0){c.fillStyle=A+'80';c.fillRect(x+6,254-hh+j*13,4,7)}}for(let i=0;i<3;i++){let x=50+i*150;gl(c,x,125,68,A)}symbol(c,h,200,117+Math.sin(t*1.4)*8,60,kind==='blade'?.3:0,t);if(kind==='flame')for(let i=0;i<6;i++)symbol(c,h,i*76,216+Math.sin(t*2+i)*7,29,Math.sin(t+i)*.12,t);if(kind==='scrap')for(let i=0;i<4;i++)symbol(c,h,50+i*100,210,23,t*.4+i,t)}
+particles(c,h,t,38)}
+function ellipseField(c){ell(c,200,203,68,21,0,null,'#a2ddfd',1.5);line(c,200,146,200,248,'#a2ddfd',1.5);line(c,9,234,390,234,'#a2ddfd',1.5)}
+function plate(c,h,t){bg(c,h);const A=h[3],B=h[4];gl(c,200,125,150,A);c.beginPath();c.roundRect(25,72,350,104,17);c.fillStyle=h[1];c.fill();c.strokeStyle=A;c.lineWidth=2.5;c.stroke();c.beginPath();c.roundRect(32,79,336,90,13);c.strokeStyle=B+'88';c.lineWidth=1;c.stroke();symbol(c,h,64,124,26,-.1,t);symbol(c,h,336,124,26,.1,t);c.textAlign='center';c.fillStyle=B;c.font='bold 28px Georgia,serif';c.fillText(spaced(previewName()),200,123,220);c.font='11px sans-serif';c.fillText(spaced(previewRole()),200,144,220);let x=30+(t*45)%340;c.save();c.beginPath();c.roundRect(26,73,348,102,17);c.clip();poly(c,[[x-13,71],[x,71],[x+36,177],[x+22,177]],'#ffffff1d');c.restore();particles(c,h,t,19)}
+function effect(c,h,t){bg(c,h);gl(c,200,124,120,h[3]);for(let i=0;i<8;i++){let a=t*.4+i*T/8,x=200+Math.cos(a)*137,y=124+Math.sin(a)*83;symbol(c,h,x,y,13+5*Math.sin(t+i)**2,a/3,t)}symbol(c,h,200,124+Math.sin(t*1.5)*8,55,Math.sin(t*.8)*.08,t);ell(c,200,124,116+6*Math.sin(t),81+4*Math.sin(t),-.1,null,h[4]+'40',1.6);particles(c,h,t,34)}
+const roster=[
+[['Eto Yoshimura','owl','#e94d68','#9fb99b'],['Ken Kaneki','mask','#e54a57','#dee4e4'],['Touka Kirishima','wing','#8299f5','#f7bad8'],['Rize Kamishiro','flower','#bf82d7','#e5d3f6'],['Juuzou Suzuya','scissor','#ee6b91','#f8d9e6']],
+[['Shinra Kusakabe','flame','#fa663d','#ffd689'],['Arthur Boyle','blade','#57bfff','#f0e3ff'],['Maki Oze','flame','#d68ad7','#ffc6b1'],['Tamaki Kotatsu','cat','#f7a355','#ffdbbe'],['Benimaru Shinmon','sun','#ff5245','#ffd5a2']],
+[['Sung Jinwoo','shadow','#9c76ff','#c6bbff'],['Cha Hae-In','blade','#eac66c','#fff1ce'],['Yoo Jinho','shield','#5db4e6','#e4ecf4'],['Baek Yoonho','beast','#e8c98c','#f8ead6'],['Choi Jong-In','flame','#fb6948','#ffd6ab']],
+[['Akame','blade','#d9435b','#ddb5c4'],['Esdeath','ice','#70b9fa','#f2f9ff'],['Tatsumi','shield','#a1b9a1','#eff5d3'],['Mine','star','#ef91cb','#f8d9f2'],['Leone','beast','#f5b857','#fff1b6'],['Chelsea','flower','#e7836a','#ffd0bb'],['Kurome','blade','#8671be','#dfd2ef']],
+[['Tanjiro Kamado','wave','#55bead','#cdebf0'],['Nezuko Kamado','flower','#f3a2bd','#fbe4df'],['Mitsuri Kanroji','heart','#ff8eb3','#d5f29b'],['Shinobu Kocho','butterfly','#a994ea','#d5f1f5'],['Kyojuro Rengoku','flame','#ff8152','#ffe08c'],['Zenitsu Agatsuma','bolt','#f5cf49','#fff5bb'],['Inosuke Hashibira','beast','#8fb3cc','#dce6e6']],
+[['Kirito','blade','#7d90be','#c8ddf6'],['Asuna','blade','#ee866d','#ffecbd'],['Sinon','arrow','#64c8d3','#d3f6e9'],['Alice','crown','#ebc16b','#f9e7b7'],['Leafa','wing','#8dc860','#e1f5a8'],['Eugeo','ice','#71b8eb','#daeeff']],
+[['Rudo','scrap','#d2d35d','#efdfad'],['Enjin','umbrella','#dbb451','#fff0cc'],['Zanka','blade','#81b2bd','#c2d7bd'],['Riyo','scissor','#e96d9a','#f1d1d8'],['Jabber','bolt','#bc91db','#eea1ef']],
+[['Ainz Ooal Gown','crown','#c6a852','#e8e2c8'],['Albedo','wing','#b6a5e4','#f5e8dc'],['Shalltear Bloodfallen','moon','#d5446b','#f1b8cf'],['Demiurge','flame','#f08040','#f5d6b5'],['Cocytus','ice','#7bc7ee','#e0f7fd']],
+[['Yoichi Isagi','football','#53b9f4','#c6f3ff'],['Meguru Bachira','football','#e3c75b','#fff0a0'],['Rin Itoshi','football','#70e0d2','#d6f9ed'],['Seishiro Nagi','football','#cbd1e5','#f2f4ff'],['Hyoma Chigiri','football','#e875a5','#fbd4e7']],
+[['Bam','tower','#cebb63','#f9e6a6'],['Khun Aguero Agnis','ice','#68c3ee','#e1f2ff'],['Rak Wraithraiser','beast','#cb8b59','#f2d2a4'],['Rachel','star','#e7ca74','#f9ecc0'],['Yuri Jahad','flower','#da4b7b','#fbbbd2']],
+[['Clevatess','beast','#a5aa74','#e5d6a7'],['Alicia','blade','#c59c69','#faf0cc'],['Luna','moon','#b5cada','#f3ebdc'],['Nelluru','wing','#b5ab7a','#eee0be'],['Drel','shield','#c57553','#f0c2a5']],
+[['Azusa','potion','#c4a7f2','#fce6bf'],['Laika','flame','#e48c62','#ffd6a6'],['Falfa','slime','#7ac9df','#e1f5ff'],['Shalsha','slime','#86c99c','#e5f6cc'],['Halkara','potion','#b7ce79','#faf0a1'],['Beelzebub','wing','#c18cc6','#b8a4ed']]
+];
+const owlTheme=["Crimson Owl","#111e1b","#180b15","#ed4b68","#a0b99b"];
+const oval=ell;
+function glow(c,x,y,s,a){let g=c.createRadialGradient(x,y,0,x,y,s);g.addColorStop(0,'rgba(247,43,77,'+a+')');g.addColorStop(1,'rgba(164,16,53,0)');dot(c,x,y,s,g)}
+function feather(c,x,y,s,a,col){c.save();c.translate(x,y);c.rotate(a);c.beginPath();c.moveTo(0,s*.5);c.bezierCurveTo(-s*.3,0,-s*.2,-s*.34,0,-s*.6);c.bezierCurveTo(s*.3,-s*.23,s*.27,s*.15,0,s*.5);c.fillStyle=col;c.fill();line(c,0,-s*.52,0,s*.55,'#a9788050',1);for(let i=0;i<4;i++){let yy=-s*.25+i*s*.17;line(c,0,yy+3,-s*.12,yy-3,'#bd6a7650',.7);line(c,0,yy+3,s*.12,yy-3,'#bd6a7650',.7)}c.restore()}
+function drift(c,t,n=22){for(let i=0;i<n;i++){let x=(i*61.4-t*(7+i%8)+8000)%400,y=(i*49+t*(9+i%9))%248;feather(c,x,y,9+i%5*3,t*.6+i,i%3?'#853c4f88':'#cecabe66')}}
+function eye(c,x,y,s,t){glow(c,x,y,s*2.4,.38+.15*Math.sin(t*2));c.beginPath();c.moveTo(x-s,y);c.quadraticCurveTo(x,y-s*.85,x+s,y);c.quadraticCurveTo(x,y+s*.85,x-s,y);c.fillStyle='#17131a';c.fill();c.strokeStyle='#b74156';c.lineWidth=1.5;c.stroke();dot(c,x,y,s*.31,'#ed3854');oval(c,x,y,s*.1,s*.28,0,'#13151a');dot(c,x+s*.1,y-s*.12,s*.07,'#ffeff4')}
+function owlFrame(c,t){bg(c,owlTheme);glow(c,200,124,150,.22);dot(c,200,124,76,'#353037');oval(c,200,124,69,69,0,'#1c2625','#74917e',2);dot(c,200,104,16,'#60796b');oval(c,200,145,30,20,0,'#60796b');for(let i=0;i<20;i++){let a=i*T/20+.06*Math.sin(t*1.4+i);feather(c,200+Math.cos(a)*77,124+Math.sin(a)*77,43,a+Math.PI/2,i%4===0?'#9f354e':'#19242a')}oval(c,200,124,84,84,0,null,'#a24b5d',1.4);for(let i=0;i<3;i++){let q=t*.5+i*T/3;dot(c,200+Math.cos(q)*85,124+Math.sin(q)*85,2.3,'#f47f8e')}eye(c,200,48,15,t);drift(c,t,20)}
+function owlPortrait(c,t){bg(c,owlTheme);glow(c,282,112,164,.25);for(let i=0;i<17;i++){let x=i*26;let h=42+(i*47)%101;c.fillStyle=i%2?'#14201f':'#1d2927';c.fillRect(x,248-h,21,h);for(let j=0;j<4;j++)if((i+j)%3===0){c.fillStyle='#758b7155';c.fillRect(x+6,256-h+j*12,4,5)}}c.save();c.translate(224,113);let sway=Math.sin(t*.8)*2;c.translate(0,sway);poly(c,[[-70,136],[-56,49],[-18,27],[27,29],[66,59],[82,136]],'#343138','#92978b',1);poly(c,[[-15,27],[-4,49],[16,51],[27,29]],'#c0afaa','#736c66',1);poly(c,[[-49,14],[-55,-30],[-39,-66],[-12,-77],[33,-67],[55,-31],[47,19],[38,52],[-41,54]],'#3d564a','#1e322d',3);c.beginPath();c.moveTo(-32,-31);c.quadraticCurveTo(-40,1,-22,29);c.quadraticCurveTo(0,48,27,22);c.quadraticCurveTo(39,-2,32,-29);c.quadraticCurveTo(0,-54,-32,-31);c.fillStyle='#e2d4cc';c.fill();poly(c,[[-31,4],[31,1],[24,24],[0,36],[-24,21]],'#b9b1a9','#716f6a',1);for(let i=0;i<4;i++)line(c,-28+i*2,6+i*5,29-i*4,3+i*5,'#766e6a',1.3);poly(c,[[-49,-35],[-37,-65],[-6,-74],[27,-67],[51,-41],[43,-13],[33,-26],[24,-7],[12,-38],[-7,-15],[-13,-35],[-34,-12],[-41,17],[-53,-1]],'#799380','#314c40',2);poly(c,[[-37,-52],[-13,-69],[9,-62],[-11,-35],[-28,-21]],'#98af8b');poly(c,[[10,-64],[30,-60],[45,-33],[33,-26],[23,-48]],'#a0b299');line(c,-31,-11,-10,-8,'#444c45',2);eye(c,17,-7,12,t);poly(c,[[-52,51],[-16,55],[4,83],[-15,135],[-75,136]],'#3b373f','#a6a49b',1);poly(c,[[29,49],[67,64],[77,136],[16,135],[4,83]],'#454049','#a6a49b',1);c.restore();for(let i=0;i<10;i++){let x=10+i*41;feather(c,x,18+Math.sin(t+i)*9,33,t*.12+i,'#6b273d')}drift(c,t,24);for(let i=0;i<45;i++){let x=(i*71-t*25+8000)%400,y=(i*37+t*92)%248;line(c,x,y,x-3,y+12,'#b6d7cc30',.8)}}
+function sheet(c,x,y,s,a){c.save();c.translate(x,y);c.rotate(a);poly(c,[[-s*.5,-s*.65],[s*.5,-s*.6],[s*.42,s*.6],[-s*.43,s*.64]],'#d4c8b6','#84736e',.7);for(let i=0;i<5;i++)line(c,-s*.29,-s*.4+i*s*.16,s*.27-(i%2)*s*.12,-s*.36+i*s*.16,'#80736c',.8);c.restore()}
+function owlPlate(c,t){bg(c,owlTheme);for(let i=0;i<8;i++){let x=15+i*54,y=28+Math.sin(t+i)*10;sheet(c,x,y,22+i%3*4,Math.sin(t*.8+i)*.4)}glow(c,200,124,150,.22);c.beginPath();c.roundRect(26,75,348,100,18);c.fillStyle='#121818';c.fill();c.strokeStyle='#8e4557';c.lineWidth=2;c.stroke();c.beginPath();c.roundRect(33,82,334,86,13);c.strokeStyle='#7c8e73';c.lineWidth=1;c.stroke();for(let i=0;i<4;i++){feather(c,48+i*8,91+i*18,35,-.7,'#536b5c');feather(c,352-i*8,91+i*18,35,.7,'#536b5c')}c.textAlign='center';c.fillStyle='#e5dfcd';c.font='bold 27px Georgia,serif';c.fillText(spaced(previewName()),200,124,220);c.fillStyle='#c2a3a8';c.font='11px sans-serif';c.fillText('O W N E R',200,145);let x=35+(t*55)%340;c.save();c.beginPath();c.roundRect(34,82,332,86,13);c.clip();poly(c,[[x-15,80],[x,80],[x+40,170],[x+22,170]],'#ffc2cf16');c.restore();for(let i=0;i<7;i++){let x=(i*63-t*12+8000)%420-10;sheet(c,x,211+Math.sin(t+i)*13,25,Math.sin(t*.6+i)*.8)}}
+function wing(c,sign,t){c.save();c.translate(200,145);c.scale(sign,1);c.rotate(Math.sin(t*1.8)*.1);for(let i=0;i<10;i++){let x=20+i*12,y=-13-i*4;feather(c,x,y,77-i*3,-.6-i*.085,i%3?'#29292f':'#b13e55')}for(let i=0;i<7;i++)feather(c,26+i*13,-18-i*5,50,-.7-i*.08,i%2?'#464246':'#7f354b');c.restore()}
+function owlWings(c,t){bg(c,owlTheme);glow(c,200,108,140,.32);wing(c,-1,t);wing(c,1,t);poly(c,[[200,64],[183,86],[179,118],[200,150],[221,118],[217,86]],'#273532','#72505b',1.5);poly(c,[[180,85],[171,65],[196,76],[213,76],[230,65],[220,85]],'#394b42','#98707c',1);eye(c,200,99,17,t);for(let i=0;i<4;i++){let q=t*.8+i*T/4;dot(c,200+Math.cos(q)*80,124+Math.sin(q)*60,2.2,'#e85b71')}drift(c,t,35)}
+const portraitSpecs=[
+[['#8ba98c','bob','#e0d2c9','#d74562','#3f3a3a','wrap'],['#e8e5e2','shag','#e8d7cf','#ce3955','#262a32','mask'],['#56628e','bob','#e8d0cb','#7771c2','#313448','side'],['#78518c','long','#f0d5d0','#d581be','#8b456a','glasses'],['#e9e1e0','bob','#f2dcd4','#b33b63','#494047','stitch']],
+[['#2b252b','spike','#dcb49b','#e46a44','#34404e','stripe'],['#e0bb72','spike','#e9ceb2','#7dabd7','#42556f','stripe'],['#85718f','bun','#e2c6b6','#886eaa','#494258','stripe'],['#40303b','pony','#e6c1aa','#bfb04b','#40384f','cat'],['#3b3338','shag','#d1aaa0','#b83d48','#522f39','stripe']],
+[['#242632','shag','#d9d1d0','#8a75e7','#30374a','shadow'],['#e1c68b','bob','#f0d4c5','#cda75c','#d0ba9b','armor'],['#806344','short','#e5c9b0','#617a7a','#49687e','armor'],['#c89c72','spike','#e1c1a8','#caa04a','#4b4140','beast'],['#dc835e','shag','#e7c7b8','#b87444','#463743','glasses']],
+[['#242331','long','#ecd5cd','#d44259','#3a313b','ribbon'],['#8bc2e9','long','#f0d5db','#5888bf','#cedee9','armor'],['#8b654a','spike','#e8c2a5','#976c45','#5c655b','armor'],['#f2a0c8','twin','#f3d7de','#cd79a8','#875971','ribbon'],['#e4bc76','long','#e7c19b','#cfa15c','#66543d','cat'],['#e08970','long','#f1cdbb','#c58578','#604d55','headphones'],['#3e384c','bob','#efdbd9','#9c6885','#3e3145','ribbon']],
+[['#59323d','spike','#dcb59e','#9e4754','#355a51','earrings'],['#433239','long','#f1c5c6','#d8849e','#c783a4','bamboo'],['#efa5c4','braid','#f4d8d4','#8bc57e','#576949','leaf'],['#51406e','bob','#edcbd3','#9f85c4','#655c87','butterfly'],['#f1c660','spike','#f0c5a5','#bd4c36','#e0bd72','flametips'],['#eac05c','bob','#edcdb3','#b39b43','#bd913e','stripe'],['#8297a5','beast','#c4bcc0','#74a0b9','#53535b','boar']],
+[['#252634','shag','#e0d1cc','#696d91','#353244','sword'],['#bd835b','long','#f0d0bf','#b97858','#c7b4ae','armor'],['#78b8c8','bob','#e6c8c1','#518b99','#517c71','goggles'],['#e7c47b','long','#efceb0','#6a94c1','#b7c3c9','armor'],['#d9c374','pony','#ecd2b2','#72a466','#81986a','elf'],['#d8c28a','short','#e9d1c0','#70a5ce','#6a9db5','sword']],
+[['#a3abb1','spike','#caa995','#e1c76b','#4b4a36','scarf'],['#d2ad6d','shag','#d6b298','#b28445','#5f5140','collar'],['#37484f','short','#cdb6a7','#76a0a2','#4f6060','stripe'],['#c97372','long','#e5b6a8','#b27f79','#583c4d','scissor'],['#403443','braid','#836b5f','#bf83d2','#6e4c64','stripe']],
+[['#d3ceba','skull','#e9e0c7','#db4a62','#2e2840','crown'],['#302735','long','#f1d8d4','#dcb575','#e2d7cf','horns'],['#d8c7dc','long','#f3d7e1','#ba486a','#783b59','ribbon'],['#453942','short','#e0b8a4','#be8159','#6b403e','glasses'],['#77aebf','armor','#bacfda','#91e0f5','#557a95','horns']],
+[['#383c62','shag','#e1c2ae','#63a5e0','#283e69','jersey'],['#4c3b40','shag','#e3c2a2','#d4b846','#3e5166','yellow'],['#324746','shag','#dec8b6','#60aaa0','#223f65','jersey'],['#d9dbe3','shag','#eed7d1','#9babc5','#37495d','jersey'],['#c9799b','long','#efc7c6','#c78aaf','#3b4768','jersey']],
+[['#8c6847','shag','#e2c8ae','#d4b35c','#554e50','collar'],['#a4ccde','bob','#ead2c8','#78b4d4','#4e6784','collar'],['#78966d','beast','#9aad80','#d6ad6a','#675b49','reptile'],['#cdb77c','bob','#e8c9ae','#c3ab6c','#867760','ribbon'],['#312c36','long','#e8c7ba','#c86e83','#4a4154','ribbon']],
+[['#76766b','beast','#a4a99a','#d9a75c','#3d4338','horns'],['#a29ca7','short','#e5c9b4','#af986f','#827f84','armor'],['#bd9472','baby','#e8c7b6','#bdb0a4','#947957','ribbon'],['#ae8561','long','#e5c5a8','#b5a16f','#695c47','collar'],['#625e56','short','#c8a990','#b58b59','#5b4e43','armor']],
+[['#e7c982','long','#f3d8c3','#ae8fd7','#695c93','witch'],['#d28f68','long','#f2cdb0','#df9959','#705a59','horns'],['#9cd2e4','bob','#f5dbde','#80c6d8','#9bc6d4','ribbon'],['#b3d3ab','bob','#f3d8c6','#7eae91','#a5bb85','ribbon'],['#dfcb8d','long','#f3dbb9','#a0bb6d','#a1b379','elf'],['#c5becf','long','#efd3d7','#ce84b9','#706184','horns']]
+];
+function animePortrait(c,x,tt){
+ const h=x.h,A=h[3],B=h[4],P=portraitSpecs[x.k][x.j],hair=P[0],shape=P[1],skin=P[2],eyeCol=P[3],out=P[4],acc=P[5],edge=mix(hair,'#12151d',.55),shade=mix(skin,'#5f4b58',.26),shine=mix(hair,'#f9e5d7',.30);
+ // Art is a stylized, independently drawn bust; original symbols behind it.
+ scenery(c,h,tt);gl(c,200,118,110,A);
+ c.save();c.translate(200,121+Math.sin(tt*1.15)*2);
+ if(['beast','skull','armor'].includes(shape)){
+   poly(c,[[-87,130],[-62,49],[-28,27],[28,27],[65,49],[87,130]],out,edge,2);
+   if(shape==='skull'){poly(c,[[-46,-45],[-28,-70],[18,-72],[43,-47],[40,5],[25,17],[17,37],[-17,37],[-25,17],[-42,5]],skin,edge,2);ell(c,-17,-12,14,12,0,edge);ell(c,17,-12,14,12,0,edge);dot(c,-17,-10,4,eyeCol);dot(c,17,-10,4,eyeCol);poly(c,[[0,5],[-5,15],[5,15]],edge);for(let i=-2;i<=2;i++)line(c,i*7,22,i*7,34,edge,1)}
+   else if(shape==='armor'){poly(c,[[-48,-36],[-25,-70],[0,-79],[25,-70],[48,-36],[41,17],[0,45],[-41,17]],hair,edge,3);poly(c,[[-30,-12],[-5,-4],[-12,8],[-32,4]],eyeCol);poly(c,[[30,-12],[5,-4],[12,8],[32,4]],eyeCol);poly(c,[[-20,11],[0,28],[20,11],[0,40]],B,edge,1)}
+   else {poly(c,[[-37,-36],[-55,-71],[-20,-55],[0,-68],[20,-55],[55,-71],[37,-36],[42,13],[0,43],[-42,13]],hair,edge,2.8);poly(c,[[-30,-11],[-8,-5],[-14,5],[-32,1]],eyeCol);poly(c,[[30,-11],[8,-5],[14,5],[32,1]],eyeCol);poly(c,[[-25,8],[0,2],[25,8],[13,24],[-13,24]],skin,edge,1);poly(c,[[0,11],[-5,7],[5,7]],edge)}
+   symbol(c,h,0,75,22,0,tt);c.restore();particles(c,h,tt,24);return
+ }
+ if(shape==='long'||shape==='braid'||shape==='twin'||shape==='pony'){
+  c.beginPath();c.moveTo(-47,-42);c.quadraticCurveTo(-56,3,-58,74);c.quadraticCurveTo(-75,102,-55,124);c.lineTo(57,124);c.quadraticCurveTo(70,80,54,40);c.lineTo(47,-42);c.closePath();c.fillStyle=hair;c.fill();c.strokeStyle=edge;c.lineWidth=2;c.stroke();
+ }
+ if(shape==='twin'||shape==='braid'){for(let side of [-1,1])for(let i=0;i<5;i++)ell(c,side*(52+Math.sin(i)*5),-14+i*17,13,15,side*.18,i%2?hair:shine,edge,1)}
+ if(shape==='pony'||shape==='bun')ell(c,45,-51,shape==='bun'?19:23,shape==='bun'?20:36,-.3,hair,edge,2);
+ poly(c,[[-87,132],[-63,55],[-20,33],[20,33],[63,55],[87,132]],out,edge,2);
+ poly(c,[[-15,29],[-12,52],[0,64],[13,52],[15,29]],shade,edge,1);
+ poly(c,[[-55,55],[-20,42],[0,65],[-19,105],[-70,98]],mix(out,h[2],.23),edge,1.5);
+ poly(c,[[55,55],[20,42],[0,65],[19,105],[70,98]],mix(out,h[2],.23),edge,1.5);
+ line(c,-55,100,55,100,A,3);
+ ell(c,-34,-5,7,11,-.1,skin,edge,1);ell(c,34,-5,7,11,.1,skin,edge,1);
+ c.beginPath();c.moveTo(-33,-37);c.quadraticCurveTo(-44,-3,-25,23);c.quadraticCurveTo(0,47,25,23);c.quadraticCurveTo(44,-3,33,-37);c.quadraticCurveTo(0,-57,-33,-37);c.fillStyle=skin;c.fill();c.strokeStyle=edge;c.lineWidth=1.4;c.stroke();
+ // Expressive original eyes.
+ let bl=Math.sin(tt*.8+x.j)>.995?.12:1;
+ ell(c,-16,-6,11,5*bl,-.08,'#f5eef0',edge,1);ell(c,16,-6,11,5*bl,.08,'#f5eef0',edge,1);
+ ell(c,-15,-6,4.7,5*bl,0,eyeCol);ell(c,15,-6,4.7,5*bl,0,eyeCol);dot(c,-15,-5,2,edge);dot(c,15,-5,2,edge);dot(c,-16,-8,1.5,'#fff7ef');dot(c,14,-8,1.5,'#fff7ef');
+ line(c,-28,-16,-8,-14,edge,2);line(c,8,-14,28,-16,edge,2);line(c,1,2,-2,9,shade,1.3);line(c,-7,18,7,18,'#ab6d79',1.5);
+ if(shape==='spike'){
+ poly(c,[[-48,-23],[-56,-47],[-37,-44],[-41,-72],[-16,-61],[-5,-84],[13,-64],[36,-80],[31,-55],[54,-54],[44,-32],[48,-11],[26,-26],[23,-9],[8,-31],[-7,-12],[-20,-32],[-39,-17]],hair,edge,2);
+ poly(c,[[-38,-56],[-17,-59],[-6,-76],[-5,-45],[-30,-25]],shine)
+ }else{
+ c.beginPath();c.moveTo(-43,5);c.quadraticCurveTo(-58,-56,-21,-67);c.quadraticCurveTo(12,-82,41,-55);c.quadraticCurveTo(55,-33,43,8);c.lineTo(30,-21);c.lineTo(20,-12);c.lineTo(8,-38);c.lineTo(-6,-18);c.lineTo(-12,-38);c.lineTo(-29,-11);c.lineTo(-36,11);c.closePath();c.fillStyle=hair;c.fill();c.strokeStyle=edge;c.lineWidth=2;c.stroke();
+ poly(c,[[-37,-49],[-17,-64],[5,-61],[-17,-35],[-35,-24]],shine);
+ }
+ if(['long','bob','braid','twin'].includes(shape)){poly(c,[[-42,-24],[-47,1],[-49,shape==='bob'?39:76],[-25,35],[-30,-8]],hair,edge,1);poly(c,[[42,-24],[47,1],[49,shape==='bob'?39:76],[25,35],[30,-8]],hair,edge,1)}
+ if(acc==='mask'||acc==='wrap'){poly(c,[[-30,1],[0,7],[30,1],[23,24],[0,37],[-23,24]],acc==='mask'?'#28252f':'#beb6aa',edge,1.5);for(let i=0;i<3;i++)line(c,-19,10+i*6,19,10+i*6,acc==='mask'?'#9b8690':'#847e77',1.3)}
+ if(acc==='glasses'||acc==='goggles'){for(let x0 of [-16,16])ell(c,x0,-5,13,8,0,null,edge,2);line(c,-3,-5,3,-5,edge,2)}
+ if(acc==='horns'||acc==='cat'||acc==='elf'){for(let n of [-1,1])poly(c,[[n*28,-49],[n*48,-81],[n*49,-44]],acc==='horns'?B:hair,edge,1.7)}
+ if(acc==='witch'){poly(c,[[-65,-42],[65,-42],[31,-64],[13,-107],[-15,-85],[-30,-62]],out,B,1.7);line(c,-37,-56,37,-56,A,4)}
+ if(acc==='bamboo'){c.fillStyle='#8aae82';c.fillRect(-28,10,56,10);for(let i=-2;i<3;i++)line(c,i*10,10,i*10,20,edge,.8)}
+ if(acc==='earrings'){for(let n of [-1,1]){poly(c,[[n*30,9],[n*30+3,9],[n*30+3,29],[n*30,29]],B);line(c,n*30+2,16,n*30+2,26,A,1.4)}}
+ if(acc==='ribbon'||acc==='butterfly'||acc==='leaf'){symbol(c,h,39,-37,12,0,tt)}
+ if(acc==='headphones'){for(let n of [-1,1])ell(c,n*40,-9,7,15,0,A,edge,2)}
+ if(acc==='stitch'){for(let i=0;i<4;i++)line(c,-27+i*5,10,-24+i*5,15,A,1.1)}
+ if(acc==='flametips'||acc==='yellow'){poly(c,[[-48,-35],[-36,-47],[-32,-14],[-22,-30],[-10,-15]],A)}
+ if(acc==='shadow')gl(c,16,-6,20,A);
+ if(acc==='jersey'){line(c,-28,65,28,65,B,2);c.fillStyle=B;c.textAlign='center';c.font='bold 24px system-ui';c.fillText('✦',0,91)}
+ else symbol(c,h,0,86,20,0,tt);
+ c.restore();particles(c,h,tt,23)
+}
+
+const editions=['Signature','Awakening','Midnight','Radiant'],slots=['Frame','Banner','Nameplate','Effect'],prices=[[30000,40000,20000,50000],[50000,20000,40000,30000],[20000,30000,10000,40000],[40000,30000,50000,20000]],fmt=x=>x.toLocaleString('en-US')+' Coins';
+const painters=[frame,scenery,plate,effect],owlPainters=[owlFrame,owlPortrait,owlPlate,owlWings],owlFilters=['none','hue-rotate(45deg) saturate(.8)','hue-rotate(320deg) saturate(.8)','hue-rotate(344deg) saturate(1.6)'];
+function mix(a,b,f){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(b.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('')}
+function make(k,j,s,v){const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
+let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function overlay(c,h,v,t){
+ const A=h[3],B=h[4];c.save();
+ if(v===1){for(let i=0;i<6;i++){let x=(i*68+t*30)%400,y=(i*35+t*15)%248;line(c,x,y,x-14,y+19,B+'88',2)}}
+ else if(v===2){for(let i=0;i<4;i++){let a=t*.36+i*T/4;diamond(c,200+Math.cos(a)*164,124+Math.sin(a)*96,5,A)}}
+ else if(v===3){for(let i=0;i<8;i++){let x=i*55,y=15+Math.sin(t*2+i)*7;star(c,x,y,5+Math.sin(t+i)**2*3,B);star(c,400-x,248-y,4,A)}}
+ else for(let i=0;i<5;i++){let a=t*.4+i*T/5;dot(c,200+Math.cos(a)*153,124+Math.sin(a)*91,2.5,B)}
+ c.restore()
+}
+function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt)}
+function colorize(canvas,x){canvas.style.filter=x&&x.eto?owlFilters[x.v]:'none'}
+function render(){
+ for(let v=0;v<4;v++){const x=make(k,j,cat,v);paintArt(cx[v],x);colorize(cs[v],x)}
+ colorize(banner,selected[1]);colorize(effectCanvas,selected[3]);colorize(avatar,selected[0]);colorize(nameplate,selected[2]);
+ const bc=banner.getContext('2d');bc.clearRect(0,0,600,260);if(selected[1]){paintArt(temp,selected[1]);bc.drawImage(surface,0,23,400,173,0,0,600,260)}else{bc.fillStyle='#263445';bc.fillRect(0,0,600,260)}
+ const e=effectCanvas.getContext('2d');e.clearRect(0,0,600,260);if(selected[3]){
+  const h=selected[3].h,v=selected[3].v;if(selected[3].eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
+  for(let i=0;i<4;i++){let a=t*.46+i*T/4;symbol(e,h,506+Math.cos(a)*52,100+Math.sin(a)*45,13+v*2,a*.22,t)}
+  symbol(e,h,506,100+Math.sin(t*1.4)*6,31+v*2,Math.sin(t)*.09,t);e.restore()}
+ }
+ const a=avatar.getContext('2d');a.clearRect(0,0,180,180);if(selected[0]){paintArt(temp,selected[0]);a.drawImage(surface,110,34,180,180,0,0,180,180)}else{dot(a,90,90,90,'#344b61');dot(a,90,72,24,'#a3bbcf');ell(a,90,126,40,29,0,'#a3bbcf')}
+ const n=nameplate.getContext('2d');n.clearRect(0,0,350,100);if(selected[2]){paintArt(temp,selected[2]);n.drawImage(surface,24,72,352,104,0,0,350,100)}else{n.fillStyle='#e8f1fa';n.font='bold 29px sans-serif';n.fillText(previewName(),9,43,332);n.fillStyle='#b3c8dd';n.font='14px sans-serif';n.fillText(previewRole(),10,69,332)}
+}
+function update(){
+ tabs.forEach((q,s)=>q.setAttribute('aria-pressed',String(s===cat)));r.querySelector('[data-char]').textContent=roster[k][j][0];r.querySelector('[data-collection]').textContent=themes[k][0];
+ cards.forEach((q,v)=>{const x=make(k,j,cat,v),on=selected[cat]&&selected[cat].id===x.id;q.querySelector('b').textContent=x.label;q.querySelector('small').textContent=fmt(x.price);q.querySelector('.lp-tick').hidden=!on;q.setAttribute('aria-pressed',String(!!on));q.setAttribute('aria-label',x.n+' '+x.label+', '+fmt(x.price))});
+
+ const count=selected.filter(Boolean).length;r.querySelector('[data-summary]').textContent=count+' items selected · Simulação';r.querySelector('[data-total]').textContent=fmt(selected.reduce((a,x)=>a+(x?x.price:0),0));render();
+}
+function characters(){ch.innerHTML=roster[k].map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('');ch.value='0';j=0}
+co.onchange=()=>{k=+co.value;characters();update()};
+ch.onchange=()=>{j=+ch.value;update()};
+tabs.forEach((q,s)=>q.onclick=()=>{cat=s;update()});
+cards.forEach((q,v)=>q.onclick=()=>{const x=make(k,j,cat,v);selected[cat]=selected[cat]&&selected[cat].id===x.id?null:x;update()});
+function state(){pause.textContent=paused?'Animar':'Pausar';pause.setAttribute('aria-pressed',String(paused))}
+pause.onclick=()=>{paused=!paused;last=performance.now();state()};state();characters();update();
+for(const id of ['display-name','role']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(host.getClientRects().length)render()}).observe(el,{childList:true,characterData:true,subtree:true})}
+refreshAnime=()=>{last=performance.now();render()};
+function tick(n){if(!r.isConnected)return;let dt=Math.min(.05,(n-last)/1000);last=n;if(!paused&&!document.hidden&&host.getClientRects().length){t+=Math.max(dt,0);if(n-lastDraw>39){render();lastDraw=n}}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+})();
+
+}
+function setMode(anime){host.hidden=!anime;shop.hidden=anime;animeBtn.setAttribute('aria-pressed',String(anime));shopBtn.setAttribute('aria-pressed',String(!anime));if(anime)mountAnime()}
+animeBtn.addEventListener('click',()=>setMode(true));
+shopBtn.addEventListener('click',()=>setMode(false));
+const visible=()=>{if(!host.hidden&&host.getClientRects().length)mountAnime()};
+if('IntersectionObserver' in window){new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))visible()}).observe(section)}
+// The empty host has no measurable height until mounted. Watch the existing page instead.
+new MutationObserver(visible).observe(section,{attributes:true,attributeFilter:['hidden','data-v7-hidden','style','class']});
+new MutationObserver(visible).observe(document.getElementById('app')||document.body,{attributes:true,attributeFilter:['hidden','style','class']});
+document.addEventListener('visibilitychange',visible);visible();
+})();
+</script>
+</body>
 </html>
