@@ -2236,7 +2236,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <div class="card tile"><h2>Membership</h2><div class="value active" id="member-status"></div><p>Verified by the staff database.</p></div>
 </div>
 <section class="card profile-v6" data-v7-page="account" aria-labelledby="profile-settings-title">
-<div class="att-summary"><h2 id="profile-settings-title">Account Settings</h2><button id="profile-refresh" class="secondary" disabled>Refresh</button></div>
+<div class="att-summary"><h2 id="profile-settings-title">Account Settings</h2></div>
 <button class="secondary" id="ea-pc-open" type="button">Open Profile Studio</button><details><summary>Edit profile</summary><form id="profile-bio-form"><label>Biography <textarea id="profile-bio" maxlength="160" rows="3" disabled></textarea></label><button id="profile-bio-save" disabled>Save biography</button></form>
 <form id="profile-avatar-form"><label>Profile photo <input id="profile-file" type="file" accept="image/gif,image/jpeg,image/png,image/webp" disabled></label><p>GIF, JPEG, PNG or WebP. Maximum 5 MB.</p><button id="profile-avatar-save" disabled>Save photo</button><button type="button" id="profile-avatar-remove" class="secondary" disabled>Remove photo</button></form></details>
 <details><summary>Country</summary><form id="v74-country-form"><label>Country code (BR = Brazil, PH = Philippines, US = United States)<input id="v74-country" maxlength="2" pattern="[A-Za-z]{2}" placeholder="BR"></label><button>Save country</button><p id="v74-country-status" role="status"></p></form></details><details><summary>Change password</summary><form id="profile-password-form"><label>New password <input id="profile-password" type="password" autocomplete="new-password" minlength="12" maxlength="72" required disabled></label><label>Confirm new password <input id="profile-confirm" type="password" autocomplete="new-password" required disabled></label><button id="profile-password-save" disabled>Change password</button></form></details>
@@ -2325,7 +2325,6 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 #anime-portrait-studio .lp-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 8px}
 #anime-portrait-studio h2{font-size:18px;margin:0}
 #anime-portrait-studio button{font:600 12px/1.3 Inter,system-ui,sans-serif;color:#eaf5ff;background:#25332d;border:1px solid #596f61;border-radius:9px;min-height:44px}
-#anime-portrait-studio .lp-pause{padding:8px 12px}
 #anime-portrait-studio .lp-profile{position:relative;overflow:hidden;border:1px solid #6b8274;border-radius:14px;background:#202a25}
 #anime-portrait-studio .lp-banner{display:block;width:100%;height:auto;aspect-ratio:2.3;object-fit:cover}
 #anime-portrait-studio .lp-effect{display:block;position:absolute;top:0;left:0;width:100%;height:auto;pointer-events:none;aspect-ratio:2.3}
@@ -2359,7 +2358,6 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 #anime-portrait-studio .lp-wallet{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px;margin:12px 0 0;border:1px solid #566e5e;border-radius:12px;background:#222f27}
 #anime-portrait-studio .lp-wallet span,#anime-portrait-studio .lp-wallet small{display:block;color:#b4c4b8;font-size:11px}
 #anime-portrait-studio .lp-wallet strong{display:block;color:#efd08a;font-size:20px;font-variant-numeric:tabular-nums}
-#anime-portrait-studio .lp-wallet button{padding:8px 12px}
 #anime-portrait-studio .lp-controls{display:grid;gap:8px;padding:11px;border:1px solid #566e5e;border-radius:12px;background:#202924;margin-bottom:14px}
 #anime-portrait-studio .lp-choice{min-width:0;overflow-wrap:anywhere}
 #anime-portrait-studio .lp-choice b{display:block;font-size:14px}
@@ -2378,7 +2376,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 </style>
 <div class="lp-shell">
 <div class="lp-brand"><span class="lp-logo">✦</span><div><b>ETHEREAL AQ</b><small>Anime Studio · <span data-collection>Crimson Owl</span></small></div></div>
-<div class="lp-row"><h2>Live Preview</h2><button type="button" class="lp-pause cursor-interaction" data-pause aria-pressed="false">Pausar</button></div>
+<div class="lp-row"><h2>Live Preview</h2></div>
 <div class="lp-profile">
 <canvas class="lp-banner" width="600" height="260" aria-label="Selected profile banner"></canvas>
 <canvas class="lp-effect" width="600" height="260" aria-label="Selected animated visual effects"></canvas>
@@ -2387,7 +2385,6 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 </div>
 <div class="lp-wallet">
  <div><span>Available Coins</span><strong data-balance>—</strong><small data-owned>Loading inventory…</small></div>
- <button type="button" data-reload aria-label="Reload wallet">Reload</button>
 </div>
 <p class="lp-notice">Try items freely. Only a confirmed purchase spends Coins. Equip purchased items to save your profile.</p>
 <div class="lp-total" aria-live="polite"><span data-summary>4 items selected · Preview</span><strong data-total>160,000 Coins</strong></div>
@@ -3130,10 +3127,10 @@ async function staffUpdate(e){
 let profileGen=0,profileBusy=false,profileReady=false;
 const profileIds=['profile-bio','profile-bio-save','profile-file','profile-avatar-save','profile-avatar-remove','profile-password','profile-confirm','profile-password-save'];
 function profileNotice(message='',error=false){$('profile-status').textContent=message;$('profile-status').className='status'+(error?' error':'');}
-function profileControls(){for(const id of profileIds)$(id).disabled=!member||profileBusy||!profileReady;$('profile-refresh').disabled=!member||profileBusy;}
+function profileControls(){for(const id of profileIds)$(id).disabled=!member||profileBusy||!profileReady;}
 function resetProfile(){finalEpoch++;finalBusy=false;finalData={};finalAvatars=[];finalURLs.clear();profileGen++;profileBusy=false;profileReady=false;for(const id of ['profile-bio','profile-file','profile-password','profile-confirm'])$(id).value='';$('profile-avatar').hidden=true;$('profile-avatar').removeAttribute('src');$('profile-username').textContent='';$('profile-bio-display').textContent='';$('profile-bio-display').hidden=true;profileNotice();profileControls();}
 function renderProfile(data){if(!data||typeof data.bio!=='string')throw Error('Invalid profile');$('profile-bio').value=data.bio;$('profile-bio-display').textContent=data.bio;$('profile-bio-display').hidden=!data.bio.trim();$('profile-username').textContent=data.username?'@'+data.username:'';const avatar=data.avatar||data.avatar_data_url||data.avatar_url||data.avatar_base64;const valid=typeof avatar==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(avatar);$('profile-avatar').hidden=!valid;if(valid)$('profile-avatar').src=avatar;else $('profile-avatar').removeAttribute('src');profileReady=true;}
-async function profileAction(action,bio=null,avatar=null){if(!member||profileBusy||signingOut)return;profileBusy=true;const gen=profileGen;profileControls();profileNotice(action==='state'?'Loading profile…':'Saving…');try{const {data,error}=await client.rpc('ethereal_staff_profile_v6',{p_action:action,p_bio:bio,p_avatar_base64:avatar});if(gen!==profileGen||!member)return;if(error)throw error;renderProfile(data);if(action==='save_bio'&&data.bio!==bio)throw Error('Biography was not confirmed');profileNotice(action==='state'?'':action==='save_bio'?'Biography saved.':'Profile saved.');}catch{if(gen===profileGen&&member)profileNotice('Unable to verify profile. Refresh before retrying.',true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
+async function profileAction(action,bio=null,avatar=null){if(!member||profileBusy||signingOut)return;profileBusy=true;const gen=profileGen;profileControls();profileNotice(action==='state'?'Loading profile…':'Saving…');try{const {data,error}=await client.rpc('ethereal_staff_profile_v6',{p_action:action,p_bio:bio,p_avatar_base64:avatar});if(gen!==profileGen||!member)return;if(error)throw error;renderProfile(data);if(action==='save_bio'&&data.bio!==bio)throw Error('Biography was not confirmed');profileNotice(action==='state'?'':action==='save_bio'?'Biography saved.':'Profile saved.');}catch{if(gen===profileGen&&member)profileNotice('Unable to verify profile. Reopen Account Settings to check before retrying.',true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
 async function profilePhoto(e){e.preventDefault();const f=$('profile-file').files[0];if(!f||!member||profileBusy)return;const ext={'image/gif':'gif','image/jpeg':'jpg','image/png':'png','image/webp':'webp'}[f.type];if(!ext||f.size>5242880){profileNotice('Choose a supported image under 5 MB.',true);return;}const gen=profileGen;profileBusy=true;profileControls();let path;try{const {data,error}=await client.auth.getUser();if(error||!data.user||gen!==profileGen)throw Error('Session unavailable');path=data.user.id+'/'+crypto.randomUUID()+'.'+ext;const upload=await client.storage.from('ethereal-staff-avatars').upload(path,f,{contentType:f.type});if(upload.error)throw upload.error;try{await v77RPC('save_avatar',{p_avatar_path:path});}catch(err){await client.storage.from('ethereal-staff-avatars').remove([path]);throw err;}if(gen===profileGen){$('profile-file').value='';profileNotice('Photo saved.');await finalRefresh();}}catch(e){if(gen===profileGen)profileNotice('Photo upload failed: '+e.message,true);}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
 async function profilePassword(e){e.preventDefault();if(!member||!profileReady||profileBusy)return;const password=$('profile-password').value;if(password!==$('profile-confirm').value||new TextEncoder().encode(password).length<12||new TextEncoder().encode(password).length>72){profileNotice('Passwords must match and contain 12–72 bytes.',true);return;}if(!window.confirm('Change your account password?'))return;const gen=profileGen;profileBusy=true;profileControls();$('profile-password').value='';$('profile-confirm').value='';try{const {error}=await client.auth.updateUser({password});if(gen!==profileGen||!member)return;if(error)throw error;profileNotice('Password changed successfully.');}catch(error){if(gen===profileGen){const messages={same_password:'Choose a password different from your current password.',weak_password:'Choose a stronger password.',reauthentication_needed:'Supabase requires recent authentication. Sign out and sign in again, then retry.',session_not_found:'Session expired. Sign in again.',over_request_rate_limit:'Too many requests. Wait before retrying.',user_not_found:'Account not found. Contact the Owner.'};const code=String(error?.code||'');profileNotice(messages[code]||('Password change failed'+(/^[a-z0-9_]{1,80}$/.test(code)?' ('+code+')':'')+'. Sign in again and retry.'),true);}}finally{if(gen===profileGen){profileBusy=false;profileControls();}}}
 
@@ -3243,7 +3240,6 @@ async function init() {
  $('staff-target').addEventListener('change',staffSelect);
  $('staff-create-form').addEventListener('submit',staffCreate);
  $('staff-edit-form').addEventListener('submit',staffUpdate);
- $('profile-refresh').addEventListener('click',()=>profileAction('state'));
  $('profile-bio-form').addEventListener('submit',e=>{e.preventDefault();void profileAction('save_bio',$('profile-bio').value.trim());});
  $('profile-avatar-form').addEventListener('submit',profilePhoto);
  $('profile-avatar-remove').addEventListener('click',()=>{if(window.confirm('Remove your profile photo?'))void finalRemove();});
@@ -3274,7 +3270,8 @@ function v7CanNavigate(page,role=member?.role){
 }
 function v7Navigate(page){
  if(!v7CanNavigate(page))page='home';
- v7Page=page; if(page==="cosmetics"&&member){eaPCOnMember();eaPCRender();} eaReportAccess(page); $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
+ const previousPage=v7Page;
+ v7Page=page; if(page==="cosmetics"&&member){eaPCOnMember();eaPCRender();if(previousPage!==page&&!eaPCBusy)void eaPCAction('state');} if(page==='account'&&previousPage!==page&&member&&!profileBusy&&(!profileReady||$('profile-status').classList.contains('error')))void profileAction('state').then(()=>finalRefresh()); eaReportAccess(page); $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
  for(const el of document.querySelectorAll('[data-v7-page]'))el.toggleAttribute('data-v7-hidden',!el.dataset.v7Page.split(' ').includes(page));
  for(const b of document.querySelectorAll('[data-v7-tab]')){b.setAttribute('aria-selected',String(b.dataset.v7Tab===page));b.hidden=!v7CanNavigate(b.dataset.v7Tab);}
 }
@@ -5110,7 +5107,7 @@ async function eaPCAction(action,args={}){
   if(current()){
    eaPCFailed=!eaPCState;
    const missing=['PGRST202','42883'].includes(String(e?.code));
-   const msg=missing?'Profile Studio needs its SQL installation. Contact the Owner.':action==='buy'&&/insufficient coins/i.test(String(e?.message))?'Not enough Coins. Complete more shifts.':action==='state'?'Could not load your collection. Try Reload.':'Could not save the change. Try again.';
+   const msg=missing?'Profile Studio needs its SQL installation. Contact the Owner.':action==='buy'&&/insufficient coins/i.test(String(e?.message))?'Not enough Coins. Complete more shifts.':action==='state'?'Could not load your collection. It updates automatically in Profile Studio.':'Could not save the change. Try again.';
    eaPCNotice(msg,true);
    if(action==='grant')$('ea-pc-grant-status').textContent=msg;
   }
@@ -5221,7 +5218,7 @@ function mountAnime(){
  const shadow=host.attachShadow({mode:'open'});shadow.appendChild(tpl.content.cloneNode(true));mounted=true;
 
 (()=>{
-const r=shadow.getElementById('anime-portrait-studio'),cards=[...r.querySelectorAll('[data-card]')],cs=cards.map(q=>q.querySelector('canvas')),cx=cs.map(c=>c.getContext('2d')),tabs=[...r.querySelectorAll('[data-tab]')],co=r.querySelector('#lp-anime'),ch=r.querySelector('#lp-character'),pause=r.querySelector('[data-pause]'),banner=r.querySelector('.lp-banner'),effectCanvas=r.querySelector('.lp-effect'),avatar=r.querySelector('.lp-avatar'),nameplate=r.querySelector('.lp-name'),T=Math.PI*2;
+const r=shadow.getElementById('anime-portrait-studio'),cards=[...r.querySelectorAll('[data-card]')],cs=cards.map(q=>q.querySelector('canvas')),cx=cs.map(c=>c.getContext('2d')),tabs=[...r.querySelectorAll('[data-tab]')],co=r.querySelector('#lp-anime'),ch=r.querySelector('#lp-character'),banner=r.querySelector('.lp-banner'),effectCanvas=r.querySelector('.lp-effect'),avatar=r.querySelector('.lp-avatar'),nameplate=r.querySelector('.lp-name'),T=Math.PI*2;
 const previewText=(id,fallback,max)=>String(document.getElementById(id)?.textContent?.trim()||fallback).toUpperCase().slice(0,max);
 let artPerson=null,artPlateBackground=false;
 const previewName=()=>artPlateBackground?'':artPerson?String(artPerson.display_name||'STAFF').toUpperCase().slice(0,24):previewText('display-name','STAFF',24),previewRole=()=>artPlateBackground?'':artPerson?String(artPerson.role||'STAFF').toUpperCase().slice(0,24):previewText('role','STAFF',24);
@@ -5416,7 +5413,8 @@ const editions=['Signature','Awakening','Midnight','Radiant'],slots=['Frame','Ba
 const painters=[frame,scenery,plate,effect],owlPainters=[owlFrame,owlPortrait,owlPlate,owlWings],owlFilters=['none','hue-rotate(45deg) saturate(.8)','hue-rotate(320deg) saturate(.8)','hue-rotate(344deg) saturate(1.6)'];
 function mix(a,b,f){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(b.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('')}
 function make(k,j,s,v){const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
-let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0;
+const studioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function overlay(c,h,v,t){
  const A=h[3],B=h[4];c.save();
  if(v===1){for(let i=0;i<6;i++){let x=(i*68+t*30)%400,y=(i*35+t*15)%248;line(c,x,y,x-14,y+19,B+'88',2)}}
@@ -5444,7 +5442,7 @@ function render(){
 const slotNames=['frame','banner','nameplate','effect'],defaultSelection=()=>[0,1,2,3].map(i=>make(0,0,i,0));
 const byId=id=>{const p=eaPCAnimeParts(id);return p?make(...p):null};
 const q=selector=>r.querySelector(selector);
-const control=q('[data-action]'),reload=q('[data-reload]'),showEquipped=q('[data-equipped]'),unequip=q('[data-unequip]'),status=q('[data-status]');
+const control=q('[data-action]'),showEquipped=q('[data-equipped]'),unequip=q('[data-unequip]'),status=q('[data-status]');
 let identity=null,initialStateSeen=false,stock=new Map(),actual={},wallet=null,localBusy=false;
 function currentIdentity(){return member&&!signingOut?member.user_id+':'+member.role:null}
 function setStatus(message='',error=false){status.textContent=message;if(error)status.setAttribute('data-error','');else status.removeAttribute('data-error')}
@@ -5464,19 +5462,18 @@ function update(){
  q('[data-summary]').textContent=list.length+' selected · '+(ready?'Cost to unlock':'Preview cost');
  q('[data-total]').textContent=fmt(estimate);
  q('[data-balance]').textContent=wallet?fmt(wallet.balance):'—';
- q('[data-owned]').textContent=ready?stock.size===1056?([...stock.values()].filter(c=>c.owned).length)+' / 1,056 owned':'Anime catalog incomplete · Reload':'Wallet not loaded';
+ q('[data-owned]').textContent=ready?stock.size===1056?([...stock.values()].filter(c=>c.owned).length)+' / 1,056 owned':'Anime catalog incomplete · Auto-sync':'Wallet not loaded · Auto-sync';
  const x=selected[cat],c=matching(x),equipped=!!x&&actual[slotNames[cat]]===x.id;
  q('[data-choice]').textContent=x?x.n+' · '+x.label:'Select a '+slotNames[cat];
  q('[data-choice-status]').textContent=equipped?'Saved to your profile':c?.owned?'Owned · ready to equip':c?'Unlock for '+fmt(c.price_coins):'Preview only';
  control.disabled=true;
  if(busy)control.textContent='Please wait…';
  else if(!x)control.textContent='Select a cosmetic';
- else if(!ready||!c)control.textContent='Shop unavailable · Reload';
+ else if(!ready||!c)control.textContent='Shop unavailable · Auto-sync';
  else if(equipped)control.textContent='Equipped';
  else if(c.owned){control.textContent='Equip cosmetic';control.disabled=false}
  else if(wallet.balance<c.price_coins)control.textContent='Need '+fmt(c.price_coins-wallet.balance)+' more';
  else {control.textContent='Buy · '+fmt(c.price_coins);control.disabled=false}
- reload.disabled=busy||!currentIdentity();
  showEquipped.disabled=busy||!currentState();unequip.hidden=!eaPCValid(actual[slotNames[cat]],slotNames[cat]);unequip.disabled=busy||!ready;
  render();
 }
@@ -5505,10 +5502,10 @@ async function commit(action,args,label){
   if(currentIdentity()!==id||eaPCEpoch!==epoch)return;
   if(ok){
    const latest=currentState(),saved=action==='buy'?latest?.catalog.some(c=>c.id===args.p_item&&c.owned):action==='equip'?latest?.equipped[label.slot]===args.p_item:action==='unequip'?!latest?.equipped[args.p_slot]:!!latest;
-   if(!saved)setStatus('The server has not confirmed the change. Reload and check your inventory.',true);
+   if(!saved)setStatus('The server has not confirmed the change. Wait for the automatic update and check your inventory.',true);
    else {if(action==='unequip')selected[slotNames.indexOf(args.p_slot)]=null;setStatus(action==='buy'?'Purchased! Choose Equip cosmetic to save it.':action==='equip'?'Equipped and saved to your profile.':action==='unequip'?'Cosmetic removed. Your item remains in inventory.':'Wallet and inventory refreshed.')}
   }else setStatus(document.getElementById('ea-pc-status')?.textContent||'Could not complete the action.',true)
- }catch(e){if(currentIdentity()===id&&eaPCEpoch===epoch)setStatus('Could not confirm the change. Reload and check your inventory.',true)}
+ }catch(e){if(currentIdentity()===id&&eaPCEpoch===epoch)setStatus('Could not confirm the change. Wait for the automatic update and check your inventory.',true)}
  finally{localBusy=false;sync()}
 }
 control.onclick=async()=>{
@@ -5520,9 +5517,7 @@ control.onclick=async()=>{
  return commit('buy',{p_item:item.id,p_slot:item.slot},item)
 };
 unequip.onclick=()=>{const slot=slotNames[cat];if(eaPCValid(actual[slot],slot))void commit('unequip',{p_slot:slot})};
-reload.onclick=()=>commit('state',{});
-function state(){pause.textContent=paused?'Animar':'Pausar';pause.setAttribute('aria-pressed',String(paused))}
-pause.onclick=()=>{paused=!paused;last=performance.now();state()};state();characters();sync();
+characters();sync();
 for(const id of ['display-name','role']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(host.getClientRects().length)render()}).observe(el,{childList:true,characterData:true,subtree:true})}
 refreshAnime=()=>{last=performance.now();sync()};
 // Actual profile cards (including authorized staff directory views) reuse the same art.
@@ -5562,7 +5557,7 @@ window.eaAnimeDecorateProfile=(root,bannerNode,avatarNode,nameNode,row,items)=>{
 function tick(n){
  if(!r.isConnected)return;
  const dt=Math.min(.05,(n-last)/1000);last=n;
- const studio=!paused&&!document.hidden&&host.getClientRects().length;
+ const studio=!studioReducedMotion.matches&&!document.hidden&&host.getClientRects().length;
  const active=[];for(const [root,view] of profileViews){if(!root.isConnected)profileViews.delete(root);else if(!document.hidden&&eaPCLiveEnabled&&!root.hasAttribute('data-profile-paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&root.getClientRects().length)active.push(view)}
  if(studio||active.length){t+=Math.max(dt,0);if(n-lastDraw>39){if(studio)render();for(const view of active.slice(0,4))paintExternal(view);lastDraw=n}}
  requestAnimationFrame(tick)
