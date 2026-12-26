@@ -2531,10 +2531,10 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <div class="ea-shift-profile"><button type="button" id="ea-shift-profile-link" aria-label="Open profile settings"><span id="ea-shift-avatar">?</span><span class="ea-shift-camera"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg></span></button><div class="v74-welcome">Welcome back <strong id="v74-name"></strong></div></div>
 <div class="v74-clock"><strong id="v74-time">—</strong><p id="v74-date"></p></div>
 <div class="ea-shift-state"><span class="ea-shift-dot"></span><div><div id="duty-state" class="value" aria-live="polite">Checking…</div><p id="duty-detail"></p></div></div>
-<div class="ea-shift-totals"><div><small>Shift duration</small><div id="v71-clock" class="value" aria-label="Elapsed shift time">—</div></div><div><small>Current / last shift</small><div class="value" id="v80-shift-coins">—</div></div></div><p class="muted ea-shift-rate">60 Coins / HR</p>
+<div class="ea-shift-totals"><div><small id="ea-duty-duration-label">Shift duration</small><div id="v71-clock" class="value" aria-label="Elapsed shift time">—</div></div><div><small>Current / last shift</small><div class="value" id="v80-shift-coins">—</div></div></div><p class="muted ea-shift-rate">60 Coins / HR</p>
 <div class="att-buttons"><button id="time-in" disabled><strong>TIME IN</strong><small>START SHIFT</small></button><button id="time-out" disabled><strong>TIME OUT</strong><small>END SHIFT</small></button></div>
 <details class="ea-report-preview"><summary>Shift report preview</summary><pre id="ea-shift-report" aria-label="Your shift report">No shift recorded yet.</pre></details><button id="v74-copy" class="secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg> Copy my shift format</button><p id="v74-copy-status" role="status"></p><p id="attendance-status" class="status" role="status"></p>
-<p class="muted">Log out ends your active shift when the server confirms it. If disconnected, reconnect and use Time OUT.</p>
+<p class="muted" id="ea-duty-note">Log out ends your active shift when the server confirms it. If disconnected, reconnect and use Time OUT.</p>
 <div id="attendance-history" hidden aria-hidden="true"></div>
 </section>
 <section class="card ea-play-card ea-cyber-card ea-cyber-rewards" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span>Playtime Rewards</h2><div class="ea-play-inner"><div class="ea-play-top"><span class="ea-play-coin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span><div class="ea-play-value"><small id="ea-play-date">—</small><small id="ea-play-time">—</small><div><strong id="ea-coins-today">—</strong> <small>Coins</small><span id="v74-coins" hidden>—</span></div></div><b class="ea-play-badge">60 COINS / HR</b></div><progress id="ea-play-daily-progress" class="ea-celestial-progress" max="86400" value="0" aria-label="Daily recorded playtime" hidden></progress><div class="ea-play-bottom"><span id="ea-play-today">— / 24h today</span><span>12:00 AM – 11:59 PM</span></div></div><div class="ea-play-periods" id="ea-play-periods"><div><strong id="ea-play-daily">—</strong><small>Today</small><b id="ea-play-daily-coins">— Coins</b></div><div><strong id="ea-play-weekly">—</strong><small>This week</small><b id="ea-play-weekly-coins">— Coins</b></div><div><strong id="ea-play-monthly">—</strong><small>This month</small><b id="ea-play-monthly-coins">— Coins</b></div></div><p id="v74-periods" class="ea-play-note"></p><p class="ea-play-note">Calculated from completed shifts only. Finish your shift to update rewards. Not yet credited in-game.</p></section><section class="card ea-play-card ea-cyber-card ea-cyber-ioda" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>IODA Tokens</h2><div class="ea-play-inner ea-ioda-inner"><div class="ea-play-top"><span class="ea-play-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span><div class="ea-play-value"><b>Item of Digital Awesomeness</b><small>1 token per 12h of playtime · 7 tokens = IODA</small></div><b id="ea-ioda-remaining" class="ea-play-badge">— LEFT</b></div><div class="ea-ioda-line"><strong id="v74-ioda">—</strong><small id="ea-ioda-reset">—</small></div><progress class="ea-token" id="v74-progress" max="84" value="0" aria-label="IODA playtime progress"></progress><div id="ea-ioda-milestones" class="ea-ioda-milestones" role="img" aria-label="IODA token milestones" hidden><span data-token="1" aria-hidden="true">12h</span><span data-token="2" aria-hidden="true">24h</span><span data-token="3" aria-hidden="true">36h</span><span data-token="4" aria-hidden="true">48h</span><span data-token="5" aria-hidden="true">60h</span><span data-token="6" aria-hidden="true">72h</span><span data-token="7" aria-hidden="true">84h</span></div><div class="ea-play-bottom"><span id="ea-ioda-hours">— / 84h this month</span><span>12h × 7 = IODA</span></div><p id="v74-left" class="ea-play-note"></p></div><p class="ea-play-note">Tokens accumulate with your playtime and reset on the 1st of every month. Reach 7 tokens to complete an IODA cycle. Redemption is not available yet.</p></section><section class="card ea-play-card" data-v7-page="attendance"><div class="ea-winners-head"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>Helper Tokens</h2><small id="ea-att-winners-date">Daily · 12:00 AM BRT</small></div><div id="ea-att-winners" class="rank-list" aria-live="polite">Loading…</div></section><p id="dash-status" class="status" role="status"></p>
@@ -2587,7 +2587,33 @@ const $ = id => document.getElementById(id);
 const roles = new Set(['owner','moderator','helper']);
 let client = null, busy = false, checking = false, member = null, signingOut = false, locked = false, generation = 0;
 let lastActivity = Date.now();
-let attGeneration=0, attBusy=false, attState=null;
+let attGeneration=0, attBusy=false, attState=null, eaOwnerDuty=null;
+const eaDutyNote='Log out ends your active shift when the server confirms it. If disconnected, reconnect and use Time OUT.';
+function eaOwnerDutyActive(){
+  return !!(member?.role==='owner' && member.status==='active' && eaOwnerDuty && eaOwnerDuty.uid===member.user_id);
+}
+async function eaReadOwnerDuty(token,uid){
+  if(member?.role!=='owner')return;
+  try{
+    const {data,error}=await client.rpc('ethereal_owner_duty_v1');
+    if(token!==attGeneration || member?.user_id!==uid || member?.role!=='owner' || signingOut)return;
+    if(error)return; // Keep the last verified timestamp on temporary network failure.
+    const start=Date.parse(data?.since||''),now=Date.parse(data?.server_now||'');
+    eaOwnerDuty=Number.isFinite(start)&&Number.isFinite(now)&&now>=start
+      ?{uid,since:data.since,elapsed:now-start,received:Date.now()}:null;
+  }catch{}
+}
+function eaRenderDuty(data){
+  const permanent=eaOwnerDutyActive(),on=permanent||data?.on_duty;
+  $('duty-state').textContent=on?'On duty':data?'Off duty':'STATUS UNAVAILABLE';
+  $('duty-state').className='value'+(on?' active':'');
+  $('duty-detail').textContent=permanent?'Since '+eaLogDate(eaOwnerDuty.since):data?(on?'Since '+eaLogDate(data.active_since):'Press TIME IN to start your shift'):'';
+  $('ea-duty-duration-label').textContent=permanent?'Owner duty duration':'Shift duration';
+  $('v71-clock').setAttribute('aria-label',permanent?'Elapsed Owner duty time':'Elapsed shift time');
+  $('ea-duty-note').textContent=permanent
+    ? 'Always On duty · Actual shift: '+(data?(data.on_duty?'On duty':'Off duty'):'Unavailable')+'. Time IN / OUT record actual shifts. Only real shifts earn Coins.'
+    : eaDutyNote;
+}
 let daGeneration=0,daBusy=false,daManageBusy=false,daState=null,daRoster=[],daSelected=null,daToday=null;
 let rankGeneration=0, rankBusy=false, awardBusy=false, rankData=null, rankPeriod='daily', awardPreview=null;
 let staffGeneration=0,staffBusy=false,staffData=null;
@@ -2608,7 +2634,7 @@ function hideDashboard() {
 }
 function showMember(row) {
   if(member&&member.role!==row.role){eaSupportReset();eaLive=[];resetStaff();resetRanking();resetDiscipline();resetAttendance();}
-  if(member&&member.user_id!==row.user_id)eaSupportReset();
+  if(member&&member.user_id!==row.user_id){eaSupportReset();resetAttendance();}
   member=row;
   $('ea-header-tools').hidden=false; $('ea-role').textContent=row.role.toUpperCase(); $('ea-role').dataset.role=row.role;
   v7Navigate(v7Page);
@@ -2632,7 +2658,8 @@ function showMember(row) {
   eaPCOnMember();
 }
 function resetAttendance(){
-  attGeneration++; attBusy=false; attState=null; $('time-in').removeAttribute('data-da-blocked');
+  attGeneration++; attBusy=false; attState=null; eaOwnerDuty=null; $('time-in').removeAttribute('data-da-blocked');
+  $('ea-duty-duration-label').textContent='Shift duration'; $('ea-duty-note').textContent=eaDutyNote; $('v71-clock').setAttribute('aria-label','Elapsed shift time');
   $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
   $('duty-state').textContent='Checking…'; $('duty-state').className='value';
   $('duty-detail').textContent=''; $('attendance-status').textContent='';
@@ -2647,10 +2674,7 @@ function duration(value){
   return Math.floor(n/3600)+'h '+Math.floor(n%3600/60)+'m '+n%60+'s';
 }
 function renderAttendance(data){
-  const on=data.on_duty;
-  $('duty-state').textContent=on?'On duty':'Off duty';
-  $('duty-state').className='value'+(on?' active':'');
-  $('duty-detail').textContent=on?'Since '+eaLogDate(data.active_since):'Press TIME IN to start your shift';
+  eaRenderDuty(data);
   const list=$('attendance-history');
   list.replaceChildren();
   if(!data.history.length){list.textContent='No attendance records yet.';return;}
@@ -2666,13 +2690,17 @@ async function loadAttendance(action){
   if(!member||attBusy||signingOut)return;
   if(action!=='state'&&daState?.blocked){eaDAToast();return;}
   if(action!=='state'&&(!daState||daBusy))return;
-  attBusy=true; const token=attGeneration;
+  attBusy=true; const token=attGeneration,uid=member.user_id;
   $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
   if(action!=='state')$('attendance-status').textContent='Saving…';
   let state=null;
   try {
-    const {data,error}=await client.rpc('ethereal_staff_attendance_v2',{p_action:action});
-    if(token!==attGeneration||!member)return;
+    const [attendance]=await Promise.all([
+      Promise.resolve(client.rpc('ethereal_staff_attendance_v2',{p_action:action})).catch(error=>({error})),
+      eaReadOwnerDuty(token,uid)
+    ]);
+    const {data,error}=attendance;
+    if(token!==attGeneration||member?.user_id!==uid)return;
     if(error){if(action!=='state'&&/disciplinary action active/i.test(error.message||''))eaDAToast();throw error;}
     if(!data||typeof data.on_duty!=='boolean'||!Array.isArray(data.history))throw Error('Attendance unavailable');
     renderAttendance(data); state=data;
@@ -2687,15 +2715,14 @@ async function loadAttendance(action){
     }
   }catch{
     if(token!==attGeneration||!member)return;
-    $('duty-state').textContent='STATUS UNAVAILABLE'; $('duty-state').className='value';
-    $('duty-detail').textContent=''; $('attendance-history').replaceChildren();
+    eaRenderDuty(null); $('attendance-history').replaceChildren();
     $('attendance-status').textContent='Could not verify attendance. Refresh before trying again.';
     $('attendance-status').className='status error';
     if(action!=='state')void loadDiscipline();
   }finally{
     if(token===attGeneration&&member){
       attBusy=false; $('attendance-refresh').disabled=false;
-      attState=state;syncAttendanceControls();v71Update();
+      attState=state;syncAttendanceControls();v71Update();v7Overview();
     }
   }
 }
@@ -3311,7 +3338,7 @@ $('ea-report-copy-all').addEventListener('click',()=>eaReportCopy(eaReportText.j
 $('ea-player-reports').addEventListener('toggle',()=>{if($('ea-player-reports').open&&eaReportAllowed()&&!eaReportText.length&&!$('ea-report-load').disabled)eaReportLoad();});
 
 function v7Overview(){
- $('v7-duty').textContent=attState?(attState.on_duty?'ON DUTY':'OFF DUTY'):'—';
+ $('v7-duty').textContent=eaOwnerDutyActive()?'ON DUTY':attState?(attState.on_duty?'ON DUTY':'OFF DUTY'):'—';
  $('v7-tokens').textContent=rankData?String(rankData.my_tokens):'—';
  $('v7-members').textContent=member?.role==='owner'&&staffData?String(staffData.members.filter(m=>m.status==='active').length):'—';
 }
@@ -3320,15 +3347,17 @@ const v7Observer=new MutationObserver(v7Overview);
 for(const id of ['duty-state','my-tokens','staff-count'])v7Observer.observe($(id),{childList:true,subtree:true,characterData:true});
 
 function v71Update(){
- const clock=$('v71-clock'), coins=$('v80-shift-coins');
- if(!member||!attState){clock.textContent='—';coins.textContent='—';return;}
- const start=Date.parse(attState.active_since||'');
- const last=(attState.history||[]).filter(r=>r.time_out).sort((a,b)=>Date.parse(b.time_out)-Date.parse(a.time_out))[0];
- let n=attState.on_duty?(Number.isFinite(start)?Math.floor((Date.now()-start)/1000):NaN):last?Number(last.duration_seconds):0;
- if(!Number.isFinite(n)){clock.textContent='—';coins.textContent='—';return;}
- n=Math.max(0,Math.floor(n));
- clock.textContent=[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
- coins.textContent=(n/60).toFixed(2)+' Coins';
+ const clock=$('v71-clock'),coins=$('v80-shift-coins'),permanent=eaOwnerDutyActive();
+ let n=NaN;
+ if(member&&attState){
+   const start=Date.parse(attState.active_since||'');
+   const last=(attState.history||[]).filter(r=>r.time_out).sort((a,b)=>Date.parse(b.time_out)-Date.parse(a.time_out))[0];
+   n=attState.on_duty?(Number.isFinite(start)?Math.floor((Date.now()-start)/1000):NaN):last?Number(last.duration_seconds):0;
+   if(Number.isFinite(n))n=Math.max(0,Math.floor(n));
+ }
+ const t=permanent?Math.max(0,Math.floor((eaOwnerDuty.elapsed+Date.now()-eaOwnerDuty.received)/1000)):n;
+ clock.textContent=Number.isFinite(t)?[Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(x=>String(x).padStart(2,'0')).join(':'):'—';
+ coins.textContent=Number.isFinite(n)?(n/60).toFixed(2)+' Coins':'—';
 }
 
 let v72Mode="hours";
