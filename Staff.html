@@ -2266,6 +2266,50 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
   #ea-pc-dialog .pc-dialog-head h2{font-size:18px}
   #ea-pc-dialog #ea-pc-dialog-close{min-height:36px;width:36px;padding:0;display:grid;place-items:center}
   @media(max-width:370px){.pc-sample .ea-anime-profile-name{padding:6px 18px!important;font-size:15px!important}}
+  /* Premium Staff Profile: compact identity, genuine equipped cosmetics and biography. */
+  #ea-pc-dialog{width:min(440px,calc(100% - 28px));padding:16px;border-color:#3b4c5f;border-radius:22px;box-shadow:0 18px 60px #0005}
+  #ea-pc-dialog .pc-dialog-head{margin-bottom:14px;gap:6px}
+  #ea-pc-dialog .pc-dialog-head h2{font-size:19px;line-height:1.25;letter-spacing:-.02em}
+  #ea-pc-dialog .pc-profile-brand{display:block;font-size:10px;letter-spacing:.13em;color:var(--muted);margin-top:3px;font-weight:600}
+  #ea-pc-dialog .pc-dialog-controls{display:flex;gap:6px;align-items:center;flex:0 0 auto}
+  #ea-pc-dialog .pc-dialog-controls button{width:36px;min-width:36px;min-height:39px;padding:0;font-size:17px;border-radius:10px;display:grid;place-items:center}
+  #ea-pc-dialog .pc-premium{border-color:#425467;border-radius:17px;background:#121d29}
+  #ea-pc-dialog .pc-premium .pc-banner{height:clamp(114px,36vw,146px)}
+  #ea-pc-dialog .pc-premium .pc-avatar{width:76px;height:76px;margin-top:-38px;margin-bottom:10px}
+  #ea-pc-dialog .pc-premium .pc-identity{padding:0 15px 14px;min-height:0;background:radial-gradient(ellipse at 8% 0%,#263f3b44,transparent 70%)}
+  #ea-pc-dialog .pc-premium .pc-profile-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+  #ea-pc-dialog .pc-premium .pc-name{font-size:17px;line-height:1.25;margin:0;max-width:100%;min-width:0;overflow-wrap:anywhere}
+  #ea-pc-dialog .pc-premium .ea-anime-profile-name{font-size:17px!important;min-width:86px;min-height:34px;padding:6px 21px!important;margin:0;border-radius:9px}
+  #ea-pc-dialog .pc-premium .pc-sub{display:inline-flex;align-items:center;padding:4px 8px;margin:0;font-size:10px;font-weight:800;letter-spacing:.07em;line-height:1.3;border-radius:999px;border:1px solid #567087;background:#3b526533;color:#c6d9ed;white-space:nowrap}
+  #ea-pc-dialog .pc-premium .pc-sub[data-role="owner"]{color:#c08cff;border-color:#9933ff88;background:#9933ff24}
+  #ea-pc-dialog .pc-premium .pc-sub[data-role="moderator"]{color:#f0c577;border-color:#c27c0e88;background:#c27c0e22}
+  #ea-pc-dialog .pc-premium .pc-sub[data-role="helper"]{color:#87ceeb;border-color:#87ceeb77;background:#87ceeb18}
+  #ea-pc-dialog .pc-premium .pc-bio-box{margin-top:14px;padding-top:12px;position:relative;z-index:3}
+  #ea-pc-dialog .pc-premium .pc-bio-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:22px}
+  #ea-pc-dialog .pc-premium .pc-bio-label{font-size:13px}
+  #ea-pc-dialog .pc-premium .pc-bio{font-size:14px;line-height:1.5}
+  #ea-pc-dialog .pc-premium .pc-bio-edit{padding:5px 8px;min-height:33px;border:0;background:transparent;color:#9ed1ff;font-size:12px}
+  #ea-pc-dialog .pc-premium .pc-bio-form{display:grid;gap:7px;margin:7px 0 0}
+  #ea-pc-dialog .pc-premium .pc-bio-form[hidden],#ea-pc-dialog .pc-premium .pc-bio[hidden],#ea-pc-dialog .pc-premium .pc-bio-edit[hidden]{display:none!important}
+  #ea-pc-dialog .pc-premium textarea{display:block;width:100%;max-width:100%;min-height:64px;resize:vertical;padding:8px;margin:0;box-sizing:border-box;border-radius:9px;border:1px solid #425467;background:#101923;color:#edf6ff;font:16px/1.4 system-ui}
+  #ea-pc-dialog .pc-premium .pc-bio-actions{display:flex;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+  #ea-pc-dialog .pc-premium .pc-bio-actions button{font-size:12px;min-height:38px;padding:7px 11px}
+  #ea-pc-dialog .pc-premium .pc-bio-actions .pc-bio-save{color:#14271d;background:#b7d1b2;border:1px solid #c9e1c6}
+  #ea-pc-dialog .pc-premium .pc-bio-error{font-size:12px;color:#ffb0b4;margin:0}
+  #ea-pc-dialog .pc-premium .pc-bio-error:empty{display:none}
+  #ea-pc-dialog .pc-premium .pc-collection-row{display:flex;align-items:center;gap:9px;border-top:1px solid #2c3e50;margin-top:14px;padding-top:12px;min-width:0;position:relative;z-index:3}
+  #ea-pc-dialog .pc-premium .pc-collection-mark{display:grid;place-items:center;width:32px;height:32px;flex:0 0 32px;border:1px solid #a15b74;background:#3b2332;border-radius:9px;color:#f4abc3;font-size:21px}
+  #ea-pc-dialog .pc-premium .pc-collection-text{flex:1;min-width:0;overflow-wrap:anywhere}
+  #ea-pc-dialog .pc-premium .pc-collection-text strong{display:block;font-size:12px}
+  #ea-pc-dialog .pc-premium .pc-collection-text small{display:block;font-size:11px;color:#a2afbf}
+  #ea-pc-dialog .pc-premium .pc-equipped-label{font-size:10px;color:#a6cbb6;white-space:nowrap}
+  #ea-pc-dialog .pc-premium .pc-banner-collection{position:absolute;top:9px;right:9px;z-index:4;max-width:72%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px;letter-spacing:.10em;font-weight:700;padding:4px 7px;border:1px solid #e8b2ce60;border-radius:5px;color:#fae9f2;background:#131723ba;text-transform:uppercase}
+  #ea-pc-dialog .pc-premium .ea-anime-profile-name::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(110deg,transparent 32%,#e9c6e830 50%,transparent 68%);animation:ea-premium-shine 5s linear infinite;transform:translateX(-120%)}
+  @keyframes ea-premium-shine{0%,45%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+  html:not(.ea-pc-live-on) #ea-pc-dialog .pc-premium *,html:not(.ea-pc-live-on) #ea-pc-dialog .pc-premium *::before,html:not(.ea-pc-live-on) #ea-pc-dialog .pc-premium *::after,#ea-pc-dialog [data-profile-paused],#ea-pc-dialog [data-profile-paused] *,#ea-pc-dialog [data-profile-paused] *::before,#ea-pc-dialog [data-profile-paused] *::after{animation-play-state:paused!important}
+  #ea-pc-dialog .pc-motion-status{display:block;margin:10px 1px 0;color:var(--muted);font-size:11px}
+  @media(prefers-reduced-motion:reduce){#ea-pc-dialog .pc-premium *,#ea-pc-dialog .pc-premium *::after,#ea-pc-dialog .pc-premium *::before{animation:none!important}}
+  @media(max-width:350px){#ea-pc-dialog{padding:12px}#ea-pc-dialog .pc-premium .pc-identity{padding-left:12px;padding-right:12px}}
 
   </style>
   <div id="ea-anime-studio-host"></div>
@@ -2525,8 +2569,8 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
  <button type="button" id="ea-pc-detail-action" disabled>Buy cosmetic</button><button type="button" class="secondary" id="ea-pc-favorite">♡ Add to favorites</button><p id="ea-pc-detail-status" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="ea-pc-dialog" aria-labelledby="ea-pc-dialog-title">
-  <div class="pc-dialog-head"><h2 id="ea-pc-dialog-title">Staff profile</h2><button type="button" class="secondary" id="ea-pc-dialog-close" aria-label="Close profile">✕</button></div>
-  <div id="ea-pc-other"></div>
+  <div class="pc-dialog-head"><div><h2 id="ea-pc-dialog-title">Staff profile</h2><small class="pc-profile-brand">ETHEREAL AQ</small></div><div class="pc-dialog-controls"><button type="button" class="secondary" id="ea-pc-dialog-motion" aria-label="Pause animations" aria-pressed="true">Ⅱ</button><button type="button" class="secondary" id="ea-pc-dialog-close" aria-label="Close profile">✕</button></div></div>
+  <div id="ea-pc-other"></div><span class="pc-motion-status" id="ea-pc-dialog-motion-status" role="status">Animations on</span>
 </dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -4705,7 +4749,7 @@ function eaPCLiveVideoURL(scene){
  const url=URL.createObjectURL(new Blob([bytes],{type:'video/mp4'}));eaPCLiveURLs.set(scene,url);return url;
 }
 function eaPCLiveSetPlaying(layer,on){
- const active=on&&eaPCLiveEnabled&&!document.hidden&&!eaPCLiveReduced?.matches;
+ const active=on&&eaPCLiveEnabled&&!document.hidden&&!eaPCLiveReduced?.matches&&!layer.closest?.('[data-profile-paused]');
  if(active)layer.setAttribute('data-live-active','');else layer.removeAttribute('data-live-active');
  const v=layer.querySelector?.('video');if(!v)return;
  if(active&&v.isConnected){
@@ -4871,18 +4915,60 @@ function eaPCParticles(){
 function eaPCSetBio(root,bio,status=''){
  const identity=root.querySelector('.pc-identity');if(!identity)return;
  let box=identity.querySelector('.pc-bio-box');
- if(!box){box=eaPCNew('section','pc-bio-box');box.append(eaPCNew('strong','pc-bio-label','About me'),eaPCNew('p','pc-bio'));identity.append(box);}
+ if(!box){box=eaPCNew('section','pc-bio-box');const heading=eaPCNew('div','pc-bio-heading');heading.append(eaPCNew('strong','pc-bio-label','About me'));box.append(heading,eaPCNew('p','pc-bio'));identity.insertBefore(box,identity.querySelector('.pc-collection-row'));}
  const saved=typeof bio==='string'?bio.trim():'';
  box.toggleAttribute('data-empty',!saved);
  box.querySelector('.pc-bio').textContent=saved||status||'No biography yet.';
 }
-function eaPCCard(row,items,bio=''){
+function eaPCPremiumCollection(items){
+ const ids=eaPCSlots.map(slot=>items[slot]).filter(Boolean);if(!ids.length)return null;
+ const anime=ids.every(id=>!!eaPCAnimeParts(id));
+ const names=ids.map(id=>window.eaAnimeCollection?.(id)||eaPCState?.catalog.find(c=>c.id===id)?.collection||'').filter(Boolean);
+ const unique=[...new Set(names)];
+ return {name:unique.length===1&&names.length===ids.length?unique[0]:unique.length>1?'Mixed collection':'Profile cosmetics',kind:anime?'Anime Studio':'Profile cosmetics'};
+}
+function eaPCPremiumBioEdit(card,stillOpen){
+ if(!stillOpen()||card.querySelector('.pc-bio-edit'))return;
+ const box=card.querySelector('.pc-bio-box');if(!box)return;
+ const heading=box.querySelector('.pc-bio-heading'),shown=box.querySelector('.pc-bio');
+ const edit=eaPCNew('button','pc-bio-edit','Edit');edit.type='button';heading.append(edit);
+ const form=eaPCNew('form','pc-bio-form');form.hidden=true;
+ const input=eaPCNew('textarea');input.maxLength=160;input.rows=2;input.setAttribute('aria-label','Biography');
+ const actions=eaPCNew('div','pc-bio-actions'),cancel=eaPCNew('button','secondary','Cancel'),save=eaPCNew('button','pc-bio-save','Save');cancel.type='button';save.type='submit';actions.append(cancel,save);
+ const status=eaPCNew('p','pc-bio-error');status.setAttribute('role','status');form.append(input,actions,status);box.append(form);
+ let saving=false;
+ function show(on){form.hidden=!on;shown.hidden=on;edit.hidden=on;status.textContent='';if(on){input.value=box.hasAttribute('data-empty')?'':shown.textContent;input.focus();}else edit.focus();}
+ edit.onclick=()=>{if(stillOpen()&&!saving)show(true);};cancel.onclick=()=>{if(!saving&&stillOpen())show(false);};
+ form.onsubmit=async e=>{e.preventDefault();if(saving||!stillOpen())return;if(profileBusy){status.textContent='Please wait for your profile to finish loading.';return;}
+  saving=true;input.disabled=save.disabled=cancel.disabled=true;status.textContent='Saving…';const value=input.value.trim();
+  try{await profileAction('save_bio',value);if(!stillOpen())return;
+   if($('profile-bio-display').textContent!==value||$('profile-status').textContent!=='Biography saved.')throw Error('Biography not confirmed');
+   eaPCSetBio(card,value);show(false);
+  }catch{if(stillOpen())status.textContent='Biography could not be confirmed. Try again.';}
+  finally{saving=false;input.disabled=save.disabled=cancel.disabled=false;}
+ };
+}
+function eaPCPremiumMotion(reset=false){
+ const card=$('ea-pc-other').firstElementChild,button=$('ea-pc-dialog-motion'),status=$('ea-pc-dialog-motion-status');if(!card)return;
+ const allowed=eaPCLiveEnabled&&!eaPCLiveReduced?.matches;
+ if(reset)card.removeAttribute('data-profile-paused');
+ const on=allowed&&!card.hasAttribute('data-profile-paused');button.disabled=!allowed;button.textContent=on?'Ⅱ':'▶';button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',on?'Pause animations':'Resume animations');
+ status.textContent=on?'Animations on':allowed?'Animations paused':'Animations off';eaPCLiveSync();
+}
+function eaPCCard(row,items,bio='',premium=false){
  const root=eaPCNew('article','pc-sample');eaPCAttr(root,'banner',items.banner);eaPCAttr(root,'effect',items.effect);
  if(items.frame?.startsWith('shop_')){const theme=items.frame.slice(0,-6);const name=Object.keys(eaPCThemes).find(n=>eaPCThemes[n].art===theme+'_banner');if(name){eaPCTheme(root,name);root.className+=' pc-decorated';const rim=eaPCNew('span','pc-profile-rim');rim.setAttribute('aria-hidden','true');root.append(rim);}}
  const banner=eaPCNew('div','pc-banner');banner.setAttribute('aria-hidden','true');if(items.banner?.startsWith('shop_'))root.setAttribute('data-shop-banner','');
  const identity=eaPCNew('div','pc-identity');const avatar=eaPCAvatar(row.display_name,eaPCPhoto(row.user_id));eaPCAttr(avatar,'frame',items.frame);
  const name=eaPCNew('strong','pc-name',row.display_name||'Staff');eaPCAttr(name,'nameplate',items.nameplate);
- identity.append(avatar,name,eaPCNew('p','pc-sub',String(row.role||'Staff').toUpperCase()));
+ const role=eaPCNew('p','pc-sub',String(row.role||'Staff').toUpperCase());role.dataset.role=String(row.role||'staff').toLowerCase();
+ if(premium){
+  root.classList.add('pc-premium');const line=eaPCNew('div','pc-profile-line');line.append(name,role);identity.append(avatar,line);
+  const collection=eaPCPremiumCollection(items);if(collection){
+   if(collection.name!=='Profile cosmetics'&&collection.name!=='Mixed collection')banner.append(eaPCNew('span','pc-banner-collection',collection.name));
+   const footer=eaPCNew('div','pc-collection-row'),mark=eaPCNew('span','pc-collection-mark','✧'),label=eaPCNew('div','pc-collection-text');mark.setAttribute('aria-hidden','true');label.append(eaPCNew('strong','',collection.name),eaPCNew('small','',collection.kind));footer.append(mark,label,eaPCNew('span','pc-equipped-label','Equipped'));identity.append(footer);
+  }
+ }else identity.append(avatar,name,role);
  eaPCLiveLayer(banner,items.banner,'banner',true);root.append(banner,identity,eaPCParticles());
  if(typeof bio==='string'&&bio.trim())eaPCSetBio(root,bio);
  window.eaAnimeDecorateProfile?.(root,banner,avatar,name,row,items);eaPCLiveAfterRender();return root;
@@ -5023,18 +5109,19 @@ function eaPCRoster(row,avatar,name,heading){
   if(!member||!eaSupportMaySee(row))return;
   const current=(eaSupportRows??eaSupportFallback()).find(x=>x.user_id===row.user_id);
   if(!current||!eaSupportMaySee(current))return;
-  const viewer=member.user_id,role=member.role,epoch=eaPCEpoch,card=eaPCCard(current,eaPCFor(current));
+  const viewer=member.user_id,role=member.role,epoch=eaPCEpoch,card=eaPCCard(current,eaPCFor(current),'',true);
   $('ea-pc-other').replaceChildren(card);
-  if(!$('ea-pc-dialog').open)$('ea-pc-dialog').showModal();
-  if(current.user_id===viewer&&profileReady){eaPCSetBio(card,$('profile-bio-display').textContent);return;}
-  eaPCSetBio(card,'','Loading biography…');
+  if(!$('ea-pc-dialog').open)$('ea-pc-dialog').showModal();eaPCPremiumMotion(true);
   const stillOpen=()=>member?.user_id===viewer&&member?.role===role&&eaPCEpoch===epoch&&!signingOut&&$('ea-pc-dialog').open&&$('ea-pc-other').firstElementChild===card&&eaSupportMaySee(current);
+  const canEdit=()=>stillOpen()&&current.user_id===member?.user_id;
+  if(current.user_id===viewer&&profileReady){eaPCSetBio(card,$('profile-bio-display').textContent);eaPCPremiumBioEdit(card,canEdit);return;}
+  eaPCSetBio(card,'','Loading biography…');
   void (async()=>{
    try{
     const {data,error}=await client.rpc('ethereal_staff_profile_bio_v1',{p_target:current.user_id});
     if(!stillOpen())return;
     if(error||typeof data!=='string')throw Error('Biography unavailable');
-    eaPCSetBio(card,data);
+    eaPCSetBio(card,data);if(canEdit())eaPCPremiumBioEdit(card,canEdit);
    }catch{if(stillOpen())eaPCSetBio(card,'','Biography unavailable.');}
   })();
  };heading.append(button);
@@ -5063,6 +5150,9 @@ $('ea-pc-confirm').onclick=()=>{
 };
 $('ea-pc-remove').onclick=()=>{eaPCSelected=null;void eaPCAction('unequip',{p_slot:eaPCSlot});};
 $('ea-pc-dialog-close').onclick=()=>$('ea-pc-dialog').close();
+$('ea-pc-dialog-motion').onclick=()=>{const card=$('ea-pc-other').firstElementChild;if(!card||!eaPCLiveEnabled||eaPCLiveReduced?.matches)return;card.toggleAttribute('data-profile-paused');eaPCPremiumMotion();};
+$('ea-pc-dialog').addEventListener('close',()=>{if(!$('ea-pc-dialog').open){$('ea-pc-other').replaceChildren();eaPCLiveSync();}});
+eaPCLiveReduced?.addEventListener?.('change',()=>{if($('ea-pc-dialog').open)eaPCPremiumMotion();});
 $('ea-pc-target').onchange=eaPCOwnerRender;$('ea-pc-reward').onchange=eaPCOwnerRender;
 $('ea-pc-grant-form').onsubmit=e=>{
  e.preventDefault();if(member?.role!=='owner'||eaPCBusy)return;
@@ -5410,6 +5500,7 @@ refreshAnime=()=>{last=performance.now();sync()};
 // Actual profile cards (including authorized staff directory views) reuse the same art.
 const profileViews=new Map();
 window.eaAnimePalette=id=>byId(id)?.h?.[3]||null;
+window.eaAnimeCollection=id=>byId(id)?.h?.[0]||null;
 function artCanvas(w,h,cls){const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.className=cls;cv.setAttribute('aria-hidden','true');return cv}
 function paintExternal(view){
  artPerson=view.row;
@@ -5444,7 +5535,7 @@ function tick(n){
  if(!r.isConnected)return;
  const dt=Math.min(.05,(n-last)/1000);last=n;
  const studio=!paused&&!document.hidden&&host.getClientRects().length;
- const active=[];for(const [root,view] of profileViews){if(!root.isConnected)profileViews.delete(root);else if(!document.hidden&&eaPCLiveEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&root.getClientRects().length)active.push(view)}
+ const active=[];for(const [root,view] of profileViews){if(!root.isConnected)profileViews.delete(root);else if(!document.hidden&&eaPCLiveEnabled&&!root.hasAttribute('data-profile-paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&root.getClientRects().length)active.push(view)}
  if(studio||active.length){t+=Math.max(dt,0);if(n-lastDraw>39){if(studio)render();for(const view of active.slice(0,4))paintExternal(view);lastDraw=n}}
  requestAnimationFrame(tick)
 }requestAnimationFrame(tick)
