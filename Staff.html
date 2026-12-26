@@ -2199,7 +2199,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 </section>
 <section id="dashboard" data-ea-page="home" hidden aria-labelledby="dashboard-title">
 <div class="hero"><div><h1 id="dashboard-title">Dashboard</h1><p id="welcome"></p></div><div class="actions"><button id="refresh" class="secondary" aria-label="Refresh access" title="Refresh access"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6"/></svg></button><button id="logout" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg></button></div></div>
-<nav class="v7-nav" aria-label="Staff navigation" role="tablist"><button type="button" role="tab" data-v7-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</button><button type="button" role="tab" data-v7-tab="attendance" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l-4 3"/></svg>Time In</button><button type="button" role="tab" data-v7-tab="rank" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 1h10"/></svg>Rankings</button><button type="button" role="tab" data-v7-tab="discipline" aria-selected="false">Disciplinary Action</button><button type="button" role="tab" data-v7-tab="staff" aria-selected="false" hidden>Staff Members</button><button type="button" role="tab" data-v7-tab="account" aria-selected="false">Account Settings</button><button type="button" role="tab" data-v7-tab="cosmetics" aria-selected="false">Profile Studio</button><button type="button" role="tab" data-v7-tab="live" aria-selected="false">Live Staff Status</button><button type="button" role="tab" data-v7-tab="notifications" aria-selected="false">Notifications <span id="v77-count"></span></button><button type="button" role="tab" data-v7-tab="logs" aria-selected="false" hidden>Activity Logs</button></nav>
+<nav class="v7-nav" aria-label="Staff navigation" role="tablist"><button type="button" role="tab" data-v7-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Dashboard</button><button type="button" role="tab" data-v7-tab="attendance" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l-4 3"/></svg>Time In</button><button type="button" role="tab" data-v7-tab="rank" aria-selected="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v6m-5 1h10"/></svg>Rankings</button><button type="button" role="tab" data-v7-tab="discipline" aria-selected="false" hidden>Disciplinary Action</button><button type="button" role="tab" data-v7-tab="staff" aria-selected="false" hidden>Staff Members</button><button type="button" role="tab" data-v7-tab="account" aria-selected="false">Account Settings</button><button type="button" role="tab" data-v7-tab="cosmetics" aria-selected="false">Profile Studio</button><button type="button" role="tab" data-v7-tab="live" aria-selected="false" hidden>Live Staff Status</button><button type="button" role="tab" data-v7-tab="notifications" aria-selected="false">Notifications <span id="v77-count"></span></button><button type="button" role="tab" data-v7-tab="logs" aria-selected="false" hidden>Activity Logs</button></nav>
 
 <section class="card v71" data-v7-page="live" data-v7-hidden><h2>Live Staff Status</h2><p>Updates every 30 seconds. On Duty indicates an open shift.</p><div id="v77-live" class="v77-list" aria-live="polite"></div></section>
 <section class="card v71" data-v7-page="notifications" data-v7-hidden><h2>Notifications</h2><form id="v77-publish" hidden><label>Title<input id="v77-title" maxlength="120" required></label><label>Message<textarea id="v77-message" maxlength="2000" required></textarea></label><label>Category<select id="v77-category"><option value="announcement">Announcement</option><option value="update">Update</option><option value="warning">Warning</option><option value="event">Event</option></select></label><button>Publish notification</button><p id="v77-publish-status" role="status"></p></form><div id="v77-notifications" class="v77-list" aria-live="polite"></div></section>
@@ -2221,15 +2221,18 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <p id="profile-status" class="status" role="status" aria-live="polite"></p></section>
 <section id="ea-pc-studio" class="card" data-v7-page="cosmetics" data-v7-hidden aria-label="Profile Studio">
 
-  <div class="ea-anime-mode-tabs" role="group" aria-label="Profile Studio mode">
-    <button type="button" id="ea-mode-anime" aria-pressed="true">Anime Studio</button>
-    <button type="button" id="ea-mode-shop" aria-pressed="false">Cosmetic Shop</button>
-  </div>
   <style>
-    #ea-pc-studio .ea-anime-mode-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
-    #ea-pc-studio .ea-anime-mode-tabs button{min-height:44px;padding:8px 10px;color:var(--fg,#eff3f7);background:var(--card2,#181c21);border:1px solid var(--line,#34434c);border-radius:11px;font-weight:700;font-size:13px;cursor:pointer}
-    #ea-pc-studio .ea-anime-mode-tabs button[aria-pressed="true"]{border-color:#86cfff;box-shadow:inset 3px 0 #86cfff}
     #ea-anime-studio-host{display:block;width:100%;max-width:670px;margin:0 auto}
+    #ea-pc-shop-mode{display:none!important}
+  </style>
+  <style>
+  [data-pc-frame^="anime_v17_"]{box-shadow:0 0 0 2px var(--ea-anime-frame,#a0b99b),0 0 13px var(--ea-anime-frame,#a0b99b)!important}
+  [data-pc-nameplate^="anime_v17_"]{color:var(--ea-anime-nameplate,#dcebdc)!important;text-shadow:0 0 10px var(--ea-anime-nameplate,#a0b99b)}
+  .ea-anime-profile-banner,.ea-anime-profile-effect{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ea-anime-profile-effect{z-index:2;object-fit:fill}
+  .ea-anime-profile-frame{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);border-radius:50%;pointer-events:none}
+  .ea-anime-profile-nameplate{display:block;width:min(100%,280px);height:auto;min-width:0;pointer-events:none}
+  .ea-anime-profile-name{display:block!important;font-size:0!important;width:100%;max-width:280px;line-height:0}
   </style>
   <div id="ea-anime-studio-host"></div>
   <template id="ea-anime-studio-template"><div id="anime-portrait-studio" >
@@ -2275,11 +2278,28 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 
 #anime-portrait-studio{padding:0}
 #anime-portrait-studio .lp-notice{font-size:12px;color:#b4c4b8;margin:10px 0 0}
+#anime-portrait-studio .lp-wallet{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px;margin:12px 0 0;border:1px solid #566e5e;border-radius:12px;background:#222f27}
+#anime-portrait-studio .lp-wallet span,#anime-portrait-studio .lp-wallet small{display:block;color:#b4c4b8;font-size:11px}
+#anime-portrait-studio .lp-wallet strong{display:block;color:#efd08a;font-size:20px;font-variant-numeric:tabular-nums}
+#anime-portrait-studio .lp-wallet button{padding:8px 12px}
+#anime-portrait-studio .lp-controls{display:grid;gap:8px;padding:11px;border:1px solid #566e5e;border-radius:12px;background:#202924;margin-bottom:14px}
+#anime-portrait-studio .lp-choice{min-width:0;overflow-wrap:anywhere}
+#anime-portrait-studio .lp-choice b{display:block;font-size:14px}
+#anime-portrait-studio .lp-choice small{display:block;color:#b4c4b8;font-size:11px}
+#anime-portrait-studio [data-action]{background:#b3d1b2;border-color:#c3dfc3;color:#13271d;font-weight:800}
+#anime-portrait-studio .lp-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#anime-portrait-studio button:disabled{opacity:.53;cursor:not-allowed}
+#anime-portrait-studio .lp-status{color:#c6e8c9;font-size:12px;margin:0;overflow-wrap:anywhere}
+#anime-portrait-studio .lp-status:empty{display:none}
+#anime-portrait-studio .lp-status[data-error]{color:#f6a7a7}
+#anime-portrait-studio .lp-owned{font-size:10px;display:block;color:#a6d9ba;margin-top:4px;min-height:14px}
+#anime-portrait-studio .lp-card[data-equipped="true"]{box-shadow:inset 0 0 0 1px #d6efad}
+@media(max-width:365px){#anime-portrait-studio .lp-total{flex-wrap:wrap}}
 #anime-portrait-studio button{cursor:pointer}
 #anime-portrait-studio button:focus-visible,#anime-portrait-studio select:focus-visible{outline:2px solid #c4dfbe;outline-offset:2px}
 </style>
 <div class="lp-shell">
-<div class="lp-brand"><span class="lp-logo">✦</span><div><b>ETHEREAL AQ</b><small>Profile Studio · <span data-collection>Crimson Owl</span></small></div></div>
+<div class="lp-brand"><span class="lp-logo">✦</span><div><b>ETHEREAL AQ</b><small>Anime Studio · <span data-collection>Crimson Owl</span></small></div></div>
 <div class="lp-row"><h2>Live Preview</h2><button type="button" class="lp-pause cursor-interaction" data-pause aria-pressed="false">Pausar</button></div>
 <div class="lp-profile">
 <canvas class="lp-banner" width="600" height="260" aria-label="Selected profile banner"></canvas>
@@ -2287,20 +2307,30 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <div class="lp-me"><canvas class="lp-avatar" width="180" height="180" aria-label="Selected avatar frame"></canvas><canvas class="lp-name" width="350" height="100" aria-label="Your profile nameplate"></canvas></div>
 
 </div>
-<p class="lp-notice">Preview only · No Coins are spent and no items are purchased.</p>
-<div class="lp-total" aria-live="polite"><span data-summary>4 items selected · Simulação</span><strong data-total>160,000 Coins</strong></div>
+<div class="lp-wallet">
+ <div><span>Available Coins</span><strong data-balance>—</strong><small data-owned>Loading inventory…</small></div>
+ <button type="button" data-reload aria-label="Reload wallet">Reload</button>
+</div>
+<p class="lp-notice">Try items freely. Only a confirmed purchase spends Coins. Equip purchased items to save your profile.</p>
+<div class="lp-total" aria-live="polite"><span data-summary>4 items selected · Preview</span><strong data-total>160,000 Coins</strong></div>
+<div class="lp-controls">
+ <div class="lp-choice"><b data-choice>One-Eyed Eclipse</b><small data-choice-status>Select an item to preview it.</small></div>
+ <button type="button" data-action disabled>Loading shop…</button>
+ <div class="lp-actions"><button type="button" data-equipped>Show equipped</button><button type="button" data-unequip hidden>Unequip category</button></div>
+ <p class="lp-status" data-status role="status" aria-live="polite"></p>
+</div>
 <div class="lp-filters"><div><label for="lp-anime">Anime</label><select id="lp-anime"><option value="0">Tokyo Ghoul</option><option value="1">Fire Force</option><option value="2">Solo Leveling</option><option value="3">Akame ga Kill!</option><option value="4">Demon Slayer</option><option value="5">Sword Art Online</option><option value="6">Gachiakuta</option><option value="7">Overlord</option><option value="8">BLUE LOCK</option><option value="9">Tower of God</option><option value="10">Clevatess</option><option value="11">I've Been Killing Slimes</option></select></div><div><label for="lp-character">Character</label><select id="lp-character"><option value="0">Eto Yoshimura</option></select></div></div>
 <div class="lp-row"><h2 data-char>Eto Yoshimura</h2><span style="color:#acbfd2;font-size:12px">16 cosmetics</span></div>
 <div class="lp-tabs" role="group" aria-label="Cosmetic categories"><button type="button" class="cursor-interaction" data-tab="0" aria-pressed="true">Frames</button><button type="button" class="cursor-interaction" data-tab="1" aria-pressed="false">Banners</button><button type="button" class="cursor-interaction" data-tab="2" aria-pressed="false">Nameplates</button><button type="button" class="cursor-interaction" data-tab="3" aria-pressed="false">Effects</button></div>
 <div class="lp-grid">
-<button type="button" class="lp-card cursor-interaction" data-card="0" aria-pressed="true"><canvas width="400" height="248"></canvas><span class="lp-tick">✓</span><b></b><small></small></button>
-<button type="button" class="lp-card cursor-interaction" data-card="1" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small></button>
-<button type="button" class="lp-card cursor-interaction" data-card="2" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small></button>
-<button type="button" class="lp-card cursor-interaction" data-card="3" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small></button>
+<button type="button" class="lp-card cursor-interaction" data-card="0" aria-pressed="true"><canvas width="400" height="248"></canvas><span class="lp-tick">✓</span><b></b><small></small><span class="lp-owned"></span></button>
+<button type="button" class="lp-card cursor-interaction" data-card="1" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small><span class="lp-owned"></span></button>
+<button type="button" class="lp-card cursor-interaction" data-card="2" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small><span class="lp-owned"></span></button>
+<button type="button" class="lp-card cursor-interaction" data-card="3" aria-pressed="false"><canvas width="400" height="248"></canvas><span class="lp-tick" hidden>✓</span><b></b><small></small><span class="lp-owned"></span></button>
 </div>
 </div>
 </div></template>
-  <div id="ea-pc-shop-mode" hidden>
+  <div id="ea-pc-shop-mode" hidden inert aria-hidden="true">
   <div class="pc-head"><h2 id="ea-pc-title">Profile Studio <span class="pc-shop-word">/ Shop</span></h2><div class="pc-head-actions"><button type="button" class="secondary" id="ea-pc-live-toggle" aria-pressed="true">Animated: On</button><button type="button" class="secondary" id="ea-pc-retry">Reload</button></div></div>
   <div class="pc-wallet" aria-label="Profile Studio wallet"><div><small>Available Coins</small><strong id="ea-pc-balance">—</strong><small id="ea-pc-wallet-detail">Loading balance…</small></div><small id="ea-pc-wallet-mode">Accumulated playtime balance</small></div>
   <section id="ea-pc-featured" class="pc-featured" hidden aria-labelledby="ea-pc-featured-title"><div class="pc-feature-heading"><h3 id="ea-pc-featured-title">Featured collections</h3><span>Explore styles</span></div><div id="ea-pc-collections" class="pc-collections"></div></section>
@@ -2327,6 +2357,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
       </div>
     </div>
   </div>
+  </div>
   <details class="pc-owner" id="ea-pc-owner" hidden>
     <summary>Manage exclusive rewards</summary>
     <form id="ea-pc-grant-form">
@@ -2336,7 +2367,6 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
       <p id="ea-pc-grant-status" role="status" aria-live="polite"></p>
     </form>
   </details>
-  </div>
 </section>
 
 <section id="staff-management" data-v7-page="staff" class="card staff-section" hidden aria-labelledby="staff-title">
@@ -3085,11 +3115,16 @@ async function init() {
 
 let eaReportOwner=null,eaReportSeq=0,eaReportText=[];
 let v7Page='home';
+function v7CanNavigate(page,role=member?.role){
+ if(['staff','logs'].includes(page))return role==='owner';
+ if(['discipline','live'].includes(page))return role==='owner'||role==='moderator';
+ return true;
+}
 function v7Navigate(page){
- if(['staff','logs'].includes(page)&&member?.role!=='owner')page='home';
+ if(!v7CanNavigate(page))page='home';
  v7Page=page; if(page==="cosmetics"&&member){eaPCOnMember();eaPCRender();} eaReportAccess(page); $('dashboard').dataset.eaPage=page; $('v77-publish').hidden=member?.role!=='owner'; if(member?.role!=='owner')$('v77-logs').replaceChildren();
  for(const el of document.querySelectorAll('[data-v7-page]'))el.toggleAttribute('data-v7-hidden',!el.dataset.v7Page.split(' ').includes(page));
- for(const b of document.querySelectorAll('[data-v7-tab]')){b.setAttribute('aria-selected',String(b.dataset.v7Tab===page));if(['staff','logs'].includes(b.dataset.v7Tab))b.hidden=member?.role!=='owner';}
+ for(const b of document.querySelectorAll('[data-v7-tab]')){b.setAttribute('aria-selected',String(b.dataset.v7Tab===page));b.hidden=!v7CanNavigate(b.dataset.v7Tab);}
 }
 
 function eaReportAllowed(){return !!member&&member.role==='owner'&&!signingOut&&v7Page==='staff';}
@@ -4699,9 +4734,17 @@ const eaPCPaid=c=>c?.availability==='paid'&&eaPCPrices.includes(c.price_coins);
 function eaPCFiltered(){
  const query=$('ea-pc-search').value.trim().toLowerCase(),filter=$('ea-pc-filter').value||'all',price=Number($('ea-pc-price-filter').value)||0;
  const order={free:0,paid:1,exclusive:2};
- return (eaPCState?.catalog||[]).filter(c=>c.slot===eaPCSlot&&(!query||(c.title+' '+(c.collection||'')).toLowerCase().includes(query))&&(!eaPCCollection||c.collection===eaPCCollection)&&(filter==='all'||(filter==='favorites'?eaPCFavorites.has(c.id):filter==='owned'?c.owned:c.availability===filter))&&(!price||c.price_coins===price)).sort((a,b)=>order[a.availability]-order[b.availability]||(a.price_coins||0)-(b.price_coins||0)||a.title.localeCompare(b.title));
+ return (eaPCState?.catalog||[]).filter(c=>!eaPCAnimeParts(c.id)&&c.slot===eaPCSlot&&(!query||(c.title+' '+(c.collection||'')).toLowerCase().includes(query))&&(!eaPCCollection||c.collection===eaPCCollection)&&(filter==='all'||(filter==='favorites'?eaPCFavorites.has(c.id):filter==='owned'?c.owned:c.availability===filter))&&(!price||c.price_coins===price)).sort((a,b)=>order[a.availability]-order[b.availability]||(a.price_coins||0)-(b.price_coins||0)||a.title.localeCompare(b.title));
 }
-const eaPCValid=(id,slot)=>typeof id==='string'&&Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot;
+// V17: only allow the 1,056 exact anime IDs inserted by the verified SQL.
+function eaPCAnimeParts(id,slot){
+ if(typeof id!=='string')return null;
+ const m=/^anime_v17_(0|[1-9]|1[01])-([0-6])-([0-3])-([0-3])$/.exec(id);
+ if(!m)return null;
+ const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6],slots=['frame','banner','nameplate','effect'];
+ return p[1]<sizes[p[0]]&&(!slot||slots[p[2]]===slot)?p:null;
+}
+const eaPCValid=(id,slot)=>typeof id==='string'&&((Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot)||!!eaPCAnimeParts(id,slot));
 function eaPCItems(value){
  const out={};
  for(const slot of eaPCSlots){const id=value?.[slot];if(eaPCValid(id,slot))out[slot]=id;}
@@ -4721,6 +4764,9 @@ function eaPCAttr(el,slot,id){
  const attr='data-pc-'+slot;
  if(eaPCValid(id,slot)){if(el.getAttribute(attr)!==id)el.setAttribute(attr,id);}
  else el.removeAttribute(attr);
+ const accent=eaPCAnimeParts(id,slot)?window.eaAnimePalette?.(id):null;
+ if(accent)el.style.setProperty('--ea-anime-'+slot,accent);
+ else el.style.removeProperty('--ea-anime-'+slot);
 }
 function eaPCPhoto(userId){
  if(userId===member?.user_id){const p=$('profile-avatar');if(p&&!p.hidden&&p.getAttribute('src'))return p.getAttribute('src');}
@@ -4749,7 +4795,7 @@ function eaPCCard(row,items,bio=''){
  const name=eaPCNew('strong','pc-name',row.display_name||'Staff');eaPCAttr(name,'nameplate',items.nameplate);
  identity.append(avatar,name,eaPCNew('p','pc-sub',String(row.role||'Staff').toUpperCase()));
  if(bio)identity.append(eaPCNew('p','pc-bio',bio));
- eaPCLiveLayer(banner,items.banner,'banner',true);root.append(banner,identity,eaPCParticles());eaPCLiveAfterRender();return root;
+ eaPCLiveLayer(banner,items.banner,'banner',true);root.append(banner,identity,eaPCParticles());window.eaAnimeDecorateProfile?.(root,banner,avatar,name,row,items);eaPCLiveAfterRender();return root;
 }
 function eaPCOwn(){return eaPCState?.equipped||{};}
 function eaPCFor(row){return row.user_id===member?.user_id?eaPCOwn():eaPCItems(eaPCVisible[row.user_id]);}
@@ -4822,7 +4868,7 @@ function eaPCRender(){
  confirm.disabled=eaPCBusy||!item||equipped===item.id||(!item.owned&&item.availability!=='free'&&!canBuy);
  $('ea-pc-remove').hidden=!equipped;$('ea-pc-remove').disabled=eaPCBusy;
  $('ea-pc-retry').disabled=eaPCBusy;$('ea-pc-reset').disabled=eaPCBusy;
- eaPCPreview();eaPCOwnerRender();eaPCDetail();eaPCLiveAfterRender();
+ eaPCPreview();eaPCOwnerRender();eaPCDetail();eaPCLiveAfterRender();window.eaAnimeSync?.();
 }
 function eaPCReset(){
  eaPCCollection='';eaPCDetailId=null;eaPCFavorites=new Set();if($('ea-pc-shop-dialog').open)$('ea-pc-shop-dialog').close();eaPCEpoch++;eaPCUser=null;eaPCBusy=eaPCPublicBusy=false;eaPCState=null;eaPCVisible={};eaPCSlot='frame';eaPCSelected=null;eaPCFailed=false;eaPCPage=0;$('ea-pc-search').value='';$('ea-pc-filter').value='all';$('ea-pc-price-filter').value='0';
@@ -4947,8 +4993,8 @@ document.addEventListener('click', function(event) {
 </script>
 <script id="ea-anime-studio-integration">
 (()=>{
-const host=document.getElementById('ea-anime-studio-host'),tpl=document.getElementById('ea-anime-studio-template'),shop=document.getElementById('ea-pc-shop-mode'),animeBtn=document.getElementById('ea-mode-anime'),shopBtn=document.getElementById('ea-mode-shop'),section=document.getElementById('ea-pc-studio');
-if(!host||!tpl||!shop||!animeBtn||!shopBtn||!section)return;
+const host=document.getElementById('ea-anime-studio-host'),tpl=document.getElementById('ea-anime-studio-template'),section=document.getElementById('ea-pc-studio');
+if(!host||!tpl||!section)return;
 let mounted=false,refreshAnime=()=>{};
 function mountAnime(){
  if(mounted){refreshAnime();return}
@@ -4957,7 +5003,8 @@ function mountAnime(){
 (()=>{
 const r=shadow.getElementById('anime-portrait-studio'),cards=[...r.querySelectorAll('[data-card]')],cs=cards.map(q=>q.querySelector('canvas')),cx=cs.map(c=>c.getContext('2d')),tabs=[...r.querySelectorAll('[data-tab]')],co=r.querySelector('#lp-anime'),ch=r.querySelector('#lp-character'),pause=r.querySelector('[data-pause]'),banner=r.querySelector('.lp-banner'),effectCanvas=r.querySelector('.lp-effect'),avatar=r.querySelector('.lp-avatar'),nameplate=r.querySelector('.lp-name'),T=Math.PI*2;
 const previewText=(id,fallback,max)=>String(document.getElementById(id)?.textContent?.trim()||fallback).toUpperCase().slice(0,max);
-const previewName=()=>previewText('display-name','TANA',24),previewRole=()=>previewText('role','OWNER',24);
+let artPerson=null;
+const previewName=()=>artPerson?String(artPerson.display_name||'STAFF').toUpperCase().slice(0,24):previewText('display-name','STAFF',24),previewRole=()=>artPerson?String(artPerson.role||'STAFF').toUpperCase().slice(0,24):previewText('role','STAFF',24);
 const spaced=s=>s.length<=5?[...s].join(' '):s;
 const surface=document.createElement('canvas');surface.width=400;surface.height=248;const temp=surface.getContext('2d');
 const themes=[
@@ -5148,7 +5195,7 @@ function animePortrait(c,x,tt){
 const editions=['Signature','Awakening','Midnight','Radiant'],slots=['Frame','Banner','Nameplate','Effect'],prices=[[30000,40000,20000,50000],[50000,20000,40000,30000],[20000,30000,10000,40000],[40000,30000,50000,20000]],fmt=x=>x.toLocaleString('en-US')+' Coins';
 const painters=[frame,scenery,plate,effect],owlPainters=[owlFrame,owlPortrait,owlPlate,owlWings],owlFilters=['none','hue-rotate(45deg) saturate(.8)','hue-rotate(320deg) saturate(.8)','hue-rotate(344deg) saturate(1.6)'];
 function mix(a,b,f){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(b.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('')}
-function make(k,j,s,v){const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
+function make(k,j,s,v){const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
 let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function overlay(c,h,v,t){
  const A=h[3],B=h[4];c.save();
@@ -5160,46 +5207,150 @@ function overlay(c,h,v,t){
 }
 function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt)}
 function colorize(canvas,x){canvas.style.filter=x&&x.eto?owlFilters[x.v]:'none'}
+function drawAnimeEffect(canvas,x){ const e=canvas.getContext('2d');e.clearRect(0,0,600,260);if(x){
+  const h=x.h,v=x.v;if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
+  for(let i=0;i<4;i++){let a=t*.46+i*T/4;symbol(e,h,506+Math.cos(a)*52,100+Math.sin(a)*45,13+v*2,a*.22,t)}
+  symbol(e,h,506,100+Math.sin(t*1.4)*6,31+v*2,Math.sin(t)*.09,t);e.restore()}
+ }
+}
 function render(){
  for(let v=0;v<4;v++){const x=make(k,j,cat,v);paintArt(cx[v],x);colorize(cs[v],x)}
  colorize(banner,selected[1]);colorize(effectCanvas,selected[3]);colorize(avatar,selected[0]);colorize(nameplate,selected[2]);
  const bc=banner.getContext('2d');bc.clearRect(0,0,600,260);if(selected[1]){paintArt(temp,selected[1]);bc.drawImage(surface,0,23,400,173,0,0,600,260)}else{bc.fillStyle='#263445';bc.fillRect(0,0,600,260)}
- const e=effectCanvas.getContext('2d');e.clearRect(0,0,600,260);if(selected[3]){
-  const h=selected[3].h,v=selected[3].v;if(selected[3].eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
-  for(let i=0;i<4;i++){let a=t*.46+i*T/4;symbol(e,h,506+Math.cos(a)*52,100+Math.sin(a)*45,13+v*2,a*.22,t)}
-  symbol(e,h,506,100+Math.sin(t*1.4)*6,31+v*2,Math.sin(t)*.09,t);e.restore()}
- }
+ drawAnimeEffect(effectCanvas,selected[3]);
  const a=avatar.getContext('2d');a.clearRect(0,0,180,180);if(selected[0]){paintArt(temp,selected[0]);a.drawImage(surface,110,34,180,180,0,0,180,180)}else{dot(a,90,90,90,'#344b61');dot(a,90,72,24,'#a3bbcf');ell(a,90,126,40,29,0,'#a3bbcf')}
  const n=nameplate.getContext('2d');n.clearRect(0,0,350,100);if(selected[2]){paintArt(temp,selected[2]);n.drawImage(surface,24,72,352,104,0,0,350,100)}else{n.fillStyle='#e8f1fa';n.font='bold 29px sans-serif';n.fillText(previewName(),9,43,332);n.fillStyle='#b3c8dd';n.font='14px sans-serif';n.fillText(previewRole(),10,69,332)}
 }
+const slotNames=['frame','banner','nameplate','effect'],defaultSelection=()=>[0,1,2,3].map(i=>make(0,0,i,0));
+const byId=id=>{const p=eaPCAnimeParts(id);return p?make(...p):null};
+const q=selector=>r.querySelector(selector);
+const control=q('[data-action]'),reload=q('[data-reload]'),showEquipped=q('[data-equipped]'),unequip=q('[data-unequip]'),status=q('[data-status]');
+let identity=null,initialStateSeen=false,stock=new Map(),actual={},wallet=null,localBusy=false;
+function currentIdentity(){return member&&!signingOut?member.user_id+':'+member.role:null}
+function setStatus(message='',error=false){status.textContent=message;if(error)status.setAttribute('data-error','');else status.removeAttribute('data-error')}
+function currentState(){const id=currentIdentity();return id&&eaPCUser===id?eaPCState:null}
+function matching(x){const c=x&&stock.get(x.id);return c&&c.slot===slotNames[x.s]&&eaPCPaid(c)?c:null}
 function update(){
- tabs.forEach((q,s)=>q.setAttribute('aria-pressed',String(s===cat)));r.querySelector('[data-char]').textContent=roster[k][j][0];r.querySelector('[data-collection]').textContent=themes[k][0];
- cards.forEach((q,v)=>{const x=make(k,j,cat,v),on=selected[cat]&&selected[cat].id===x.id;q.querySelector('b').textContent=x.label;q.querySelector('small').textContent=fmt(x.price);q.querySelector('.lp-tick').hidden=!on;q.setAttribute('aria-pressed',String(!!on));q.setAttribute('aria-label',x.n+' '+x.label+', '+fmt(x.price))});
-
- const count=selected.filter(Boolean).length;r.querySelector('[data-summary]').textContent=count+' items selected · Simulação';r.querySelector('[data-total]').textContent=fmt(selected.reduce((a,x)=>a+(x?x.price:0),0));render();
+ const ready=!!wallet&&!!currentState(),busy=eaPCBusy||localBusy;
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cat)));
+ q('[data-char]').textContent=roster[k][j][0];q('[data-collection]').textContent=themes[k][0];
+ cards.forEach((b,v)=>{
+  const x=make(k,j,cat,v),c=matching(x),on=selected[cat]?.id===x.id,equipped=actual[slotNames[cat]]===x.id;
+  b.querySelector('b').textContent=x.label;b.querySelector('small').textContent=fmt(c?c.price_coins:x.price);
+  b.querySelector('.lp-owned').textContent=equipped?'Equipped':c?.owned?'Owned':ready&&c?'Shop item':'Preview';
+  b.querySelector('.lp-tick').hidden=!on;b.setAttribute('aria-pressed',String(on));b.setAttribute('data-equipped',String(equipped));b.setAttribute('aria-label',x.n+' '+x.label+', '+fmt(c?c.price_coins:x.price)+(equipped?', equipped':c?.owned?', owned':''));
+ });
+ const list=selected.filter(Boolean),estimate=list.reduce((a,x)=>{const c=matching(x);return a+(c?.owned?0:c?c.price_coins:x.price)},0);
+ q('[data-summary]').textContent=list.length+' selected · '+(ready?'Cost to unlock':'Preview cost');
+ q('[data-total]').textContent=fmt(estimate);
+ q('[data-balance]').textContent=wallet?fmt(wallet.balance):'—';
+ q('[data-owned]').textContent=ready?stock.size===1056?([...stock.values()].filter(c=>c.owned).length)+' / 1,056 owned':'Anime catalog incomplete · Reload':'Wallet not loaded';
+ const x=selected[cat],c=matching(x),equipped=!!x&&actual[slotNames[cat]]===x.id;
+ q('[data-choice]').textContent=x?x.n+' · '+x.label:'Select a '+slotNames[cat];
+ q('[data-choice-status]').textContent=equipped?'Saved to your profile':c?.owned?'Owned · ready to equip':c?'Unlock for '+fmt(c.price_coins):'Preview only';
+ control.disabled=true;
+ if(busy)control.textContent='Please wait…';
+ else if(!x)control.textContent='Select a cosmetic';
+ else if(!ready||!c)control.textContent='Shop unavailable · Reload';
+ else if(equipped)control.textContent='Equipped';
+ else if(c.owned){control.textContent='Equip cosmetic';control.disabled=false}
+ else if(wallet.balance<c.price_coins)control.textContent='Need '+fmt(c.price_coins-wallet.balance)+' more';
+ else {control.textContent='Buy · '+fmt(c.price_coins);control.disabled=false}
+ reload.disabled=busy||!currentIdentity();
+ showEquipped.disabled=busy||!currentState();unequip.hidden=!eaPCValid(actual[slotNames[cat]],slotNames[cat]);unequip.disabled=busy||!ready;
+ render();
 }
 function characters(){ch.innerHTML=roster[k].map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('');ch.value='0';j=0}
-co.onchange=()=>{k=+co.value;characters();update()};
-ch.onchange=()=>{j=+ch.value;update()};
-tabs.forEach((q,s)=>q.onclick=()=>{cat=s;update()});
-cards.forEach((q,v)=>q.onclick=()=>{const x=make(k,j,cat,v);selected[cat]=selected[cat]&&selected[cat].id===x.id?null:x;update()});
+function restoreEquipped(){selected=slotNames.map(slot=>byId(actual[slot]));const first=selected.find(Boolean);if(first){k=first.k;co.value=String(k);characters();j=first.j;ch.value=String(j);cat=first.s}}
+function sync(){
+ const id=currentIdentity();
+ if(identity!==id){identity=id;initialStateSeen=false;selected=defaultSelection();k=0;cat=0;co.value='0';characters();setStatus()}
+ const state=currentState();
+ stock=new Map((state?.catalog||[]).filter(c=>eaPCAnimeParts(c.id,c.slot)).map(c=>[c.id,c]));actual=state?.equipped||{};wallet=state?.wallet||null;
+ if(state&&!initialStateSeen){initialStateSeen=true;if(slotNames.some(slot=>eaPCAnimeParts(actual[slot],slot)))restoreEquipped()}
+ if(!host.hidden)(update());
+}
+window.eaAnimeSync=sync;
+co.onchange=()=>{k=+co.value;characters();setStatus();update()};
+ch.onchange=()=>{j=+ch.value;setStatus();update()};
+tabs.forEach((b,i)=>b.onclick=()=>{cat=i;setStatus();update()});
+cards.forEach((b,v)=>b.onclick=()=>{const x=make(k,j,cat,v);selected[cat]=selected[cat]?.id===x.id?null:x;setStatus();update()});
+showEquipped.onclick=()=>{restoreEquipped();setStatus('Showing saved anime cosmetics. Other equipped items stay saved until removed or replaced.');update()};
+async function commit(action,args,label){
+ if(localBusy||eaPCBusy||!currentIdentity())return;
+ const id=currentIdentity(),epoch=eaPCEpoch;
+ localBusy=true;setStatus('Saving…');update();
+ try{
+  const ok=await eaPCAction(action,args);
+  if(currentIdentity()!==id||eaPCEpoch!==epoch)return;
+  if(ok){
+   const latest=currentState(),saved=action==='buy'?latest?.catalog.some(c=>c.id===args.p_item&&c.owned):action==='equip'?latest?.equipped[label.slot]===args.p_item:action==='unequip'?!latest?.equipped[args.p_slot]:!!latest;
+   if(!saved)setStatus('The server has not confirmed the change. Reload and check your inventory.',true);
+   else {if(action==='unequip')selected[slotNames.indexOf(args.p_slot)]=null;setStatus(action==='buy'?'Purchased! Choose Equip cosmetic to save it.':action==='equip'?'Equipped and saved to your profile.':action==='unequip'?'Cosmetic removed. Your item remains in inventory.':'Wallet and inventory refreshed.')}
+  }else setStatus(document.getElementById('ea-pc-status')?.textContent||'Could not complete the action.',true)
+ }catch(e){if(currentIdentity()===id&&eaPCEpoch===epoch)setStatus('Could not confirm the change. Reload and check your inventory.',true)}
+ finally{localBusy=false;sync()}
+}
+control.onclick=async()=>{
+ const x=selected[cat],item=matching(x),state=currentState();
+ if(!state?.wallet||!item||localBusy||eaPCBusy||actual[item.slot]===item.id)return;
+ if(item.owned)return commit('equip',{p_item:item.id,p_slot:item.slot},item);
+ if(state.wallet.balance<item.price_coins)return;
+ if(!window.confirm('Purchase '+x.n+' · '+x.label+' for '+fmt(item.price_coins)+'?'))return;
+ return commit('buy',{p_item:item.id,p_slot:item.slot},item)
+};
+unequip.onclick=()=>{const slot=slotNames[cat];if(eaPCValid(actual[slot],slot))void commit('unequip',{p_slot:slot})};
+reload.onclick=()=>commit('state',{});
 function state(){pause.textContent=paused?'Animar':'Pausar';pause.setAttribute('aria-pressed',String(paused))}
-pause.onclick=()=>{paused=!paused;last=performance.now();state()};state();characters();update();
+pause.onclick=()=>{paused=!paused;last=performance.now();state()};state();characters();sync();
 for(const id of ['display-name','role']){const el=document.getElementById(id);if(el)new MutationObserver(()=>{if(host.getClientRects().length)render()}).observe(el,{childList:true,characterData:true,subtree:true})}
-refreshAnime=()=>{last=performance.now();render()};
-function tick(n){if(!r.isConnected)return;let dt=Math.min(.05,(n-last)/1000);last=n;if(!paused&&!document.hidden&&host.getClientRects().length){t+=Math.max(dt,0);if(n-lastDraw>39){render();lastDraw=n}}requestAnimationFrame(tick)}requestAnimationFrame(tick)
+refreshAnime=()=>{last=performance.now();sync()};
+// Actual profile cards (including authorized staff directory views) reuse the same art.
+const profileViews=new Map();
+window.eaAnimePalette=id=>byId(id)?.h?.[3]||null;
+function artCanvas(w,h,cls){const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.className=cls;cv.setAttribute('aria-hidden','true');return cv}
+function paintExternal(view){
+ artPerson=view.row;
+ try{
+ for(const [slot,cv,x] of view.layers){
+  colorize(cv,x);const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+  if(slot==='effect'){drawAnimeEffect(cv,x);continue}
+  paintArt(temp,x);
+  if(slot==='banner')c.drawImage(surface,0,23,400,173,0,0,600,260);
+  else if(slot==='frame'){c.drawImage(surface,110,34,180,180,0,0,180,180);c.globalCompositeOperation='destination-out';dot(c,90,90,60,'#000');c.globalCompositeOperation='source-over'}
+  else c.drawImage(surface,24,72,352,104,0,0,350,100);
+ }
+ }finally{artPerson=null}
+}
+window.eaAnimeDecorateProfile=(root,bannerNode,avatarNode,nameNode,row,items)=>{
+ const layers=[];
+ for(const slot of slotNames){
+  const x=byId(items[slot]);if(!x)continue;
+  const cv=slot==='frame'?artCanvas(180,180,'ea-anime-profile-frame'):slot==='nameplate'?artCanvas(350,100,'ea-anime-profile-nameplate'):artCanvas(600,260,'ea-anime-profile-'+slot);
+  if(slot==='frame')avatarNode.append(cv);
+  else if(slot==='nameplate'){nameNode.classList.add('ea-anime-profile-name');nameNode.append(cv)}
+  else bannerNode.append(cv);
+  layers.push([slot,cv,x]);
+ }
+ if(layers.length){const view={row,layers};paintExternal(view);profileViews.set(root,view)}
+};
+function tick(n){
+ if(!r.isConnected)return;
+ const dt=Math.min(.05,(n-last)/1000);last=n;
+ const studio=!paused&&!document.hidden&&host.getClientRects().length;
+ const active=[];for(const [root,view] of profileViews){if(!root.isConnected)profileViews.delete(root);else if(!document.hidden&&eaPCLiveEnabled&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&root.getClientRects().length)active.push(view)}
+ if(studio||active.length){t+=Math.max(dt,0);if(n-lastDraw>39){if(studio)render();for(const view of active.slice(0,4))paintExternal(view);lastDraw=n}}
+ requestAnimationFrame(tick)
+}requestAnimationFrame(tick)
 })();
 
 }
-function setMode(anime){host.hidden=!anime;shop.hidden=anime;animeBtn.setAttribute('aria-pressed',String(anime));shopBtn.setAttribute('aria-pressed',String(!anime));if(anime)mountAnime()}
-animeBtn.addEventListener('click',()=>setMode(true));
-shopBtn.addEventListener('click',()=>setMode(false));
 const visible=()=>{if(!host.hidden&&host.getClientRects().length)mountAnime()};
 if('IntersectionObserver' in window){new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting))visible()}).observe(section)}
 // The empty host has no measurable height until mounted. Watch the existing page instead.
 new MutationObserver(visible).observe(section,{attributes:true,attributeFilter:['hidden','data-v7-hidden','style','class']});
 new MutationObserver(visible).observe(document.getElementById('app')||document.body,{attributes:true,attributeFilter:['hidden','style','class']});
-document.addEventListener('visibilitychange',visible);visible();
+document.addEventListener('visibilitychange',visible);mountAnime();visible();
 })();
 </script>
 </body>
