@@ -2240,7 +2240,15 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
   width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#82ceff;box-shadow:0 0 10px #82ceff95;
   animation:eaLoadPulse 1.8s ease-in-out infinite;
 }
-#v71-loading .ea-track{height:5px;margin:0;background:#293844;overflow:hidden;border-radius:99px}
+#v71-loading .ea-track{position:relative;height:5px;margin:0;background:#293844;overflow:hidden;border-radius:99px}
+#v71-loading[data-connecting] .ea-track::after{
+  content:"";position:absolute;inset:0 auto 0 0;width:26%;border-radius:99px;
+  background:linear-gradient(90deg,transparent,#79c7f9a6,transparent);
+  animation:eaConnectionSweep 1.5s linear infinite;
+}
+@keyframes eaConnectionSweep{from{transform:translateX(-100%)}to{transform:translateX(390%)}}
+#v71-loading #ea-cancel-login{display:block;margin:12px 0 0;padding:8px 12px;border:1px solid #486477;border-radius:8px;background:transparent;color:#c8dce9;font:600 12px/1.4 system-ui,sans-serif}
+#v71-loading #ea-cancel-login[hidden]{display:none!important}
 #v71-loading #ea-fill{
   height:100%;width:0;display:block;position:relative;overflow:hidden;border-radius:99px;
   background:linear-gradient(90deg,#4384ae,#8bd3ff);transition:width .3s ease-out;
@@ -2268,7 +2276,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
   #v71-loading .ea-load-panel{padding:12px 15px}
 }
 @media(prefers-reduced-motion:reduce){
-  #v71-loading .ea-gate,#v71-loading .ea-load-led,#v71-loading #ea-fill::after{animation:none!important}
+  #v71-loading .ea-gate,#v71-loading .ea-load-led,#v71-loading #ea-fill::after,#v71-loading .ea-track::after{animation:none!important}
   #v71-loading #ea-fill{transition:none!important}
 }
 </style>
@@ -2283,7 +2291,8 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
     <div class="ea-load-panel">
       <div class="ea-meta"><span class="ea-meta-label"><i class="ea-load-led" aria-hidden="true"></i><span id="ea-msg" role="status" aria-live="polite">Connecting…</span></span><b id="ea-pct" aria-hidden="true">0%</b></div>
       <div class="ea-track" id="ea-progress" role="progressbar" aria-label="Sign-in progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="ea-fill"></i></div>
-      <p id="ea-delay" role="status" hidden>Still waiting for the server. Please wait.</p>
+      <p id="ea-delay" role="status" hidden>The server is taking longer than usual.</p>
+      <button id="ea-cancel-login" type="button" hidden>Cancel sign-in</button>
     </div>
   </div>
 </div>
@@ -3328,15 +3337,22 @@ function eaGate(n,msg){
   if(gate.hidden){eaProgress=0;eaPaintProgress();gate.hidden=false;}
   eaProgress=Math.max(eaProgress,Math.min(100,Math.max(0,n)));
   gate.toggleAttribute('data-complete',eaProgress===100);
+  gate.toggleAttribute('data-connecting',eaProgress===0);
   $('ea-msg').textContent=eaProgress===100?'Welcome!':msg;
-  $('ea-delay').hidden=true;eaPaintProgress();
+  $('ea-delay').hidden=true;$('ea-cancel-login').hidden=true;eaPaintProgress();
   if(eaProgress===100){eaFinishTimer=setTimeout(eaClose,450);}
-  else{eaSlowTimer=setTimeout(()=>{if(!gate.hidden&&eaProgress<100)$('ea-delay').hidden=false;},8500);}
+  else{eaSlowTimer=setTimeout(()=>{
+    if(!gate.hidden&&eaProgress<100){
+      $('ea-delay').textContent='The server is taking longer than usual. Check your connection.';
+      $('ea-delay').hidden=false;
+      $('ea-cancel-login').hidden=!eaLoginAttempt?.active;
+    }
+  },5000);}
 }
 function eaClose(){
   clearTimeout(eaFinishTimer);clearTimeout(eaSlowTimer);
-  const gate=$('v71-loading');gate.hidden=true;gate.removeAttribute('data-complete');
-  $('ea-delay').hidden=true;eaProgress=0;eaPaintProgress();
+  const gate=$('v71-loading');gate.hidden=true;gate.removeAttribute('data-complete');gate.removeAttribute('data-connecting');
+  $('ea-delay').hidden=true;$('ea-cancel-login').hidden=true;eaProgress=0;eaPaintProgress();
 }
 (function(){const LAND={"78":[[-92,-18],[12,28]],"74":[[-120,-62],[-58,-20],[56,66],[98,112],[136,152]],"70":[[-166,-62],[-56,-22],[18,32],[32,180],[-180,-170]],"66":[[-168,-86],[-82,-62],[-54,-24],[-24,-14],[12,180],[-180,-170]],"62":[[-166,-95],[-78,-64],[-50,-42],[5,34],[34,180],[-180,-172]],"58":[[-162,-130],[-130,-96],[-79,-58],[-6,-2],[5,18],[22,34],[34,140],[156,164]],"54":[[-128,-82],[-79,-56],[-10,-6],[-5,0],[6,138],[156,160]],"50":[[-128,-53],[-6,140]],"46":[[-124,-60],[-2,29],[33,48],[54,134]],"42":[[-124,-70],[-9,3],[11,15],[18,29],[34,50],[54,130],[140,142]],"38":[[-122,-76],[-9,0],[14,17],[20,24],[26,44],[44,50],[54,121],[126,129],[139,141]],"34":[[-118,-80],[-6,10],[35,121],[126,129],[131,135]],"30":[[-115,-81],[-17,122],[130,132]],"26":[[-113,-110],[-109,-97],[-82,-80],[-15,34],[37,50],[56,122]],"22":[[-105,-97],[-85,-74],[-17,36],[39,59],[69,108],[110,121]],"18":[[-105,-88],[-74,-68],[-17,37],[42,53],[73,83],[94,106]],"14":[[-96,-84],[-17,42],[43,48],[74,80],[94,109],[120,124]],"10":[[-86,-60],[-15,51],[76,80],[98,100],[105,109],[122,126]],"6":[[-79,-52],[-12,48],[80,82],[100,104],[116,119],[122,126]],"2":[[-78,-50],[9,43],[98,104],[109,118],[120,124]],"-2":[[-80,-44],[9,41],[100,106],[110,116],[120,123],[134,150]],"-6":[[-81,-35],[12,40],[102,106],[138,150]],"-10":[[-78,-36],[13,40],[124,127],[141,150]],"-14":[[-76,-39],[12,40],[47,50],[126,137],[142,144]],"-18":[[-70,-39],[12,36],[44,50],[123,146]],"-22":[[-70,-41],[14,35],[43,48],[114,151]],"-26":[[-70,-48],[15,33],[115,153]],"-30":[[-71,-50],[17,31],[115,153]],"-34":[[-72,-53],[18,28],[116,151]],"-38":[[-73,-57],[140,150],[173,178]],"-42":[[-74,-64],[145,148],[171,175]],"-46":[[-75,-66],[167,171]],"-50":[[-74,-68]],"-54":[[-71,-65]]};const c=document.getElementById('ea-dots'),x=c.getContext('2d');if(!x)return;x.fillStyle='#4a6579';for(const [lat,ranges] of Object.entries(LAND)){for(let dy=0;dy<4;dy+=2){for(const [a,b] of ranges){for(let lon=a;lon<=b;lon+=2){x.beginPath();x.arc((lon+180)*4,(80-Number(lat)+dy)*4,2.8,0,Math.PI*2);x.fill();}}}}})();
 
@@ -3367,38 +3383,139 @@ function configured() {
       CONFIG.key.startsWith('sb_publishable_')&&!CONFIG.key.includes('REPLACE_ME');
   } catch{return false}
 }
+// Sign-in progress reports completed server checkpoints, not estimated network speed.
+// A single deadline covers every step, including SDK session and membership verification.
+const EA_LOGIN_LIMIT=30000;
+let eaLoginAttempt=null;
+function eaAbortLogin(reason){
+ const attempt=eaLoginAttempt;
+ if(!attempt?.active||attempt.controller.signal.aborted)return;
+ attempt.reason=reason;
+ attempt.controller.abort();
+}
+function eaLoginStep(attempt,operation){
+ const signal=attempt.controller.signal;
+ if(signal.aborted)return Promise.reject(Error(attempt.reason||'Sign-in cancelled'));
+ return new Promise((resolve,reject)=>{
+   const abort=()=>{cleanup();reject(Error(attempt.reason||'Sign-in cancelled'))};
+   function cleanup(){signal.removeEventListener('abort',abort)}
+   signal.addEventListener('abort',abort,{once:true});
+   Promise.resolve().then(()=>{
+     if(signal.aborted)throw Error(attempt.reason||'Sign-in cancelled');
+     return operation();
+   }).then(value=>{cleanup();if(signal.aborted)reject(Error(attempt.reason||'Sign-in cancelled'));else resolve(value)},error=>{cleanup();reject(error)});
+ });
+}
+function eaLoginFetch(input,options,attempt){
+ const signal=attempt.controller.signal;
+ if(signal.aborted)return Promise.reject(Error(attempt.reason||'Sign-in cancelled'));
+ const inherited=options?.signal||(typeof Request!=='undefined'&&input instanceof Request?input.signal:null);
+ if(!inherited||inherited===signal)return fetch(input,{...options,signal});
+ // Keep the combined signal alive through response-body reads, not just headers.
+ if(typeof AbortSignal.any==='function')return fetch(input,{...options,signal:AbortSignal.any([signal,inherited])});
+ const controller=new AbortController();
+ const abort=()=>controller.abort();
+ const cleanup=()=>{signal.removeEventListener('abort',abort);inherited.removeEventListener('abort',abort)};
+ signal.addEventListener('abort',abort,{once:true});
+ inherited.addEventListener('abort',abort,{once:true});
+ attempt.cleanup.push(cleanup);
+ if(signal.aborted||inherited.aborted)controller.abort();
+ return fetch(input,{...options,signal:controller.signal});
+}
+function eaCreateClient(){
+ let ownClient;
+ ownClient=window.supabase.createClient(CONFIG.url,CONFIG.key,{
+  auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false},
+  global:{fetch:(input,options)=>{
+   // A retired client's pending retries must never use a later login attempt.
+   if(ownClient&&client&&ownClient!==client)return Promise.reject(Error('Session retired'));
+   const attempt=eaLoginAttempt;
+   if(attempt?.active&&attempt.client===ownClient)return eaLoginFetch(input,options,attempt);
+   return fetch(input,options);
+  }}
+ });
+ return ownClient;
+}
+function eaRetireClient(old){
+ // Sessions are memory-only. Stop the old auto-refresh task and use a fresh
+ // client after an interrupted authentication; do not reuse partial tokens.
+ try{Promise.resolve(old.auth.stopAutoRefresh()).catch(()=>{});}catch{}
+ client=eaCreateClient();
+}
+async function eaSignIn(e){
+ e.preventDefault();
+ if(busy||signingOut||locked)return;
+ if(navigator.onLine===false){notice('No internet connection. Reconnect and try again.',true);return;}
+ const username=$('username').value.trim().toLowerCase(),password=$('password').value;
+ if(!/^[a-z0-9_]{3,32}$/.test(username)){notice('Invalid username.',true);return;}
+ busy=true;$('signin').disabled=true;$('password').value='';
+ const attempt={controller:new AbortController(),client,active:true,reason:'',sessionStarted:false,cleanup:[]};
+ eaLoginAttempt=attempt;
+ const deadline=setTimeout(()=>eaAbortLogin('timeout'),EA_LOGIN_LIMIT);
+ let success=false;
+ notice('Signing in…');eaGate(0,'Connecting…');
+ try{
+  const response=await eaLoginStep(attempt,()=>fetch(CONFIG.url.replace(/\/$/,'')+'/functions/v1/staff-login-v1',{
+   method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.key},
+   body:JSON.stringify({username,password}),cache:'no-store',credentials:'omit',redirect:'error',signal:attempt.controller.signal
+  }));
+  if(!response.ok){notice(response.status===429?'Too many attempts. Please wait.':response.status>=500?'Sign-in service unavailable. Try again later.':'Sign-in failed. Check your username and password.',true);return;}
+  eaGate(25,'Connected · Signing in…');
+  const session=await eaLoginStep(attempt,()=>response.json());
+  if(typeof session?.access_token!=='string'||typeof session?.refresh_token!=='string'){notice('Sign-in failed. Try again.',true);return;}
+  attempt.sessionStarted=true;
+  const sessionResult=await eaLoginStep(attempt,()=>attempt.client.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token}));
+  if(sessionResult.error){notice('Sign-in failed. Try again.',true);return;}
+  eaGate(50,'Verifying session…');
+  const {data:authData,error:authError}=await eaLoginStep(attempt,()=>attempt.client.auth.getUser());
+  if(authError||!authData?.user){notice('Unable to verify your session. Please try again.',true);return;}
+  eaGate(75,'Checking staff access…');
+  const {data,error}=await eaLoginStep(attempt,()=>attempt.client.rpc('ethereal_staff_me_v1'));
+  if(error){notice('Unable to verify staff access. Please try again.',true);return;}
+  const row=Array.isArray(data)&&data.length===1?data[0]:null;
+  if(!row||!roles.has(row.role)||row.status!=='active'){notice('Access denied. Contact the Owner.',true);return;}
+  eaGate(90,'Preparing dashboard…');
+  // All server authorization checks passed. Dashboard data loads normally;
+  // the login deadline must never abort independent avatar or wallet requests.
+  attempt.active=false;
+  clearTimeout(deadline);
+  lastActivity=Date.now();
+  showMember({...row,user_id:authData.user.id});
+  success=true;
+ }catch{
+  const offline=attempt.reason==='offline'||navigator.onLine===false;
+  const message=offline?'No internet connection. Reconnect and try again.':
+   attempt.reason==='timeout'?'Server connection timed out. Please try again.':
+   attempt.reason==='cancel'?'Sign-in cancelled.':'Connection unavailable. Please try again.';
+  notice(message,attempt.reason!=='cancel');
+ }finally{
+  clearTimeout(deadline);
+  attempt.active=false;eaLoginAttempt=null;busy=false;
+  if(success){eaGate(100,'Welcome!');}
+  else{
+   attempt.controller.abort();
+   if(member)hideDashboard();
+   if(attempt.sessionStarted)eaRetireClient(attempt.client);
+   eaClose();
+  }
+  for(const cleanup of attempt.cleanup)cleanup();
+  if(!signingOut&&!locked)$('signin').disabled=false;
+ }
+}
 async function init() {
  if(!configured() || !CONFIG.usernameLoginReady){notice('Sign-in is not available yet.',true);return;}
  if(window.location.origin !== 'https://tana-ethereal.github.io'){notice('Open the hosted ETHEREAL AQ page to sign in.',true);return;}
- if(!window.supabase?.createClient){notice('Unable to load authentication. Check your connection.',true);return;}
- client=window.supabase.createClient(CONFIG.url,CONFIG.key,{
-   auth:{persistSession:false,autoRefreshToken:true,detectSessionInUrl:false}
+ if(!window.supabase?.createClient){notice('Unable to load authentication. Check your connection and reopen the page.',true);return;}
+ client=eaCreateClient();
+ $('signin').disabled=false; notice(navigator.onLine===false?'No internet connection. Reconnect to sign in.':'Sign in with your account.',navigator.onLine===false);
+ $('form').addEventListener('submit',eaSignIn);
+ $('ea-cancel-login').addEventListener('click',()=>eaAbortLogin('cancel'));
+ window.addEventListener('offline',()=>{
+  if(eaLoginAttempt?.active)eaAbortLogin('offline');
+  else if(!member)notice('No internet connection. Reconnect to sign in.',true);
  });
- $('signin').disabled=false; notice('Sign in with your account.');
- $('form').addEventListener('submit',async e=>{
-   e.preventDefault(); if(busy||signingOut||locked)return; busy=true; $('signin').disabled=true;
-   notice('Signing in…'); eaGate(15,'Connecting…');
-   try {
-     const username=$('username').value.trim().toLowerCase(), password=$('password').value;
-     $('password').value='';
-     if(!/^[a-z0-9_]{3,32}$/.test(username)){notice('Invalid username.',true);return;}
-     const eaLoginTimeout=new AbortController();
-     const eaLoginTimer=setTimeout(()=>eaLoginTimeout.abort(),30000);
-     try{
-     const response=await fetch(CONFIG.url.replace(/\/$/,'')+'/functions/v1/staff-login-v1',{
-       method:'POST',headers:{'Content-Type':'application/json','apikey':CONFIG.key},
-       body:JSON.stringify({username,password}),cache:'no-store',credentials:'omit',redirect:'error',signal:eaLoginTimeout.signal
-     });
-     if(!response.ok){notice(response.status===429?'Too many attempts. Please wait.':response.status>=500?'Sign-in service unavailable. Try again later.':'Sign-in failed. Check your username and password.',true);return;}
-     eaGate(40,'Signing in…'); const session=await response.json();
-     clearTimeout(eaLoginTimer);
-     if(typeof session.access_token!=='string'||typeof session.refresh_token!=='string'){notice('Sign-in failed. Try again.',true);return;}
-     const {error}=await client.auth.setSession({access_token:session.access_token,refresh_token:session.refresh_token});
-     if(error){await logout('Sign-in failed. Try again.',true);return;}
-     lastActivity=Date.now(); await checkAccess();
-     }finally{clearTimeout(eaLoginTimer);}
-   } catch{notice('Connection unavailable. Please try again.',true);}
-   finally {busy=false; if(member){eaGate(100,'Welcome');}else eaClose(); if(!signingOut&&!locked)$('signin').disabled=false;}
+ window.addEventListener('online',()=>{
+  if(!member&&!busy&&!locked)notice('Connection restored. Sign in with your account.');
  });
  $('time-in').addEventListener('click',()=>loadAttendance('in'));
  $('time-out').addEventListener('click',()=>loadAttendance('out'));
