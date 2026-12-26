@@ -2569,7 +2569,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
  <button type="button" id="ea-pc-detail-action" disabled>Buy cosmetic</button><button type="button" class="secondary" id="ea-pc-favorite">♡ Add to favorites</button><p id="ea-pc-detail-status" role="status" aria-live="polite"></p>
 </dialog>
 <dialog id="ea-pc-dialog" aria-labelledby="ea-pc-dialog-title">
-  <div class="pc-dialog-head"><div><h2 id="ea-pc-dialog-title">Staff profile</h2><small class="pc-profile-brand">ETHEREAL AQ</small></div><div class="pc-dialog-controls"><button type="button" class="secondary" id="ea-pc-dialog-motion" aria-label="Pause animations" aria-pressed="true">Ⅱ</button><button type="button" class="secondary" id="ea-pc-dialog-close" aria-label="Close profile">✕</button></div></div>
+  <div class="pc-dialog-head"><div><h2 id="ea-pc-dialog-title">Staff profile</h2><small class="pc-profile-brand">ETHEREAL AQ</small></div><div class="pc-dialog-controls"><button type="button" class="secondary" id="ea-pc-dialog-close" aria-label="Close profile">✕</button></div></div>
   <div id="ea-pc-other"></div><span class="pc-motion-status" id="ea-pc-dialog-motion-status" role="status">Animations on</span>
 </dialog>
 
@@ -4949,10 +4949,10 @@ function eaPCPremiumBioEdit(card,stillOpen){
  };
 }
 function eaPCPremiumMotion(reset=false){
- const card=$('ea-pc-other').firstElementChild,button=$('ea-pc-dialog-motion'),status=$('ea-pc-dialog-motion-status');if(!card)return;
+ const card=$('ea-pc-other').firstElementChild,status=$('ea-pc-dialog-motion-status');if(!card)return;
  const allowed=eaPCLiveEnabled&&!eaPCLiveReduced?.matches;
  if(reset)card.removeAttribute('data-profile-paused');
- const on=allowed&&!card.hasAttribute('data-profile-paused');button.disabled=!allowed;button.textContent=on?'Ⅱ':'▶';button.setAttribute('aria-pressed',String(on));button.setAttribute('aria-label',on?'Pause animations':'Resume animations');
+ const on=allowed&&!card.hasAttribute('data-profile-paused');
  status.textContent=on?'Animations on':allowed?'Animations paused':'Animations off';eaPCLiveSync();
 }
 function eaPCCard(row,items,bio='',premium=false){
@@ -5150,7 +5150,6 @@ $('ea-pc-confirm').onclick=()=>{
 };
 $('ea-pc-remove').onclick=()=>{eaPCSelected=null;void eaPCAction('unequip',{p_slot:eaPCSlot});};
 $('ea-pc-dialog-close').onclick=()=>$('ea-pc-dialog').close();
-$('ea-pc-dialog-motion').onclick=()=>{const card=$('ea-pc-other').firstElementChild;if(!card||!eaPCLiveEnabled||eaPCLiveReduced?.matches)return;card.toggleAttribute('data-profile-paused');eaPCPremiumMotion();};
 $('ea-pc-dialog').addEventListener('close',()=>{if(!$('ea-pc-dialog').open){$('ea-pc-other').replaceChildren();eaPCLiveSync();}});
 eaPCLiveReduced?.addEventListener?.('change',()=>{if($('ea-pc-dialog').open)eaPCPremiumMotion();});
 $('ea-pc-target').onchange=eaPCOwnerRender;$('ea-pc-reward').onchange=eaPCOwnerRender;
