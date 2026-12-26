@@ -5072,18 +5072,25 @@ function eaPCAnimeParts(id,slot){
  const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1],slots=['frame','banner','nameplate','effect'];
  return p[1]<sizes[p[0]]&&(!slot||slots[p[2]]===slot)?p:null;
 }
+const eaPCMaria=id=>typeof id==='string'&&/^anime_v17_12-0-[0-3]-[0-3]$/.test(id);
+const eaPCMayChoose=id=>!eaPCMaria(id)||member?.role==='owner';
 const eaPCValid=(id,slot)=>typeof id==='string'&&((Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot)||!!eaPCAnimeParts(id,slot));
 function eaPCItems(value){
  const out={};
  for(const slot of eaPCSlots){const id=value?.[slot];if(eaPCValid(id,slot))out[slot]=id;}
  return out;
 }
+function eaPCOwnItems(value){
+ const out=eaPCItems(value);
+ for(const slot of eaPCSlots)if(!eaPCMayChoose(out[slot]))delete out[slot];
+ return out;
+}
 function eaPCData(value){
  if(!value||!Array.isArray(value.catalog))throw Error('Profile Studio returned an invalid response.');
- const catalog=value.catalog.filter(c=>c&&eaPCValid(c.id,c.slot)&&typeof c.title==='string'&&(['free','exclusive'].includes(c.availability)||eaPCPaid(c))).map(c=>({...c,owned:c.owned===true,price_coins:eaPCPaid(c)?c.price_coins:0}));
+ const catalog=value.catalog.filter(c=>c&&eaPCMayChoose(c.id)&&eaPCValid(c.id,c.slot)&&typeof c.title==='string'&&(['free','exclusive'].includes(c.availability)||eaPCPaid(c))).map(c=>({...c,owned:c.owned===true,price_coins:eaPCPaid(c)?c.price_coins:0}));
  const w=value.wallet;
  const wallet=w&&['earned','spent','balance'].every(k=>eaPCWalletNumber(w[k]))&&w.balance===Math.max(0,w.earned-w.spent)?{earned:w.earned,spent:w.spent,balance:w.balance,mode:w.mode}:null;
- return {catalog,equipped:eaPCItems(value.equipped),wallet};
+ return {catalog,equipped:eaPCOwnItems(value.equipped),wallet};
 }
 function eaPCNotice(text='',error=false){const el=$('ea-pc-status');el.textContent=text;el.classList.toggle('pc-error',error);}
 function eaPCNew(tag,className,text){const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;}
@@ -5265,6 +5272,7 @@ function eaPCOnMember(){
 }
 async function eaPCAction(action,args={}){
  if(!member||signingOut||!client||eaPCBusy)return false;
+ if(!eaPCMayChoose(args.p_item)){eaPCNotice('Maria Vampira is reserved for the Owner.',true);return false;}
  const id=member.user_id,role=member.role,epoch=eaPCEpoch;
  const current=()=>eaPCEpoch===epoch&&member?.user_id===id&&member?.role===role&&!signingOut;
  eaPCBusy=true;eaPCFailed=false;eaPCNotice(action==='state'?'Loading your collection…':'Saving…');eaPCRender();
@@ -5702,11 +5710,12 @@ const slotNames=['frame','banner','nameplate','effect'],defaultSelection=()=>[0,
 const byId=id=>{const p=eaPCAnimeParts(id);return p?make(...p):null};
 const q=selector=>r.querySelector(selector);
 const control=q('[data-action]'),showEquipped=q('[data-equipped]'),unequip=q('[data-unequip]'),status=q('[data-status]');
+const mariaOption=co.querySelector('option[value="12"]');
 let identity=null,initialStateSeen=false,stock=new Map(),actual={},wallet=null,localBusy=false;
 function currentIdentity(){return member&&!signingOut?member.user_id+':'+member.role:null}
 function setStatus(message='',error=false){status.textContent=message;if(error)status.setAttribute('data-error','');else status.removeAttribute('data-error')}
 function currentState(){const id=currentIdentity();return id&&eaPCUser===id?eaPCState:null}
-function matching(x){const c=x&&stock.get(x.id);return c&&c.slot===slotNames[x.s]&&eaPCPaid(c)?c:null}
+function matching(x){const c=x&&eaPCMayChoose(x.id)&&stock.get(x.id);return c&&c.slot===slotNames[x.s]&&eaPCPaid(c)?c:null}
 function update(){
  const ready=!!wallet&&!!currentState(),busy=eaPCBusy||localBusy;
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cat)));
@@ -5721,7 +5730,8 @@ function update(){
  q('[data-summary]').textContent=list.length+' selected · '+(ready?'Cost to unlock':'Preview cost');
  q('[data-total]').textContent=fmt(estimate);
  q('[data-balance]').textContent=wallet?fmt(wallet.balance):'—';
- q('[data-owned]').textContent=ready?stock.size===1072?([...stock.values()].filter(c=>c.owned).length)+' / 1,072 owned':'Anime catalog incomplete · Auto-sync':'Wallet not loaded · Auto-sync';
+ const expected=member?.role==='owner'?1072:1056;
+ q('[data-owned]').textContent=ready?stock.size===expected?([...stock.values()].filter(c=>c.owned).length)+' / '+expected.toLocaleString('en-US')+' owned':'Anime catalog incomplete · Auto-sync':'Wallet not loaded · Auto-sync';
  const x=selected[cat],c=matching(x),equipped=!!x&&actual[slotNames[cat]]===x.id;
  q('[data-choice]').textContent=x?x.n+' · '+x.label:'Select a '+slotNames[cat];
  q('[data-choice-status]').textContent=equipped?'Saved to your profile':c?.owned?'Owned · ready to equip':c?'Unlock for '+fmt(c.price_coins):'Preview only';
@@ -5737,17 +5747,18 @@ function update(){
  render();
 }
 function characters(){ch.innerHTML=roster[k].map((x,i)=>'<option value="'+i+'">'+x[0]+'</option>').join('');ch.value='0';j=0}
-function restoreEquipped(){selected=slotNames.map(slot=>byId(actual[slot]));const first=selected.find(Boolean);if(first){k=first.k;co.value=String(k);characters();j=first.j;ch.value=String(j);cat=first.s}}
+function restoreEquipped(){selected=slotNames.map(slot=>eaPCMayChoose(actual[slot])?byId(actual[slot]):null);const first=selected.find(Boolean);if(first){k=first.k;co.value=String(k);characters();j=first.j;ch.value=String(j);cat=first.s}}
 function sync(){
  const id=currentIdentity();
+ if(mariaOption){if(member?.role==='owner'&&id){if(mariaOption.parentNode!==co)co.append(mariaOption)}else mariaOption.remove()}
  if(identity!==id){identity=id;initialStateSeen=false;selected=defaultSelection();k=0;cat=0;co.value='0';characters();setStatus()}
  const state=currentState();
- stock=new Map((state?.catalog||[]).filter(c=>eaPCAnimeParts(c.id,c.slot)).map(c=>[c.id,c]));actual=state?.equipped||{};wallet=state?.wallet||null;
+ stock=new Map((state?.catalog||[]).filter(c=>eaPCMayChoose(c.id)&&eaPCAnimeParts(c.id,c.slot)).map(c=>[c.id,c]));actual=eaPCOwnItems(state?.equipped);wallet=state?.wallet||null;
  if(state&&!initialStateSeen){initialStateSeen=true;if(slotNames.some(slot=>eaPCAnimeParts(actual[slot],slot)))restoreEquipped()}
  if(!host.hidden)(update());
 }
 window.eaAnimeSync=sync;
-co.onchange=()=>{k=+co.value;characters();if(k===12){selected=[0,1,2,3].map(s=>make(k,0,s,0));cat=0}setStatus();update()};
+co.onchange=()=>{k=+co.value;if(k===12&&member?.role!=='owner'){k=0;co.value='0'}characters();if(k===12){selected=[0,1,2,3].map(s=>make(k,0,s,0));cat=0}setStatus();update()};
 ch.onchange=()=>{j=+ch.value;setStatus();update()};
 tabs.forEach((b,i)=>b.onclick=()=>{cat=i;setStatus();update()});
 cards.forEach((b,v)=>b.onclick=()=>{const x=make(k,j,cat,v);selected[cat]=selected[cat]?.id===x.id?null:x;setStatus();update()});
