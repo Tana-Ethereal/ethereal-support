@@ -6159,43 +6159,74 @@ function hzPortrait(c,x,t,H=248){
   if(side===1){hzShape(c,skin,faceEdge,1,p=>{p.moveTo(73,100);p.quadraticCurveTo(82,100,87,105);p.lineTo(92,111);p.quadraticCurveTo(90,114,85,111);p.lineTo(78,107);p.quadraticCurveTo(82,115,78,116);p.lineTo(73,111);p.quadraticCurveTo(70,105,73,100)})}
   c.restore()
  }
- // Couture halter gown: exposed collarbones, curved neckline, a defined waist and a small asymmetrical cutout.
- const satin=grad(-45,68,45,113,[[0,silkShade],[.18,silk],[.34,silkLight],[.49,silk],[.68,silk],[.88,silkShade],[1,silk]]);
+ // Sculpted halter gown: fuller silhouette, smooth satin draping and an elegant asymmetrical waist.
+ const satin=grad(-47,66,50,130,[[0,silkShade],[.18,silk],[.36,silkLight],[.53,silk],[.78,silk],[1,silkShade]]);
  for(const side of [-1,1]){c.save();c.scale(side,1);
   curve(skinShade+'94',.8,p=>{p.moveTo(7,49);p.quadraticCurveTo(19,50,29,48)});
   curve(skinLight+'b0',.7,p=>{p.moveTo(36,49);p.quadraticCurveTo(45,50,50,57)});
   c.restore()
  }
- // Thin fabric straps link the sweetheart bodice to the neck bow.
+ // Broad flowing halter straps, not metallic armor, with folded silk edges.
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
-  hzShape(c,silk,faceEdge,1.05,p=>{p.moveTo(11,43);p.quadraticCurveTo(23,52,34,69);p.lineTo(26,72);p.quadraticCurveTo(17,55,7,47)});
-  c.beginPath();c.moveTo(12,46);c.quadraticCurveTo(22,56,30,69);c.strokeStyle=silkLight+'a0';c.lineWidth=.9;c.stroke();
+  hzShape(c,grad(7,43,39,76,[[0,silkLight],[.38,silk],[.78,silk],[1,silkShade]]),faceEdge,.9,p=>{
+   p.moveTo(9,42);p.bezierCurveTo(21,48,32,58,41,74);
+   p.lineTo(28,77);p.quadraticCurveTo(20,59,4,47)
+  });
+  curve(silkLight+'b0',1.15,p=>{p.moveTo(11,46);p.quadraticCurveTo(27,57,36,72)});
   c.restore()
  }
- // Opaque bodice with a sweetheart neckline and flowing skirt; curving seams evoke softly draped silk.
- hzShape(c,satin,faceEdge,1.5,p=>{p.moveTo(0,78);p.bezierCurveTo(-8,64,-25,64,-34,72);p.quadraticCurveTo(-43,81,-38,94);p.quadraticCurveTo(-32,106,-25,115);p.quadraticCurveTo(-22,124,-32,137);p.quadraticCurveTo(-47,154,-76,176);p.lineTo(76,176);p.quadraticCurveTo(47,154,32,137);p.quadraticCurveTo(22,124,25,115);p.quadraticCurveTo(32,106,38,94);p.quadraticCurveTo(43,81,34,72);p.bezierCurveTo(25,64,8,64,0,78)});
+ // Full, softly rounded bodice with a flowing skirt and continuous opaque cloth.
+ hzShape(c,satin,faceEdge,1.25,p=>{
+  p.moveTo(0,77);
+  p.bezierCurveTo(-10,61,-31,62,-41,75);
+  p.bezierCurveTo(-49,86,-45,99,-35,108);
+  p.quadraticCurveTo(-27,117,-26,127);
+  p.bezierCurveTo(-34,146,-54,163,-86,184);
+  p.lineTo(86,184);
+  p.bezierCurveTo(54,163,34,146,26,127);
+  p.quadraticCurveTo(27,117,35,108);
+  p.bezierCurveTo(45,99,49,86,41,75);
+  p.bezierCurveTo(31,62,10,61,0,77)
+ });
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
-  hzShape(c,silkShade+'8c',null,0,p=>{p.moveTo(34,75);p.quadraticCurveTo(38,91,27,108);p.quadraticCurveTo(20,125,39,145);p.lineTo(70,175);p.lineTo(48,175);p.quadraticCurveTo(21,139,19,124);p.quadraticCurveTo(18,110,25,97);p.quadraticCurveTo(32,83,34,75)});
-  const sheen=grad(8,73,31,106,[[0,silkLight+'00'],[.45,silkLight+'99'],[1,silkLight+'00']]);
-  hzShape(c,sheen,null,0,p=>{p.moveTo(20,73);p.bezierCurveTo(32,77,30,89,22,98);p.quadraticCurveTo(14,110,15,121);p.bezierCurveTo(10,102,15,92,20,73)});
-  curve(silkShade+'75',.8,p=>{p.moveTo(5,81);p.quadraticCurveTo(4,95,11,104)});
-  curve(silkLight+'70',.85,p=>{p.moveTo(31,79);p.quadraticCurveTo(35,91,25,102)});
-  c.beginPath();c.moveTo(0,78);c.bezierCurveTo(8,64,25,64,34,72);c.strokeStyle=silkLight+'ab';c.lineWidth=1.45;c.stroke();
-  // Light folds at the waist and on the floating skirt panels.
+  // Soft shaded edges make a silk silhouette rather than rigid plates.
+  hzShape(c,silkShade+'66',null,0,p=>{
+   p.moveTo(40,77);p.bezierCurveTo(47,90,38,103,31,110);
+   p.quadraticCurveTo(24,122,31,137);p.quadraticCurveTo(43,155,73,180);
+   p.lineTo(53,180);p.quadraticCurveTo(27,147,20,130);
+   p.quadraticCurveTo(20,112,29,99);p.quadraticCurveTo(36,87,40,77)
+  });
+  const sheen=c.createRadialGradient(23,79,2,23,83,25);
+  sheen.addColorStop(0,silkLight+'b0');sheen.addColorStop(.5,silkLight+'55');sheen.addColorStop(1,silkLight+'00');
+  hzShape(c,sheen,null,0,p=>{
+   p.moveTo(4,80);p.bezierCurveTo(10,67,30,67,38,77);
+   p.bezierCurveTo(45,90,34,104,20,108);p.quadraticCurveTo(6,102,4,80)
+  });
+  curve(silkLight+'a0',1.25,p=>{p.moveTo(0,77);p.bezierCurveTo(10,61,31,62,41,75)});
+  curve(silkShade+'60',.8,p=>{p.moveTo(36,96);p.quadraticCurveTo(30,106,23,112)});
   const flutter=Math.sin(t*.9+side)*4;
-  hzShape(c,grad(10,128,67,178,[[0,silkShade],[.4,silkLight],[.6,silk],[1,silkShade]]),null,0,p=>{p.moveTo(12,128);p.quadraticCurveTo(42,131,50+flutter,148);p.quadraticCurveTo(56+flutter,163,87+flutter,179);p.lineTo(53,179);p.quadraticCurveTo(34,144,12,137)});
-  c.beginPath();c.moveTo(26,138);c.quadraticCurveTo(33+flutter,151,54+flutter,170);c.strokeStyle=silkLight+'99';c.lineWidth=1.1;c.stroke();
+  const skirt=grad(12,126,76,184,[[0,silkShade],[.26,silk],[.51,silkLight],[.69,silk],[1,silkShade]]);
+  hzShape(c,skirt,null,0,p=>{
+   p.moveTo(9,128);p.bezierCurveTo(39,135,48+flutter,151,51+flutter,161);
+   p.quadraticCurveTo(69+flutter,182,91+flutter,191);p.lineTo(57,191);
+   p.quadraticCurveTo(30,148,9,137)
+  });
+  curve(silkLight+'a0',1.05,p=>{p.moveTo(27,141);p.quadraticCurveTo(40+flutter,159,61+flutter,182)});
   c.restore()
  }
- // An asymmetrical petal-shaped cutout at the waist, edged in the same silk.
- hzShape(c,skin,faceEdge,.85,p=>{p.moveTo(-20,117);p.quadraticCurveTo(-13,105,3,106);p.quadraticCurveTo(14,106,22,100);p.quadraticCurveTo(19,117,7,122);p.quadraticCurveTo(-8,130,-20,117)});
- hzShape(c,skinShade+'52',null,0,p=>{p.moveTo(22,100);p.quadraticCurveTo(19,117,7,122);p.quadraticCurveTo(-8,130,-20,117);p.quadraticCurveTo(-3,125,10,115);p.quadraticCurveTo(16,109,22,100)});
- c.beginPath();c.moveTo(-20,117);c.quadraticCurveTo(-13,105,3,106);c.quadraticCurveTo(14,106,22,100);c.strokeStyle=silkLight+'cd';c.lineWidth=1.1;c.stroke();
- // Narrow flowing sash with an understated gold jewel, positioned below the cutout.
- hzShape(c,silkShade,faceEdge,.9,p=>{p.moveTo(-26,125);p.quadraticCurveTo(0,136,26,125);p.lineTo(29,131);p.quadraticCurveTo(0,143,-29,131)});
- hzGem(c,0,135,4,steel,steelHi,steelShade);
+ // Curved diagonal waist opening with a subtle hem; the halter bodice remains opaque.
+ hzShape(c,complexion,faceEdge,.85,p=>{
+  p.moveTo(-20,117);p.bezierCurveTo(-11,111,0,108,13,107);
+  p.quadraticCurveTo(20,106,24,103);p.bezierCurveTo(21,115,18,123,7,128);
+  p.quadraticCurveTo(-7,131,-20,117)
+ });
+ hzShape(c,skinShade+'42',null,0,p=>{p.moveTo(24,103);p.bezierCurveTo(21,115,18,123,7,128);p.quadraticCurveTo(-7,131,-20,117);p.quadraticCurveTo(-4,126,8,123);p.quadraticCurveTo(20,115,24,103)});
+ curve(silkLight+'cd',1.05,p=>{p.moveTo(-20,117);p.bezierCurveTo(-11,111,0,108,13,107);p.quadraticCurveTo(20,106,24,103)});
+ // Flowing fabric sash and small gold jewel.
+ hzShape(c,grad(-28,128,28,138,[[0,silkShade],[.48,silk],[1,silkShade]]),faceEdge,.85,p=>{p.moveTo(-26,130);p.quadraticCurveTo(0,140,26,130);p.lineTo(29,135);p.quadraticCurveTo(0,147,-29,135)});
+ hzGem(c,0,139,4,steel,steelHi,steelShade);
  // Royal sword, held diagonally at her side. The blade glints as the animation progresses.
  c.save();c.translate(-91,104);c.rotate(-.38);
  const blade=c.createLinearGradient(-11,0,11,0);blade.addColorStop(0,steelShade);blade.addColorStop(.22,steelHi);blade.addColorStop(.5,'#fff8d2');blade.addColorStop(.72,steel);blade.addColorStop(1,steelShade);
@@ -6273,7 +6304,7 @@ function hzPortrait(c,x,t,H=248){
  c.restore();
  // Ribbon with two shaded loops; red for scarlet and ivory for the remaining styles.
  const bow=v===1?'#be392c':v===3?'#cbb4e2':'#f7ebce',bowShade=v===1?'#76201e':v===3?'#7f679c':'#c7b595';
- c.save();c.translate(0,41);c.scale(.83,.75);c.translate(0,-48);
+ c.save();c.translate(0,41);c.scale(.94,.83);c.translate(0,-48);
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
   hzShape(c,bow,ink,1.05,p=>{p.moveTo(0,45);p.quadraticCurveTo(16,31,25,37);p.quadraticCurveTo(27,49,17,58);p.lineTo(0,49)});
