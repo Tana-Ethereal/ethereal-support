@@ -6096,24 +6096,36 @@ function hzPortrait(c,x,t,H=248){
  if(v===3){for(let i=0;i<16;i++){const xx=(i*61+13)%400,yy=(i*37+15)%H;star(c,xx,yy,1.5+Math.sin(t+i)**2*1.8,B+'a5')}}
  // A softly floating, cel-shaded bust. Draw the long twin locks behind the face.
  c.save();c.translate(200,(H===173?64:91)+Math.sin(t*1.06)*1.35);c.scale(H===173?.70:1.00,H===173?.70:1.00);
- const drift=Math.sin(t*.91)*3,skin='#efd4ac',skinShade='#c29672',skinLight='#fff0ca',hairEdge='#79602c',faceEdge='#79553a';
+ const drift=Math.sin(t*.91)*3,skin='#f3d4b4',skinShade='#bd886c',skinLight='#fff1d4',hairEdge='#88642d',faceEdge='#7d5340';
+ const grad=(x0,y0,x1,y1,stops)=>{const g=c.createLinearGradient(x0,y0,x1,y1);for(const [at,col] of stops)g.addColorStop(at,col);return g};
+ const curve=(col,w,draw)=>{c.beginPath();draw(c);c.lineCap='round';c.strokeStyle=col;c.lineWidth=w;c.stroke()};
+ const complexion=grad(-38,30,46,112,[[0,skinLight],[.35,skin],[.78,'#e6b493'],[1,skinShade]]);
  // Royal mantle, flowing independently of the long hair.
  const capeOuter=['#a85a24','#d24331','#e3d5b4','#79619e'][v],capeInner=['#5f251f','#701a25','#928065','#392c53'][v];
  for(const side of [-1,1]){
   c.save();c.scale(side,1);const flutter=Math.sin(t*.92+side*.7)*5;
-  const silk=c.createLinearGradient(28,42,145,157);silk.addColorStop(0,capeOuter);silk.addColorStop(.57,capeInner);silk.addColorStop(1,capeOuter);
+  const silk=c.createLinearGradient(28,42,145,157);silk.addColorStop(0,capeOuter);silk.addColorStop(.24,capeInner);silk.addColorStop(.57,capeOuter);silk.addColorStop(.82,capeInner);silk.addColorStop(1,capeOuter);
   hzShape(c,silk,ink,2,p=>{p.moveTo(26,38);p.quadraticCurveTo(89,34,109+flutter,63);p.quadraticCurveTo(126+flutter,85,166+flutter,113);p.quadraticCurveTo(151,131,166+flutter,155);p.quadraticCurveTo(110,148,74,172);p.quadraticCurveTo(52,145,45,105);p.lineTo(23,61)});
   hzShape(c,capeOuter+'b0',null,0,p=>{p.moveTo(45,50);p.quadraticCurveTo(102+flutter,54,121+flutter,94);p.lineTo(150+flutter,115);p.quadraticCurveTo(104,117,143+flutter,153);p.quadraticCurveTo(81,134,59,99);p.lineTo(45,50)});
   c.beginPath();c.moveTo(31,43);c.quadraticCurveTo(90,38,109+flutter,63);c.quadraticCurveTo(126+flutter,85,166+flutter,113);c.quadraticCurveTo(151,131,166+flutter,155);c.strokeStyle=robeLight;c.lineWidth=2.3;c.stroke();
-  c.beginPath();c.moveTo(63,79);c.quadraticCurveTo(77,120,109+flutter,145);c.strokeStyle=A+'99';c.lineWidth=1.4;c.stroke();c.restore()
+  curve(robeLight+'70',1.1,p=>{p.moveTo(42,50);p.bezierCurveTo(61,60,69,118,108+flutter,146)});
+  curve(capeInner+'aa',3.2,p=>{p.moveTo(48,53);p.bezierCurveTo(62,93,85,122,145+flutter,140)});
+  curve(robeLight+'45',.8,p=>{p.moveTo(63,58);p.bezierCurveTo(94,71,99,96,137+flutter,113)});
+  c.restore()
  }
  c.save();c.translate(0,33);c.scale(.87,.92);c.translate(0,-33);
  for(const side of [-1,1]){
   c.save();c.scale(side,1);const d=drift*side;
   hzShape(c,hairShadow,ink,2.1,p=>{p.moveTo(30,-41);p.bezierCurveTo(53,-66,68,-30,68,5);p.bezierCurveTo(71,46,91+d,72,111+d,101);p.quadraticCurveTo(88,103,66,84);p.quadraticCurveTo(62,125,85,158);p.quadraticCurveTo(27,142,26,94);p.bezierCurveTo(14,31,21,-34,30,-41)});
-  hzShape(c,hair,hairEdge,1,p=>{p.moveTo(39,-46);p.bezierCurveTo(59,-59,62,-21,65,14);p.quadraticCurveTo(71,63,106+d,99);p.quadraticCurveTo(76,100,58,55);p.quadraticCurveTo(43,12,39,-46)});
-  hzShape(c,light,null,0,p=>{p.moveTo(48,-39);p.quadraticCurveTo(56,-42,60,-3);p.quadraticCurveTo(65,39,79,63);p.quadraticCurveTo(59,38,55,8);p.quadraticCurveTo(53,-19,48,-39)});
-  hzShape(c,hair,hairEdge,1,p=>{p.moveTo(29,1);p.quadraticCurveTo(47,38,43,73);p.quadraticCurveTo(44,112,68,143);p.quadraticCurveTo(30,131,22,98);p.quadraticCurveTo(12,43,29,1)});
+  const lock=grad(29,-42,95,119,[[0,hairShadow],[.22,light],[.43,hair],[.65,hairShadow],[.84,hair],[1,light]]);
+  hzShape(c,lock,hairEdge,1,p=>{p.moveTo(39,-46);p.bezierCurveTo(59,-59,62,-21,65,14);p.quadraticCurveTo(71,63,106+d,99);p.quadraticCurveTo(76,100,58,55);p.quadraticCurveTo(43,12,39,-46)});
+  hzShape(c,light+'b0',null,0,p=>{p.moveTo(48,-39);p.quadraticCurveTo(56,-42,60,-3);p.quadraticCurveTo(65,39,79,63);p.quadraticCurveTo(59,38,55,8);p.quadraticCurveTo(53,-19,48,-39)});
+  hzShape(c,lock,hairEdge,1,p=>{p.moveTo(29,1);p.quadraticCurveTo(47,38,43,73);p.quadraticCurveTo(44,112,68,143);p.quadraticCurveTo(30,131,22,98);p.quadraticCurveTo(12,43,29,1)});
+  for(let n=0;n<4;n++){
+   const d0=n*3.1;
+   curve(n%2?light+'a0':hairEdge+'88',n%2?.75:.55,p=>{p.moveTo(43+d0,-39);p.bezierCurveTo(55+d0*.5,-6,51+d0,53,87+d0*.7+d,89-d0*.15)});
+  }
+  curve(light+'90',1.1,p=>{p.moveTo(28,20);p.bezierCurveTo(30,65,36,110,58,136)});
   c.restore()
  }
  c.restore();
@@ -6124,17 +6136,22 @@ function hzPortrait(c,x,t,H=248){
   ['#ce943d','#88541f','#ffe4a1'],['#e54b32','#942727','#ff9870'],['#fff0db','#c3ad8d','#fffbed'],['#8970b3','#514167','#e0c7f4']
  ][v];
  // Skin and arms form the continuous silhouette beneath the halter dress.
- hzShape(c,skin,faceEdge,1.35,p=>{p.moveTo(-15,31);p.quadraticCurveTo(-25,39,-38,43);p.quadraticCurveTo(-54,45,-57,63);p.quadraticCurveTo(-60,74,-49,91);p.lineTo(-32,104);p.lineTo(-31,130);p.lineTo(31,130);p.lineTo(32,104);p.lineTo(49,91);p.quadraticCurveTo(60,74,57,63);p.quadraticCurveTo(54,45,38,43);p.quadraticCurveTo(25,39,15,31)});
+ hzShape(c,complexion,faceEdge,1.15,p=>{p.moveTo(-15,31);p.quadraticCurveTo(-25,39,-38,43);p.quadraticCurveTo(-54,45,-57,63);p.quadraticCurveTo(-60,74,-49,91);p.lineTo(-32,104);p.lineTo(-31,130);p.lineTo(31,130);p.lineTo(32,104);p.lineTo(49,91);p.quadraticCurveTo(60,74,57,63);p.quadraticCurveTo(54,45,38,43);p.quadraticCurveTo(25,39,15,31)});
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
   const reach=side===-1?91:77;
-  hzShape(c,skin,faceEdge,1.35,p=>{p.moveTo(39,45);p.quadraticCurveTo(52,45,58,62);p.lineTo(64,81);p.quadraticCurveTo(72,93,reach,101);p.lineTo(reach-4,111);p.quadraticCurveTo(67,108,53,93);p.quadraticCurveTo(42,76,40,64)});
-  hzShape(c,skinShade+'a0',null,0,p=>{p.moveTo(51,59);p.quadraticCurveTo(58,69,62,84);p.quadraticCurveTo(73,100,reach-3,106);p.lineTo(reach-5,110);p.quadraticCurveTo(64,105,54,91);p.quadraticCurveTo(46,77,45,67)});
+  hzShape(c,complexion,faceEdge,1.15,p=>{p.moveTo(39,45);p.quadraticCurveTo(52,45,58,62);p.lineTo(64,81);p.quadraticCurveTo(72,93,reach,101);p.lineTo(reach-4,111);p.quadraticCurveTo(67,108,53,93);p.quadraticCurveTo(42,76,40,64)});
+  hzShape(c,skinShade+'66',null,0,p=>{p.moveTo(51,59);p.quadraticCurveTo(58,69,62,84);p.quadraticCurveTo(73,100,reach-3,106);p.lineTo(reach-5,110);p.quadraticCurveTo(64,105,54,91);p.quadraticCurveTo(46,77,45,67)});
   if(side===1){hzShape(c,skin,faceEdge,1,p=>{p.moveTo(73,100);p.quadraticCurveTo(82,100,87,105);p.lineTo(92,111);p.quadraticCurveTo(90,114,85,111);p.lineTo(78,107);p.quadraticCurveTo(82,115,78,116);p.lineTo(73,111);p.quadraticCurveTo(70,105,73,100)})}
   c.restore()
  }
  // Couture halter gown: exposed collarbones, curved neckline, a defined waist and a small asymmetrical cutout.
- const satin=c.createLinearGradient(-43,54,43,135);satin.addColorStop(0,silkShade);satin.addColorStop(.24,silk);satin.addColorStop(.68,silk);satin.addColorStop(1,silkShade);
+ const satin=grad(-45,68,45,113,[[0,silkShade],[.18,silk],[.34,silkLight],[.49,silk],[.68,silk],[.88,silkShade],[1,silk]]);
+ for(const side of [-1,1]){c.save();c.scale(side,1);
+  curve(skinShade+'94',.8,p=>{p.moveTo(7,49);p.quadraticCurveTo(19,50,29,48)});
+  curve(skinLight+'b0',.7,p=>{p.moveTo(36,49);p.quadraticCurveTo(45,50,50,57)});
+  c.restore()
+ }
  // Thin fabric straps link the sweetheart bodice to the neck bow.
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
@@ -6147,11 +6164,14 @@ function hzPortrait(c,x,t,H=248){
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
   hzShape(c,silkShade+'8c',null,0,p=>{p.moveTo(34,75);p.quadraticCurveTo(38,91,27,108);p.quadraticCurveTo(20,125,39,145);p.lineTo(70,175);p.lineTo(48,175);p.quadraticCurveTo(21,139,19,124);p.quadraticCurveTo(18,110,25,97);p.quadraticCurveTo(32,83,34,75)});
-  hzShape(c,silkLight+'38',null,0,p=>{p.moveTo(26,76);p.quadraticCurveTo(35,82,29,95);p.quadraticCurveTo(19,108,16,120);p.quadraticCurveTo(18,98,26,76)});
+  const sheen=grad(8,73,31,106,[[0,silkLight+'00'],[.45,silkLight+'99'],[1,silkLight+'00']]);
+  hzShape(c,sheen,null,0,p=>{p.moveTo(20,73);p.bezierCurveTo(32,77,30,89,22,98);p.quadraticCurveTo(14,110,15,121);p.bezierCurveTo(10,102,15,92,20,73)});
+  curve(silkShade+'75',.8,p=>{p.moveTo(5,81);p.quadraticCurveTo(4,95,11,104)});
+  curve(silkLight+'70',.85,p=>{p.moveTo(31,79);p.quadraticCurveTo(35,91,25,102)});
   c.beginPath();c.moveTo(0,78);c.bezierCurveTo(8,64,25,64,34,72);c.strokeStyle=silkLight+'ab';c.lineWidth=1.45;c.stroke();
   // Light folds at the waist and on the floating skirt panels.
   const flutter=Math.sin(t*.9+side)*4;
-  hzShape(c,silk,null,0,p=>{p.moveTo(12,128);p.quadraticCurveTo(42,131,50+flutter,148);p.quadraticCurveTo(56+flutter,163,87+flutter,179);p.lineTo(53,179);p.quadraticCurveTo(34,144,12,137)});
+  hzShape(c,grad(10,128,67,178,[[0,silkShade],[.4,silkLight],[.6,silk],[1,silkShade]]),null,0,p=>{p.moveTo(12,128);p.quadraticCurveTo(42,131,50+flutter,148);p.quadraticCurveTo(56+flutter,163,87+flutter,179);p.lineTo(53,179);p.quadraticCurveTo(34,144,12,137)});
   c.beginPath();c.moveTo(26,138);c.quadraticCurveTo(33+flutter,151,54+flutter,170);c.strokeStyle=silkLight+'99';c.lineWidth=1.1;c.stroke();
   c.restore()
  }
@@ -6180,40 +6200,61 @@ function hzPortrait(c,x,t,H=248){
  for(let i=0;i<3;i++)line(c,1,-1+i*4,8,-1+i*4,skinShade,.65);
  c.restore();
  c.save();c.translate(0,33);c.scale(.87,.92);c.translate(0,-33);
- // Neck and face, deliberately retaining clean flat anime contours and geometric shading.
- hzShape(c,skinShade,faceEdge,1.15,p=>{p.moveTo(-14,20);p.lineTo(-16,43);p.quadraticCurveTo(0,54,16,43);p.lineTo(14,20)});
- for(const side of [-1,1]){c.save();c.scale(side,1);hzShape(c,skin,faceEdge,1.1,p=>{p.moveTo(30,-9);p.lineTo(41,-14);p.quadraticCurveTo(40,1,31,10)});c.restore()}
- hzShape(c,skin,faceEdge,1.35,p=>{p.moveTo(-36,-30);p.bezierCurveTo(-30,-53,30,-53,36,-30);p.lineTo(32,-1);p.quadraticCurveTo(25,27,0,39);p.quadraticCurveTo(-25,27,-32,-1);p.lineTo(-36,-30)});
- poly(c,[[20,-35],[34,-26],[32,-1],[24,22],[0,39],[16,17],[20,-4]],skinShade+'85');
- poly(c,[[-31,-18],[-28,3],[-18,20],[-23,8],[-26,-9]],skinLight+'85');
- // Eyes with golden iris, subtle highlights, and a natural brief blink.
+ // Refined portrait: soft cel-shading, delicate expression and curved hair ribbons.
+ hzShape(c,grad(-16,20,16,49,[[0,skinShade],[.52,skin],[1,skinShade]]),faceEdge,.85,p=>{p.moveTo(-13,21);p.quadraticCurveTo(-13,36,-16,43);p.quadraticCurveTo(0,54,16,43);p.quadraticCurveTo(13,36,13,21)});
+ hzShape(c,skinShade+'75',null,0,p=>{p.moveTo(-13,24);p.quadraticCurveTo(0,34,13,24);p.quadraticCurveTo(8,36,2,38);p.quadraticCurveTo(-10,35,-13,30)});
+ for(const side of [-1,1]){c.save();c.scale(side,1);
+  hzShape(c,skin,faceEdge,.8,p=>{p.moveTo(30,-8);p.quadraticCurveTo(35,-15,40,-11);p.quadraticCurveTo(42,-5,32,10)});
+  curve(skinShade,.8,p=>{p.moveTo(35,-7);p.quadraticCurveTo(38,-7,35,0)});
+  c.restore()
+ }
+ const face=grad(-30,-28,33,32,[[0,skinLight],[.43,skin],[.8,'#e8bc9a'],[1,'#cc9a7a']]);
+ hzShape(c,face,faceEdge,1.1,p=>{p.moveTo(-35,-29);p.bezierCurveTo(-31,-53,29,-53,35,-29);p.bezierCurveTo(36,-15,32,4,27,14);p.bezierCurveTo(22,25,9,36,2,38);p.quadraticCurveTo(0,39,-2,38);p.bezierCurveTo(-12,35,-24,25,-28,14);p.bezierCurveTo(-33,4,-36,-16,-35,-29)});
+ hzShape(c,skinShade+'58',null,0,p=>{p.moveTo(23,-33);p.quadraticCurveTo(35,-24,33,-8);p.bezierCurveTo(33,15,19,30,2,38);p.bezierCurveTo(21,19,28,4,23,-33)});
+ hzShape(c,skinLight+'90',null,0,p=>{p.moveTo(-31,-13);p.quadraticCurveTo(-29,8,-19,22);p.quadraticCurveTo(-25,6,-25,-10)});
  const bl=(t+1.7)%6.8<.14;
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
-  hzShape(c,'#987645',null,0,p=>{p.moveTo(6,-16);p.quadraticCurveTo(18,-22,29,-15);p.quadraticCurveTo(18,-17,6,-14)});
-  if(bl){line(c,8,-5,29,-7,ink,1.7)}
-  else{
-   hzShape(c,'#fff4d7','#5f482f',1.35,p=>{p.moveTo(6,-5);p.quadraticCurveTo(18,-15,30,-7);p.quadraticCurveTo(21,6,6,-5)});
-   ell(c,19,-5,5.05,5.65,0,'#d9a538','#8b652d',.85);ell(c,19,-5,1.85,4.25,0,'#5f421d');
-   ell(c,17.5,-7,1.55,1.55,0,'#fff8dd');dot(c,21,-2,1,'#ffdc71');
-   line(c,28,-7,32,-10,ink,1.45)
+  // Slim natural eyebrows and soft shadow under the fringe.
+  hzShape(c,'#8a6537',null,0,p=>{p.moveTo(6,-16);p.quadraticCurveTo(18,-21,29,-15);p.quadraticCurveTo(17,-17,6,-14)});
+  curve('#ae7c5e',.7,p=>{p.moveTo(7,-9);p.quadraticCurveTo(18,-18,29,-11)});
+  if(bl){
+   curve('#56382f',1.8,p=>{p.moveTo(7,-5);p.quadraticCurveTo(19,-1,30,-8)});
+   curve('#56382f',1,p=>{p.moveTo(28,-7);p.quadraticCurveTo(32,-8,33,-11)});
+  }else{
+   hzShape(c,'#fff5de',null,0,p=>{p.moveTo(6,-5);p.bezierCurveTo(14,-13,24,-13,30,-7);p.quadraticCurveTo(21,5,6,-5)});
+   const iris=grad(17,-10,20,1,[[0,'#9b6324'],[.36,'#d29a2b'],[.8,'#f5d76d'],[1,'#fff0a0']]);
+   ell(c,19,-5.4,5.1,5.55,0,iris,'#9a6426',.65);
+   ell(c,19,-5.4,1.65,4.1,0,'#654323');
+   ell(c,17.3,-7.6,1.5,1.35,0,'#fffdf0');dot(c,21,-2.6,.85,'#fff8c9');
+   curve('#845b41',.85,p=>{p.moveTo(6,-5);p.quadraticCurveTo(19,4,30,-7)});
+   curve('#52372e',1.7,p=>{p.moveTo(6,-5);p.bezierCurveTo(14,-12,23,-14,30,-7);p.quadraticCurveTo(32,-8,33,-11)});
+   curve('#56382f',.7,p=>{p.moveTo(29,-8);p.lineTo(32,-12)});
   }
+  const cheek=c.createRadialGradient(24,7,0,24,7,9);cheek.addColorStop(0,'#ce826140');cheek.addColorStop(1,'#ce826100');ell(c,24,7,9,5,0,cheek);
   c.restore()
  }
- line(c,0,3,-2,11,'#b38c64',1.1);line(c,-2,11,2,12,'#b38c64',.8);
- hzShape(c,'#996a53',null,0,p=>{p.moveTo(-6,22);p.quadraticCurveTo(0,19,6,22);p.quadraticCurveTo(0,21,-6,22)});
- // Jagged fringe and tapered forelocks, in the same illustrated style as Crimson Owl.
- hzShape(c,hair,ink,2,p=>{p.moveTo(-43,9);p.bezierCurveTo(-51,-22,-49,-49,-26,-58);p.quadraticCurveTo(1,-74,31,-55);p.bezierCurveTo(49,-45,53,-19,41,7);p.lineTo(33,-16);p.lineTo(32,-6);p.lineTo(16,-29);p.lineTo(8,-7);p.lineTo(-2,-30);p.lineTo(-14,-13);p.lineTo(-18,-29);p.lineTo(-31,-8);p.lineTo(-37,8)});
- poly(c,[[-39,-33],[-23,-52],[-1,-61],[-13,-37],[-26,-23],[-39,-9]],light);
- poly(c,[[1,-62],[26,-51],[34,-28],[18,-42],[8,-28]],'#f5d25c');
- poly(c,[[21,-53],[38,-39],[43,-20],[34,-32]],light+'bc');
+ curve('#b68565',.9,p=>{p.moveTo(0,0);p.quadraticCurveTo(0,6,-2,10);p.quadraticCurveTo(-1,12,3,11)});
+ curve(skinLight+'c0',.9,p=>{p.moveTo(2,5);p.lineTo(3,8)});
+ hzShape(c,'#b87a66',null,0,p=>{p.moveTo(-7,22);p.quadraticCurveTo(-2,20,0,21);p.quadraticCurveTo(3,20,7,22);p.quadraticCurveTo(0,23,-7,22)});
+ curve('#734936',.65,p=>{p.moveTo(-6,22);p.quadraticCurveTo(0,22.7,6,22)});
+ curve('#fff0d2a0',.85,p=>{p.moveTo(-3,25);p.quadraticCurveTo(0,26,3,25)});
+ // Layered, tapered fringe with natural arcs instead of straight angular edges.
+ const fringe=grad(-39,-58,36,1,[[0,hairShadow],[.2,hair],[.4,light],[.65,hair],[.85,'#c9973f'],[1,hair]]);
+ hzShape(c,fringe,ink,1.4,p=>{p.moveTo(-43,9);p.bezierCurveTo(-51,-21,-49,-49,-26,-58);p.quadraticCurveTo(1,-73,31,-55);p.bezierCurveTo(49,-45,53,-19,41,7);p.quadraticCurveTo(38,-4,33,-16);p.quadraticCurveTo(34,-12,32,-6);p.quadraticCurveTo(23,-17,16,-29);p.quadraticCurveTo(9,-14,8,-7);p.quadraticCurveTo(2,-16,-2,-30);p.quadraticCurveTo(-8,-20,-14,-13);p.quadraticCurveTo(-16,-23,-18,-29);p.quadraticCurveTo(-25,-16,-31,-8);p.quadraticCurveTo(-35,2,-37,8)});
+ hzShape(c,light+'b0',null,0,p=>{p.moveTo(-43,-31);p.bezierCurveTo(-34,-50,-17,-59,-2,-60);p.quadraticCurveTo(-18,-47,-25,-32);p.quadraticCurveTo(-34,-27,-43,-18)});
+ hzShape(c,light+'88',null,0,p=>{p.moveTo(2,-61);p.quadraticCurveTo(31,-55,41,-36);p.quadraticCurveTo(24,-43,12,-46);p.quadraticCurveTo(7,-54,2,-61)});
+ curve(hairEdge+'88',.7,p=>{p.moveTo(-2,-58);p.quadraticCurveTo(-16,-45,-19,-30)});
+ curve(hairEdge+'a0',.75,p=>{p.moveTo(6,-61);p.quadraticCurveTo(16,-46,16,-30)});
+ curve(light+'bb',.95,p=>{p.moveTo(-34,-41);p.quadraticCurveTo(-23,-52,-10,-57)});
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
-  hzShape(c,hair,hairEdge,1.15,p=>{p.moveTo(37,-29);p.quadraticCurveTo(45,-9,45,5);p.quadraticCurveTo(46,28,57+drift*side,44);p.quadraticCurveTo(42,42,35,25);p.lineTo(29,-9)});
+  hzShape(c,fringe,hairEdge,.95,p=>{p.moveTo(37,-29);p.quadraticCurveTo(45,-9,45,5);p.quadraticCurveTo(46,28,57+drift*side,44);p.quadraticCurveTo(42,42,35,25);p.quadraticCurveTo(31,11,29,-9)});
+  curve(light+'99',1,p=>{p.moveTo(39,-23);p.quadraticCurveTo(41,18,49+drift*side,33)});
   c.restore()
  }
  // A small crescent forelock and crown, not a pasted photograph.
- hzShape(c,hair,ink,1.1,p=>{p.moveTo(-5,-60);p.quadraticCurveTo(8,-72,13,-60);p.quadraticCurveTo(16,-49,25,-54);p.quadraticCurveTo(16,-41,4,-49);p.quadraticCurveTo(-6,-51,-5,-60)});
+ hzShape(c,fringe,hairEdge,1.05,p=>{p.moveTo(-5,-60);p.quadraticCurveTo(8,-72,13,-60);p.quadraticCurveTo(16,-49,25,-54);p.quadraticCurveTo(16,-41,4,-49);p.quadraticCurveTo(-6,-51,-5,-60)});
  hzCrown(c,1,-66,.73,'#d8a637','#fff0a8','#855b25');
  c.restore();
  // Ribbon with two shaded loops; red for scarlet and ivory for the remaining styles.
@@ -6222,7 +6263,8 @@ function hzPortrait(c,x,t,H=248){
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
   hzShape(c,bow,ink,1.05,p=>{p.moveTo(0,45);p.quadraticCurveTo(16,31,25,37);p.quadraticCurveTo(27,49,17,58);p.lineTo(0,49)});
-  poly(c,[[4,46],[23,39],[16,52]],bowShade);
+  hzShape(c,bowShade,null,0,p=>{p.moveTo(4,46);p.quadraticCurveTo(13,41,23,39);p.quadraticCurveTo(19,46,16,52);p.quadraticCurveTo(9,50,4,46)});
+  curve('#fff4ce66',.9,p=>{p.moveTo(6,43);p.quadraticCurveTo(15,35,21,38)});
   poly(c,[[3,48],[20,58],[13,75],[2,59]],bow,ink,.8);
   c.restore()
  }
