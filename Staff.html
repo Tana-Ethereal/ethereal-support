@@ -6431,7 +6431,6 @@ for(const id of ['display-name','role']){const el=document.getElementById(id);if
 refreshAnime=()=>{last=performance.now();sync()};
 // Actual profile cards (including authorized staff directory views) reuse the same art.
 const profileViews=new Map();
-if(hizukiArt)hizukiArt.addEventListener("load",()=>{if(r.isConnected){render();for(const view of profileViews.values())paintExternal(view)}});
 window.eaAnimePalette=id=>byId(id)?.h?.[3]||null;
 window.eaAnimeCollection=id=>byId(id)?.h?.[0]||null;
 function artCanvas(w,h,cls){const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.className=cls;cv.setAttribute('aria-hidden','true');return cv}
@@ -6467,11 +6466,11 @@ window.eaAnimeDecorateProfile=(root,bannerNode,avatarNode,nameNode,row,items)=>{
 };
 function tick(n){
  if(!r.isConnected)return;
+ requestAnimationFrame(tick);
  const dt=Math.min(.05,(n-last)/1000);last=n;
  const studio=!studioReducedMotion.matches&&!document.hidden&&host.getClientRects().length;
  const active=[];for(const [root,view] of profileViews){if(!root.isConnected)profileViews.delete(root);else if(!document.hidden&&eaPCLiveEnabled&&!root.hasAttribute('data-profile-paused')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&root.getClientRects().length)active.push(view)}
  if(studio||active.length){t+=Math.max(dt,0);if(n-lastDraw>39){if(studio)render();for(const view of active.slice(0,4))paintExternal(view);lastDraw=n}}
- requestAnimationFrame(tick)
 }requestAnimationFrame(tick)
 })();
 
