@@ -2497,7 +2497,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
  <div class="lp-actions"><button type="button" data-equipped>Show equipped</button><button type="button" data-unequip hidden>Unequip category</button></div>
  <p class="lp-status" data-status role="status" aria-live="polite"></p>
 </div>
-<div class="lp-filters"><div><label for="lp-anime">Anime / Collection</label><select id="lp-anime"><option value="0">Tokyo Ghoul</option><option value="1">Fire Force</option><option value="2">Solo Leveling</option><option value="3">Akame ga Kill!</option><option value="4">Demon Slayer</option><option value="5">Sword Art Online</option><option value="6">Gachiakuta</option><option value="7">Overlord</option><option value="8">BLUE LOCK</option><option value="9">Tower of God</option><option value="10">Clevatess</option><option value="11">I've Been Killing Slimes</option><option value="12">Maria Vampira</option><option value="13">DAN DA DAN · NEW</option><option value="14">Hell&#x27;s Paradise · NEW</option><option value="15">WIND BREAKER · NEW</option><option value="16">Dead Mount Death Play · NEW</option><option value="17">I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability · NEW</option><option value="18">Tokyo Revengers · NEW</option><option value="19">Re:Monster · NEW</option><option value="20">Sasaki and Peeps · NEW</option><option value="21">The Promised Neverland · NEW</option><option value="22">The Unwanted Undead Adventurer · NEW</option><option value="23">Skeleton Knight in Another World · NEW</option><option value="24">Watari-kun&#x27;s ****** Is about to Collapse · NEW</option></select></div><div><label for="lp-character">Character</label><select id="lp-character"><option value="0">Eto Yoshimura</option></select></div></div>
+<div class="lp-filters"><div><label for="lp-anime">Anime / Collection</label><select id="lp-anime"><option value="0">Tokyo Ghoul</option><option value="1">Fire Force</option><option value="2">Solo Leveling</option><option value="3">Akame ga Kill!</option><option value="4">Demon Slayer</option><option value="5">Sword Art Online</option><option value="6">Gachiakuta</option><option value="7">Overlord</option><option value="8">BLUE LOCK</option><option value="9">Tower of God</option><option value="10">Clevatess</option><option value="11">I've Been Killing Slimes</option><option value="12">Maria Vampira</option><option value="13">DAN DA DAN · NEW</option><option value="14">Hell&#x27;s Paradise · NEW</option><option value="15">WIND BREAKER · NEW</option><option value="16">Dead Mount Death Play · NEW</option><option value="17">I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability · NEW</option><option value="18">Tokyo Revengers · NEW</option><option value="19">Re:Monster · NEW</option><option value="20">Sasaki and Peeps · NEW</option><option value="21">The Promised Neverland · NEW</option><option value="22">The Unwanted Undead Adventurer · NEW</option><option value="23">Skeleton Knight in Another World · NEW</option><option value="24">Watari-kun&#x27;s ****** Is about to Collapse · NEW</option><option value="25">Kill la Kill · NEW</option><option value="26">Platinum End · NEW</option><option value="27">Wandering Witch: The Journey of Elaina · NEW</option><option value="28">Fate/Grand Order · NEW</option><option value="29">Gods&#x27; Games We Play · NEW</option><option value="30">Metallic Rouge · NEW</option><option value="31">Takt op.Destiny · NEW</option><option value="32">Studio Apartment, Good Lighting, Angel Included · NEW</option><option value="33">Black Rock Shooter · NEW</option><option value="34">Train to the End of the World · NEW</option><option value="35">Fate/Grand Carnival · NEW</option><option value="36">GREAT PRETENDER razbliuto · NEW</option></select></div><div><label for="lp-character">Character</label><select id="lp-character"><option value="0">Eto Yoshimura</option></select></div></div>
 <div class="lp-row"><h2 data-char>Eto Yoshimura</h2><span style="color:#acbfd2;font-size:12px">16 cosmetics</span></div>
 <div class="lp-tabs" role="group" aria-label="Cosmetic categories"><button type="button" class="cursor-interaction" data-tab="0" aria-pressed="true">Frames</button><button type="button" class="cursor-interaction" data-tab="1" aria-pressed="false">Banners</button><button type="button" class="cursor-interaction" data-tab="2" aria-pressed="false">Nameplates</button><button type="button" class="cursor-interaction" data-tab="3" aria-pressed="false">Effects</button></div>
 <div class="lp-grid">
@@ -5181,19 +5181,19 @@ function eaPCFiltered(){
  const order={free:0,paid:1,exclusive:2};
  return (eaPCState?.catalog||[]).filter(c=>!eaPCAnimeParts(c.id)&&c.slot===eaPCSlot&&(!query||(c.title+' '+(c.collection||'')).toLowerCase().includes(query))&&(!eaPCCollection||c.collection===eaPCCollection)&&(filter==='all'||(filter==='favorites'?eaPCFavorites.has(c.id):filter==='owned'?c.owned:c.availability===filter))&&(!price||c.price_coins===price)).sort((a,b)=>order[a.availability]-order[b.availability]||(a.price_coins||0)-(b.price_coins||0)||a.title.localeCompare(b.title));
 }
-// V17: only allow the 2,032 exact Anime Studio IDs inserted by the verified SQL.
+// V17: only allow the 3,184 exact Anime Studio IDs inserted by the verified SQL.
 function eaPCAnimeParts(id,slot){
  if(typeof id!=='string')return null;
- const m=/^anime_v17_(0|[1-9]|1[0-9]|2[0-4])-([0-6])-([0-3])-([0-3])$/.exec(id);
+ const m=/^anime_v17_(0|[1-9]|[12][0-9]|3[0-6])-([0-9])-([0-3])-([0-3])$/.exec(id);
  if(!m)return null;
- const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1,5,5,5,5,5,5,5,5,5,5,5,5],slots=['frame','banner','nameplate','effect'];
+ const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,10,7],slots=['frame','banner','nameplate','effect'];
  return p[1]<sizes[p[0]]&&(!slot||slots[p[2]]===slot)?p:null;
 }
 const eaPCMaria=id=>typeof id==='string'&&/^anime_v17_12-0-[0-3]-[0-3]$/.test(id);
 const eaPCNormalRole=()=>['helper','moderator'].includes(member?.role);
-const eaPCAnimeAllowed=k=>Number.isInteger(k)&&k>=0&&k<=24&&(member?.role==='owner'||(eaPCNormalRole()&&k!==12));
+const eaPCAnimeAllowed=k=>Number.isInteger(k)&&k>=0&&k<=36&&(member?.role==='owner'||(eaPCNormalRole()&&k!==12));
 const eaPCMayChoose=id=>{const parts=eaPCAnimeParts(id);return parts?eaPCAnimeAllowed(parts[0]):!(typeof id==='string'&&id.startsWith('anime_v17_'));};
-const eaPCAnimeCount=()=>member?.role==='owner'?2032:eaPCNormalRole()?2016:0;
+const eaPCAnimeCount=()=>member?.role==='owner'?3184:eaPCNormalRole()?3168:0;
 const eaPCValid=(id,slot)=>typeof id==='string'&&((Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot)||!!eaPCAnimeParts(id,slot));
 function eaPCItems(value){
  const out={};
@@ -5554,7 +5554,19 @@ const themes=[
 ["Lantern Beyond","#2d3028","#5d674c","#f3b96b","#fff0c7","leaf",["Lantern Beyond Halo","Lantern Beyond Portrait","Lantern Beyond Signature","Lantern Beyond Aura"]],
 ["Forgotten Labyrinth","#212b28","#48554a","#c6d7c5","#ece7ce","skull",["Forgotten Labyrinth Halo","Forgotten Labyrinth Portrait","Forgotten Labyrinth Signature","Forgotten Labyrinth Aura"]],
 ["Silverbound Realm","#1e2c38","#445d72","#93d5ef","#ffefd5","skull",["Silverbound Realm Halo","Silverbound Realm Portrait","Silverbound Realm Signature","Silverbound Realm Aura"]],
-["Summer Memories","#312536","#69465e","#a9b4dd","#f8e2da","clock",["Summer Memories Halo","Summer Memories Portrait","Summer Memories Signature","Summer Memories Aura"]]
+["Summer Memories","#312536","#69465e","#a9b4dd","#f8e2da","clock",["Summer Memories Halo","Summer Memories Portrait","Summer Memories Signature","Summer Memories Aura"]],
+["Scarlet Rebellion","#231523","#663348","#df435d","#fbd0bd","blade",["Scarlet Rebellion Halo","Scarlet Rebellion Portrait","Scarlet Rebellion Signature","Scarlet Rebellion Aura"]],
+["Celestial Covenant","#1d2940","#656b97","#a8d5ff","#f1f4ff","feather",["Celestial Covenant Halo","Celestial Covenant Portrait","Celestial Covenant Signature","Celestial Covenant Aura"]],
+["Wandering Skies","#222b50","#575080","#b4a6f0","#fff2dd","star",["Wandering Skies Halo","Wandering Skies Portrait","Wandering Skies Signature","Wandering Skies Aura"]],
+["Astral Chaldea","#192339","#514b6a","#86baff","#f7e9c8","star",["Astral Chaldea Halo","Astral Chaldea Portrait","Astral Chaldea Signature","Astral Chaldea Aura"]],
+["Divine Gambit","#202538","#3d5973","#f0b575","#fae8c7","dice",["Divine Gambit Halo","Divine Gambit Portrait","Divine Gambit Signature","Divine Gambit Aura"]],
+["Chrome Requiem","#091d29","#334753","#f06576","#ffc9c3","circuit",["Chrome Requiem Halo","Chrome Requiem Portrait","Chrome Requiem Signature","Chrome Requiem Aura"]],
+["Silent Symphony","#251b37","#563e62","#e47783","#f8ddd4","music",["Silent Symphony Halo","Silent Symphony Portrait","Silent Symphony Signature","Silent Symphony Aura"]],
+["Sunlit Sanctuary","#55475e","#b18e91","#efc581","#fff7dc","sunburst",["Sunlit Sanctuary Halo","Sunlit Sanctuary Portrait","Sunlit Sanctuary Signature","Sunlit Sanctuary Aura"]],
+["Obsidian Rift","#101a2a","#324368","#4bc8ff","#d7f5ff","flame",["Obsidian Rift Halo","Obsidian Rift Portrait","Obsidian Rift Signature","Obsidian Rift Aura"]],
+["Beyond the Last Station","#244650","#648578","#b3d498","#fff0c9","rail",["Beyond the Last Station Halo","Beyond the Last Station Portrait","Beyond the Last Station Signature","Beyond the Last Station Aura"]],
+["Royal Carnival","#39284e","#935570","#f5b77c","#fff4c7","confetti",["Royal Carnival Halo","Royal Carnival Portrait","Royal Carnival Signature","Royal Carnival Aura"]],
+["Velvet Caper","#18323c","#6b4d78","#e4a0cf","#ffe2b5","cards",["Velvet Caper Halo","Velvet Caper Portrait","Velvet Caper Signature","Velvet Caper Aura"]]
 ];
 function dot(c,x,y,s,col){c.beginPath();c.arc(x,y,s,0,T);c.fillStyle=col;c.fill()}
 function ell(c,x,y,rx,ry,a,col,stroke,w=1){c.beginPath();c.ellipse(x,y,Math.max(.02,rx),Math.max(.02,ry),a,0,T);if(col){c.fillStyle=col;c.fill()}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}}
@@ -5569,6 +5581,29 @@ function symbol(c,h,x,y,s,a=0,time=0){
 const A=h[3],B=h[4],D=h[1];c.save();c.translate(x,y);c.rotate(a);c.scale(s/40,s/40);
 switch(h[5]){
 
+
+case 'circuit':{
+  const pts=Array.from({length:6},(_,i)=>[Math.cos(i*T/6)*24,Math.sin(i*T/6)*24]);
+  poly(c,pts,D,B,2);poly(c,pts.map(([x,y])=>[x*.67,y*.67]),A,B,1);
+  for(let i=0;i<6;i++){let a=i*T/6,xx=Math.cos(a),yy=Math.sin(a);line(c,xx*25,yy*25,xx*34,yy*34,B,2);dot(c,xx*34,yy*34,2.5,A)}diamond(c,0,0,10,B);break;}
+case 'feather':
+  c.beginPath();c.moveTo(-24,30);c.quadraticCurveTo(-38,-4,28,-34);c.quadraticCurveTo(32,15,-24,30);c.fillStyle=A;c.fill();line(c,-29,35,24,-27,B,2);for(let i=0;i<5;i++)line(c,-20+i*9,22-i*9,-21+i*7,-1-i*7,B,1);break;
+case 'music':
+  ell(c,-19,18,13,9,-.35,A,B,1);line(c,-7,15,-7,-27,B,4);ell(c,16,11,13,9,-.35,A,B,1);line(c,28,9,28,-34,B,4);poly(c,[[-9,-28],[29,-35],[29,-24],[-9,-17]],A,B,1);break;
+case 'dice':
+  poly(c,[[0,-32],[28,-16],[28,18],[0,34],[-28,18],[-28,-16]],D,A,2);
+  poly(c,[[0,-32],[28,-16],[0,0],[-28,-16]],A,B,1);line(c,0,0,0,34,B,2);for(let q of [[-13,8],[15,10],[0,-16],[-18,21],[18,22]])dot(c,q[0],q[1],3,B);break;
+case 'rail':
+  for(let i=0;i<5;i++)line(c,-29,-25+i*13,29,-25+i*13,B,4);
+  line(c,-15,-32,-15,32,A,5);line(c,15,-32,15,32,A,5);break;
+case 'confetti':
+  for(let i=0;i<8;i++){let a=i*T/8+time*.1;star(c,Math.cos(a)*24,Math.sin(a)*24,5,i%2?A:B)}
+  poly(c,[[-18,25],[0,-9],[18,25]],A,B,1);diamond(c,0,-18,8,B);break;
+case 'cards':
+  poly(c,[[-29,-21],[9,-30],[21,22],[-17,31]],D,A,2);poly(c,[[-6,-28],[30,-17],[14,32],[-21,21]],A,B,2);diamond(c,4,2,12,D);break;
+case 'sunburst':
+  for(let i=0;i<12;i++){let a=i*T/12;line(c,Math.cos(a)*23,Math.sin(a)*23,Math.cos(a)*33,Math.sin(a)*33,A,3)}
+  dot(c,0,0,19,B);dot(c,0,0,12,A);break;
 case 'spirit':
  {c.beginPath();c.moveTo(-30,22);c.bezierCurveTo(-38,-5,-22,-33,0,-34);c.bezierCurveTo(30,-35,42,1,20,27);c.quadraticCurveTo(7,37,2,12);c.quadraticCurveTo(-12,35,-30,22);c.fillStyle=A;c.fill();ell(c,-10,-5,4,7,0,D);ell(c,12,-5,4,7,0,D);star(c,0,15,6,B);break;}
 case 'ufo':
@@ -5690,7 +5725,19 @@ const roster=[
 [["Emma","leaf","#f3b96b","#fff0c7","Sunlit Hope"],["Norman","key","#b2d5f1","#fff6df","White Promise"],["Ray","tome","#9daca3","#efecd1","Midnight Plan"],["Isabella","lantern","#c197c4","#f8d9c2","Quiet Lullaby"],["Don","shield","#e2a66e","#fff0d6","Brave Dawn"]],
 [["Rentt Faina","skull","#c6d7c5","#ece7ce","Ashen Undead"],["Lorraine Vivie","tome","#d4a5db","#f6dfeb","Alchemist Moon"],["Sheila Ibarss","key","#92d6ba","#fff1cc","Guild Star"],["Rina Rupaage","blade","#e9b77c","#ffe8c8","Silver Adventurer"],["Alize","star","#a5bcef","#f3e4f4","First Quest"]],
 [["Arc","skull","#93d5ef","#ffefd5","Celestial Knight"],["Ariane Glenys Lalatoya","blade","#b2e0c5","#f6e3fa","Moon Elf"],["Chiyome","cat","#8cd4d8","#f3e3e6","Shadow Paws"],["Ponta","leaf","#cce286","#fff4cf","Forest Familiar"],["Danka","shield","#cfbb88","#f5efdb","Ironwood Guard"]],
-[["Naoto Watari","clock","#a9b4dd","#f8e2da","Passing Summer"],["Satsuki Tachibana","flower","#ed9c9e","#ffdfc9","Crimson Summer"],["Yukari Ishihara","heart","#b8adee","#fff0f4","Soft Confession"],["Suzushiro Watari","ribbon","#e8b0ba","#fff3d2","Little Promise"],["Shigenobu Tokui","star","#c2d9a4","#f9eed5","Evening Friend"]]
+[["Naoto Watari","clock","#a9b4dd","#f8e2da","Passing Summer"],["Satsuki Tachibana","flower","#ed9c9e","#ffdfc9","Crimson Summer"],["Yukari Ishihara","heart","#b8adee","#fff0f4","Soft Confession"],["Suzushiro Watari","ribbon","#e8b0ba","#fff3d2","Little Promise"],["Shigenobu Tokui","star","#c2d9a4","#f9eed5","Evening Friend"]],
+[["Ryuko Matoi","blade","#df435d","#fbd0bd","Crimson Resolve"],["Satsuki Kiryuin","shield","#7c9cde","#f0f4ff","Sovereign Edge"],["Mako Mankanshoku","star","#f4bd65","#fff3c2","Boundless Cheer"],["Nonon Jakuzure","music","#eb8dc2","#ffedf2","Pink Cadence"],["Nui Harime","ribbon","#e6a5cf","#fff1cf","Velvet Thread"]],
+[["Mirai Kakehashi","feather","#a8d5ff","#f1f4ff","Wings of Hope"],["Nasse","feather","#d9c5ff","#fff4e6","Pure Radiance"],["Saki Hanakago","heart","#e7a3bd","#ffedf3","Gentle Flight"],["Revel","star","#d4bdff","#f8eeff","Heavenly Whisper"],["Kanade Uryu","crown","#c8c5e9","#ffefd6","Ivory Ambition"]],
+[["Elaina","star","#b4a6f0","#fff2dd","Ashen Wanderer"],["Fran","moon","#9c9bdd","#ffe9cb","Stardust Mentor"],["Saya","tome","#db9ac5","#fce9ff","Moonlit Apprentice"],["Sheila","wind","#e3c477","#e7f7ff","Silver Voyager"],["Mina","ribbon","#bda1e0","#fff0e8","Quiet Starlight"]],
+[["Ritsuka Fujimaru","star","#86baff","#f7e9c8","Humanity's Horizon"],["Mash Kyrielight","shield","#b59af3","#f3efff","Violet Aegis"],["Gilgamesh","crown","#efbd5f","#fff0bb","Golden Sovereign"],["Merlin","flower","#d9adea","#f8f0ff","Dreaming Garden"],["Ishtar","star","#eebf72","#fff1c7","Venus Ascendant"],["Enkidu / Kingu","vine","#b3deb2","#fff5dc","Emerald Oath"],["Ushiwakamaru","blade","#92aade","#ffefd5","Swift Moon"],["Ana","moon","#d799d9","#ffe5f2","Amethyst Veil"],["Leonardo da Vinci","rune","#d9af83","#f9e5c5","Ingenious Dawn"],["Quetzalcoatl","sunburst","#f5ba70","#fff3b4","Solar Victory"]],
+[["Fay Theo Philus","dice","#f0b575","#fae8c7","Strategic Spark"],["Leoleshea","flame","#ef976d","#ffe6bb","Dragon's Gambit"],["Pearl Diamond","crystal","#b2dff8","#fff2de","Pearl Tactics"],["Nel Reckless","bolt","#db9fda","#ffe8cf","Wild Strategy"],["Darks","dice","#9da4d8","#e5efff","Midnight Move"]],
+[["Rouge Redstar","circuit","#f06576","#ffc9c3","Crimson Alloy"],["Naomi Orthmann","circuit","#e9c26a","#fff0c4","Golden Signal"],["Gene Junghardt","circuit","#87cdec","#e0f7ff","Silver Protocol"],["Ash Stahl","circuit","#a2c7c9","#f2e8d7","Steel Detective"],["Cyan Bluestar","circuit","#65e0df","#d7ffff","Cyan Overdrive"]],
+[["Takt Asahina","music","#e47783","#f8ddd4","Crimson Baton"],["Destiny","music","#ee6578","#ffe2c2","Scarlet Sonata"],["Anna Schneider","music","#f3b36f","#fff0c7","Amber Harmony"],["Titan","music","#f2b86d","#fff4c9","Golden Allegro"],["Lenny","music","#a5d1e5","#fff0d6","Steady Tempo"]],
+[["Shintaro Tokumitsu","sunburst","#efc581","#fff7dc","Morning Light"],["Towa","feather","#f6d58c","#fffcdf","Heavenly Morning"],["Tsumugi Tsutsumi","flower","#ecb49f","#fff1d9","Garden Warmth"],["Noel Izumi","ice","#a4e0ec","#f0fcff","Winter Sun"],["Lilishka","moon","#c4a5e4","#ffe8f2","Twilight Guest"]],
+[["Black Rock Shooter","flame","#4bc8ff","#d7f5ff","Azure Rift"],["Dead Master","skull","#93da83","#e4ffcc","Emerald Void"],["Strength","bolt","#efa96b","#ffedc7","Ashen Impact"],["Black Gold Saw","blade","#e2657e","#ffdcda","Crimson Obsidian"],["Chariot","wheel","#e9d18b","#fff3cc","Ivory Eclipse"]],
+[["Shizuru Chikura","rail","#b3d498","#fff0c9","Greenline Journey"],["Nadeshiko Hoshi","star","#f0bece","#fff1e2","Starry Route"],["Reimi Kuga","rail","#f3b87d","#fff0c1","Sunset Express"],["Akira Shinonome","tome","#92bee3","#e8f5ff","Quiet Compass"],["Yoka Nakatomi","moon","#e0b2e8","#fff0f4","Faraway Signal"]],
+[["Ritsuka Fujimaru","confetti","#f5b77c","#fff4c7","Carnival Master"],["Mash Kyrielight","confetti","#cbb1ff","#ffe7f8","Festival Aegis"],["Leonardo da Vinci","confetti","#e7ab85","#fff0cf","Colorful Invention"],["Nero Claudius","sunburst","#ff9b76","#fff0c5","Scarlet Spotlight"],["Artoria Pendragon","crown","#9dc5ff","#fff3c4","Festival Crown"],["Cú Chulainn","blade","#8eabff","#f0ddfc","Carnival Lancer"],["Jeanne d'Arc","feather","#d0b8f4","#fff3cf","Festival Saint"],["Jeanne d'Arc Alter","flame","#e7a2ca","#ffe5ca","Midnight Festival"],["Gilgamesh","crown","#f0c45d","#fff0b2","Golden Jubilee"],["Queen Medb","heart","#fb9bcf","#fff0e8","Royal Confetti"]],
+[["Dorothy","cards","#e4a0cf","#ffe2b5","Velvet Mirage"],["Jei","cards","#8bd2b0","#fff0d2","Jade Deception"],["Ai","cards","#f1ba83","#ffe9c8","Silk Escape"],["Lin","cards","#a4b8ec","#f5ecda","Indigo Gambit"],["Wan","cards","#d5bb80","#fff0ce","Golden Mirage"],["Sai","cards","#e999ba","#ffead6","Scarlet Cipher"],["Bin","cards","#8bc9cf","#e6fff4","Quiet Ace"]]
 ];
 const owlTheme=["Crimson Owl","#111e1b","#180b15","#ed4b68","#a0b99b"];
 const oval=ell;
@@ -5729,10 +5776,92 @@ const portraitSpecs=[
 [["#df8c4d","spike","#efcdb0","#86a65d","#e7e2d8","collar"],["#e6e4df","short","#eedbd1","#8aafd6","#dbdce5","collar"],["#2e2d36","shag","#e1c4b4","#77776b","#b9bcc8","collar"],["#413038","bun","#e6c2b5","#956b8c","#3e364b","collar"],["#3a302e","short","#b98a6d","#765c4a","#e0ddce","collar"]],
 [["#c9c7c0","skull","#d9d6cb","#a8bdc4","#474e49","collar"],["#a37f93","long","#ebcfc1","#ad81b6","#5e4a66","glasses"],["#b79773","bob","#edd0b5","#948c5f","#526d65","ribbon"],["#c99669","pony","#e9c4ad","#ae8d58","#6e514c","ribbon"],["#b4aebf","bob","#e4c7b9","#788fc4","#6b7084","collar"]],
 [["#d6dbe4","armor","#e2e2da","#76d8fa","#91a7bf","armor"],["#d5d2e1","long","#b89180","#d8b972","#597276","elf"],["#31333e","bob","#f0d5c0","#85b6ba","#394453","cat"],["#bada9d","fox","#dec7a7","#4b5a3a","#b9c68a","none"],["#c7b8a7","short","#bba18f","#9c8c65","#5c6a59","elf"]],
-[["#46333a","shag","#e6c5b5","#8a6b6d","#4f5265","collar"],["#ae6755","long","#efd1b9","#ac615f","#6b4555","ribbon"],["#a4a6c4","long","#efd2c8","#9393c3","#63618a","ribbon"],["#5e3e38","bob","#f0ccb7","#9f7865","#856b86","ribbon"],["#795940","short","#e2be9f","#92795b","#4a666b","collar"]]
+[["#46333a","shag","#e6c5b5","#8a6b6d","#4f5265","collar"],["#ae6755","long","#efd1b9","#ac615f","#6b4555","ribbon"],["#a4a6c4","long","#efd2c8","#9393c3","#63618a","ribbon"],["#5e3e38","bob","#f0ccb7","#9f7865","#856b86","ribbon"],["#795940","short","#e2be9f","#92795b","#4a666b","collar"]],
+[["#25283a","shag","#ecc9ba","#5e8cca","#33384e","flametips"],["#262d44","long","#f0d4c7","#83a4d1","#d3d9e4","collar"],["#97624c","bob","#efc9b2","#986749","#e5e0d5","ribbon"],["#e7a9c9","bob","#f5ddd1","#ba7a9b","#62496c","ribbon"],["#e3c575","twin","#f6dfca","#9b91d8","#d585b6","eyepatch"]],
+[["#332d37","shag","#e9c8b9","#906e6a","#4e5b76","collar"],["#f0e7db","bob","#f4dcd1","#9dcee2","#d7d9eb","ribbon"],["#5d4343","long","#eed1c2","#9a6c72","#63718b","ribbon"],["#c9c3df","short","#efdbcf","#817dbd","#a6a4c8","collar"],["#b4b6bc","shag","#ead6ca","#a3b1cf","#3f445c","collar"]],
+[["#bfc3e1","long","#f0d8cb","#927ecb","#3e365b","witch"],["#433c62","long","#ecccbb","#7f79c0","#514878","witch"],["#383241","bob","#efcfc2","#b07b9a","#624969","witch"],["#d3b36f","long","#e8c3ae","#86a7c5","#4a576c","witch"],["#382f46","bob","#f0d4c4","#8e87c3","#675474","witch"]],
+[["#353748","shag","#edcbb9","#779ac7","#d0d2dc","collar"],["#c59bc5","bob","#f0d5c8","#9c82cf","#4a3a68","glasses"],["#dfb346","spike","#e9c392","#d86c62","#967039","collar"],["#e1d7eb","long","#ebd3cd","#9c83bd","#8b7f9c","collar"],["#382b41","twin","#edc6b1","#d77773","#76505c","earrings"],["#a9caa3","long","#e9d8c8","#a5c78d","#d8d5c5","collar"],["#343247","pony","#edc9b5","#867ebc","#576278","ribbon"],["#9d80b8","long","#f2d6d1","#cb91c4","#45344c","collar"],["#684252","long","#efcbb5","#6d9bbd","#755966","ribbon"],["#e9c66f","braid","#d4a483","#72ad8e","#8a6f47","earrings"]],
+[["#a1724e","shag","#ecc5ad","#8c6d4b","#475b70","collar"],["#d39768","long","#f0cdb5","#c78064","#6d4254","horns"],["#e7d4a3","bob","#efd8bf","#8bb2d7","#657c9b","ribbon"],["#d9ab8b","pony","#ebc2a9","#8b7fbd","#555172","collar"],["#38344a","short","#e1beac","#8997c2","#343d55","collar"]],
+[["#483344","bob","#ecccc0","#cf676c","#3a414d","tech"],["#987b63","short","#cdaa90","#a2b6c7","#3b5160","glasses"],["#7f8695","short","#e6c8bc","#9bb8d3","#384456","tech"],["#524741","shag","#d5ab95","#7d9b9b","#4c5155","scar"],["#95b5c4","bob","#edd3ca","#7dbecb","#394c61","tech"]],
+[["#2d3448","shag","#ebc4b7","#779bc2","#3b4051","collar"],["#d5c7bd","bob","#f0d6c5","#cb7781","#983c54","ribbon"],["#c99363","long","#efcdb3","#90694d","#5d657b","collar"],["#d9a96c","twin","#efcbb0","#b98b53","#947049","ribbon"],["#5a453b","short","#bd9079","#987b65","#45566c","collar"]],
+[["#574044","short","#edd0b9","#926e53","#748494","collar"],["#e9d192","long","#f4dcc8","#86b8dd","#dce5dc","ribbon"],["#9a6b4a","long","#edc7b4","#947257","#76697d","ribbon"],["#c1d1da","bob","#f0d5cf","#8dbbd2","#7087a0","ribbon"],["#9792c3","twin","#f0d7cc","#a786ca","#75617d","ribbon"]],
+[["#282c3c","twin","#e9d0c6","#66c4ff","#242c40","shadow"],["#2c3a35","long","#e1c9bc","#a6cf73","#243933","horns"],["#ece2dc","bob","#edcfc4","#e3af71","#33333e","collar"],["#3a2638","long","#efcfc3","#d77583","#392a47","horns"],["#d8c574","long","#f6ddc7","#ad9d77","#42394a","ribbon"]],
+[["#956e4d","bob","#efd0b7","#977858","#586f82","collar"],["#d4b999","long","#f0d2c3","#96acbf","#7a728c","ribbon"],["#d9a76b","pony","#efc7b0","#b38962","#8a6e76","ribbon"],["#393b4c","bob","#efd3c4","#8699bb","#40586c","glasses"],["#654e60","long","#efd0c2","#af8dc6","#756281","collar"]],
+[["#df9667","bob","#f0ccb8","#b98f56","#d1cbd9","ribbon"],["#c29bc7","bob","#f0d5c8","#a18cd7","#6b5485","glasses"],["#684252","long","#efcbb5","#6d9bbd","#755966","ribbon"],["#e7c371","bun","#f1d3be","#7eb68c","#963e56","ribbon"],["#e4c578","bun","#efd5be","#7aaf9e","#4f6aa5","ribbon"],["#4655a4","spike","#e2b5a3","#d57d8e","#323f72","earrings"],["#e3c07a","braid","#f1d7c5","#979ed0","#65547e","ribbon"],["#d3cbd8","long","#efc9c4","#d4a46b","#4c344b","collar"],["#dfb346","spike","#e9c392","#d86c62","#967039","collar"],["#dc9cc7","long","#f4d7d0","#c78ab7","#935d88","ribbon"]],
+[["#3c2c3c","long","#b88270","#a3708c","#6b3a58","earrings"],["#3c3437","shag","#dfb49d","#847266","#35585f","collar"],["#9d694b","short","#edc6ac","#87675a","#7f5867","glasses"],["#414151","short","#e3baa1","#8198bb","#46516d","collar"],["#7d756e","short","#d9b5a1","#92846f","#62564e","glasses"],["#554051","bob","#e9c2b3","#ae8096","#69455e","earrings"],["#2f4247","short","#d0ab96","#779e9f","#43565f","collar"]]
 ];
 
+
+function wave2Scenery(c,x,t){
+ const h=x.h,A=h[3],B=h[4],D=h[1],M=h[2],k=x.k;
+ bg(c,h);gl(c,200,90,150,A);
+ const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+ if(k===25){ // fierce academy geometry, fabric-like ribbons
+   for(let i=0;i<9;i++){let xx=i*51-20;poly(c,[[xx,0],[xx+31,0],[xx+82,248],[xx+51,248]],i%2?D:M)}
+   for(let i=0;i<4;i++){let xx=20+i*120,y=38+Math.sin(t+i)*5;poly(c,[[xx,y],[xx+48,y],[xx+30,y+93],[xx,y+105]],A+'77',B+'99',1.5)}
+   line(c,0,220,400,158,B+'aa',2);
+ }else if(k===26){ // clouds and luminous feather arches
+   dot(c,315,45,33,B+'aa');for(let i=0;i<7;i++){let xx=i*66-15;ell(c,xx,173+15*Math.sin(i+t*.18),70,26,.03,B+'44')}
+   for(let i=0;i<6;i++){let xx=(i*84+t*9)%420;symbol(c,['',D,M,A,B,'feather'],xx,25+i%3*47,18,Math.sin(t+i)*.3,t)}
+   for(let r of [97,119,141])ell(c,200,106,r,r*.8,0,null,B+'66',1.3);
+ }else if(k===27){ // traveling witch, alpine lake
+   dot(c,313,48,33,B+'aa');hill(c,h,60,163,145,115);hill(c,h,330,163,160,122);rect(0,173,400,75,D);
+   for(let i=0;i<9;i++){let y=180+i*7,xx=40+((i*73+t*10)%300);line(c,xx,y,xx+48,y,B+'66',1)}
+   for(let i=0;i<13;i++)star(c,(i*79)%400,15+i*19%105,2+Math.sin(t+i)**2*3,B);
+ }else if(k===28){ // grand ancient astral temple
+   dot(c,200,70,49,B+'55');for(let i=0;i<6;i++){let xx=20+i*72;rect(xx-10,58,20,190,D);rect(xx-17,52,34,8,A+'99');rect(xx-18,205,36,8,B+'88')}
+   for(let rr of [67,100,126])ell(c,200,100,rr,rr*.71,0,null,B+'77',1.5);
+   for(let i=0;i<6;i++){let a=t*.21+i*T/6;diamond(c,200+Math.cos(a)*127,100+Math.sin(a)*88,5,B)}
+ }else if(k===29){ // celestial game board
+   for(let y=0;y<5;y++)for(let z=0;z<8;z++){let xx=z*52-8;rect(xx,y*50,50,48,(y+z)%2?D+'88':M+'88')}
+   for(let i=0;i<5;i++){let xx=28+i*86,yy=65+Math.sin(t+i)*17;symbol(c,['',D,M,A,B,'dice'],xx,yy,22,Math.sin(t+i)*.25,t)}
+ }else if(k===30){ // technical city, layered chrome circuits
+   for(let i=0;i<12;i++){let xx=i*36,hh=45+(i*29)%128;rect(xx,248-hh,29,hh,D);for(let z=0;z<4;z++)rect(xx+5,251-hh+z*19,18,2,z%2?B+'66':A+'99')}
+   for(let i=0;i<7;i++){let yy=17+i*31,xx=30+(i*63)%320;line(c,0,yy,xx,yy,A+'77',1.5);line(c,xx,yy,xx+20,yy+18,B+'99',1.4);line(c,xx+20,yy+18,400,yy+18,A+'44',1);dot(c,((t*40+i*57)%Math.max(1,xx)),yy,2.5,B)}
+   for(let i=0;i<3;i++)ell(c,200,112,90+i*19,71+i*13,0,null,A+'55',1.4);
+   rect(0,(t*30)%248,400,2,B+'55');
+ }else if(k===31){ // silent visual symphony
+   for(let i=0;i<5;i++){let y=38+i*20;for(let x0=0;x0<400;x0+=10)line(c,x0,y+Math.sin(x0*.023+t*.6)*7,x0+10,y+Math.sin((x0+10)*.023+t*.6)*7,B+'66',.9)}
+   for(let i=0;i<6;i++)symbol(c,['',D,M,A,B,'music'],(i*78+t*8)%440-20,45+i%3*45,17,Math.sin(t+i)*.14,t);
+   for(let i=0;i<6;i++)poly(c,[[i*72,0],[i*72+24,0],[260-i*23,248],[230-i*23,248]],A+'19');
+ }else if(k===32){ // warm interior and morning sunlight
+   rect(0,0,400,248,M);rect(28,21,118,132,D);rect(34,27,106,120,B+'bb');line(c,87,27,87,147,M,4);line(c,34,85,140,85,M,4);
+   for(let i=0;i<3;i++)poly(c,[[140+i*18,32],[140+i*18,89],[340+i*20,248],[265+i*20,248]],B+'35');
+   rect(284,151,101,85,D);rect(298,139,80,34,A+'99');for(let i=0;i<3;i++)flower(c,35+i*20,195+Math.sin(t+i)*4,10,A,B);
+ }else if(k===33){ // black fractured star field
+   for(let i=0;i<10;i++){let xx=(i*97)%400,y=(i*53)%190,dd=45+8*(i%4);poly(c,[[xx,y-dd],[xx+dd*.8,y],[xx,y+dd],[xx-dd*.5,y]],i%2?D:M,A+'77',1)}
+   for(let i=0;i<6;i++){let a=t*.2+i*T/6;line(c,200,109,200+Math.cos(a)*150,109+Math.sin(a)*115,B+'88',1.4)}
+ }else if(k===34){ // train rails and drifting countryside
+   dot(c,322,48,36,B+'99');hill(c,h,85,169,145,98);hill(c,h,340,169,145,115);rect(0,173,400,75,D);
+   for(let z of [-1,1])line(c,200+z*12,142,200+z*160,248,B,4);
+   for(let i=0;i<8;i++){let p=(i/8+t*.12)%1,y=142+p*p*106,rr=12+160*p*p;line(c,200-rr,y,200+rr,y,A,2+3*p)}
+   for(let i=0;i<6;i++){let xx=(i*85-t*25+4000)%420;rect(xx,168,3,33,D);ell(c,xx,160,14,22,0,M)}
+ }else if(k===35){ // theatrical carnival, lights and confetti
+   for(let z of [-1,1])for(let i=0;i<5;i++)poly(c,[[200,0],[200+z*200,0],[200+z*(200-i*28),141+i*7]],i%2?M:A+'55');
+   for(let i=0;i<11;i++){let xx=i*40;dot(c,xx,15,5,B);gl(c,xx,15,16,A)}
+   for(let i=0;i<20;i++){let xx=(i*71+t*13)%400,y=(i*29+t*31)%248;poly(c,[[xx,y],[xx+6,y+2],[xx+4,y+9],[xx-2,y+6]],i%2?A:B)}
+ }else{ // cinematic caper skyline and moving playing cards
+   dot(c,315,53,31,B+'88');for(let i=0;i<10;i++){let xx=i*44,hh=50+i*31%120;rect(xx,248-hh,37,hh,D);for(let j=0;j<6;j++)rect(xx+6,251-hh+j*15,5,6,B+'66')}
+   for(let i=0;i<4;i++){let xx=30+i*110;symbol(c,['',D,M,A,B,'cards'],xx,52+Math.sin(t+i)*10,23,Math.sin(t*.7+i)*.3,t)}
+   line(c,0,228,400,198,A+'aa',3);
+ }
+ particles(c,h,t,22);
+}
+function chromeDecor(c,x,t){
+ const A=x.h[3],B=x.h[4],D=x.h[1],v=x.v;
+ if(x.s===0){
+   for(let i=0;i<12;i++){let a=i*T/12,xx=Math.cos(a),yy=Math.sin(a),r=72+v*2;line(c,200+xx*r,124+yy*r,200+xx*87,124+yy*87,B,2);dot(c,200+xx*87,124+yy*87,3,A)}
+   let a=t*.8;gl(c,200+Math.cos(a)*83,124+Math.sin(a)*83,18,B)
+ }else if(x.s===2){
+   for(let side of [-1,1]){let xx=200+side*153;line(c,xx,91,xx-side*43,91,B,2);line(c,xx-side*43,91,xx-side*56,104,A,2);diamond(c,xx,91,4,B);}
+   line(c,30+(t*75)%340,165,40+(t*75)%340,165,B,2)
+ }else if(x.s===3){
+   for(let i=0;i<6;i++){let a=i*T/6+t*.24;symbol(c,x.h,200+Math.cos(a)*100,124+Math.sin(a)*69,12+v*2,a,t)}
+ }
+}
+
 function newScenery(c,x,t){
+ if(x.k>=25){wave2Scenery(c,x,t);return;}
  const h=x.h,A=h[3],B=h[4],D=h[1],M=h[2],k=x.k;
  bg(c,h);gl(c,284,70,125,A);dot(c,302,49,30,B+'66');
  // Each collection has a distinct illustrated backdrop and gentle movement.
@@ -5762,6 +5891,7 @@ function newScenery(c,x,t){
  particles(c,h,t,27);
 }
 function newDecor(c,x,t){
+ if(x.k===30){chromeDecor(c,x,t);return;}
  const h=x.h,A=h[3],B=h[4],v=x.v,s=x.s;
  c.save();
  if(s===0){
@@ -5836,6 +5966,7 @@ function animePortrait(c,x,tt){
  if(acc==='blindfold'){poly(c,[[-36,-15],[37,-15],[35,2],[-35,1]],'#ded8ca',edge,1.3);line(c,-28,-5,28,-5,'#a5a0a0',1)}
  if(acc==='scar'){line(c,23,-18,26,9,'#b7786f',2);line(c,19,-6,27,-2,'#b7786f',1.3)}
  if(acc==='goblin'){for(let side of [-1,1])poly(c,[[side*32,-7],[side*64,-28],[side*44,8],[side*34,13]],skin,edge,1.5);for(let side of [-1,1])poly(c,[[side*7,21],[side*12,12],[side*13,22]],'#f4e4cd',edge,.6)}
+ if(acc==='tech'){for(let z of [-1,1]){line(c,z*35,4,z*41,23,A,2);line(c,z*41,23,z*31,33,B,1.5);dot(c,z*35,4,2.8,B)}diamond(c,0,44,4,A);}
  if(acc==='shadow')gl(c,16,-6,20,A);
  if(acc==='jersey'){line(c,-28,65,28,65,B,2);c.fillStyle=B;c.textAlign='center';c.font='bold 24px system-ui';c.fillText('✦',0,91)}
  else symbol(c,h,0,86,20,0,tt);
@@ -5843,6 +5974,7 @@ function animePortrait(c,x,tt){
 }
 
 const newLabels=[["Halo", "Orbit", "Crest", "Eclipse"], ["Portrait", "Moonlit Scene", "Twilight Realm", "Radiant Horizon"], ["Signature", "Emblem", "Insignia", "Royal Seal"], ["Aura", "Drift", "Surge", "Constellation"]],newPrices=[[20000, 30000, 40000, 50000], [30000, 40000, 20000, 50000], [10000, 20000, 30000, 40000], [20000, 30000, 40000, 50000]];
+const wave2Labels=[["Crest Ring", "Astral Orbit", "Radiant Crest", "Royal Halo"], ["Illustrated Portrait", "Twilight Panorama", "Dreamscape", "Luminous Realm"], ["Signature Plate", "Emblem Plate", "Insignia Plate", "Royal Crest"], ["Floating Sparks", "Aura Drift", "Radiant Pulse", "Celestial Finale"]];
 const editions=['Signature','Awakening','Midnight','Radiant'],slots=['Frame','Banner','Nameplate','Effect'],prices=[[30000,40000,20000,50000],[50000,20000,40000,30000],[20000,30000,10000,40000],[40000,30000,50000,20000]],fmt=x=>x.toLocaleString('en-US')+' Coins';
 const painters=[frame,scenery,plate,effect],owlPainters=[owlFrame,owlPortrait,owlPlate,owlWings],owlFilters=['none','hue-rotate(45deg) saturate(.8)','hue-rotate(320deg) saturate(.8)','hue-rotate(344deg) saturate(1.6)'];
 function mix(a,b,f){return '#'+[1,3,5].map(i=>Math.round(parseInt(a.slice(i,i+2),16)*(1-f)+parseInt(b.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('')}
@@ -5926,7 +6058,7 @@ function mariaFX(c,x,t){let A=x.h[3],B=x.h[4];if(x.v===1){for(let i=0;i<8;i++){l
 function mariaEffect(c,x,t){bg(c,x.h);gl(c,200,124,120,x.h[3]);mariaFX(c,x,t)}
 const mariaPainters=[mariaFrame,mariaPortrait,mariaPlate,mariaEffect];
 
-function make(k,j,s,v){const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+newLabels[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
+function make(k,j,s,v){const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+(k>=25?wave2Labels:newLabels)[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
 let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0;
 const studioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function overlay(c,h,v,t){
