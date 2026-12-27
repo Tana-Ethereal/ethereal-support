@@ -6095,8 +6095,18 @@ function hzPortrait(c,x,t,H=248){
  if(v===1){for(let i=0;i<14;i++){const yy=((i*41-t*17)%H+H)%H,xx=(i*71+19)%400;poly(c,[[xx,yy],[xx+8,yy-3],[xx+5,yy+4]],i%2?'#501f25bb':A+'95')}}
  if(v===3){for(let i=0;i<16;i++){const xx=(i*61+13)%400,yy=(i*37+15)%H;star(c,xx,yy,1.5+Math.sin(t+i)**2*1.8,B+'a5')}}
  // A softly floating, cel-shaded bust. Draw the long twin locks behind the face.
- c.save();c.translate(200,88+Math.sin(t*1.06)*1.35);
+ c.save();c.translate(200,(H===173?74:97)+Math.sin(t*1.06)*1.35);c.scale(H===173?.79:1.02,H===173?.79:1.02);
  const drift=Math.sin(t*.91)*3,skin='#efd4ac',skinShade='#c29672',skinLight='#fff0ca',hairEdge='#79602c',faceEdge='#79553a';
+ // Royal mantle, flowing independently of the long hair.
+ const capeOuter=['#a85a24','#d24331','#e3d5b4','#79619e'][v],capeInner=['#5f251f','#701a25','#928065','#392c53'][v];
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);const flutter=Math.sin(t*.92+side*.7)*5;
+  const silk=c.createLinearGradient(28,42,145,157);silk.addColorStop(0,capeOuter);silk.addColorStop(.57,capeInner);silk.addColorStop(1,capeOuter);
+  hzShape(c,silk,ink,2,p=>{p.moveTo(26,38);p.quadraticCurveTo(89,34,109+flutter,63);p.quadraticCurveTo(126+flutter,85,166+flutter,113);p.quadraticCurveTo(151,131,166+flutter,155);p.quadraticCurveTo(110,148,74,172);p.quadraticCurveTo(52,145,45,105);p.lineTo(23,61)});
+  hzShape(c,capeOuter+'b0',null,0,p=>{p.moveTo(45,50);p.quadraticCurveTo(102+flutter,54,121+flutter,94);p.lineTo(150+flutter,115);p.quadraticCurveTo(104,117,143+flutter,153);p.quadraticCurveTo(81,134,59,99);p.lineTo(45,50)});
+  c.beginPath();c.moveTo(31,43);c.quadraticCurveTo(90,38,109+flutter,63);c.quadraticCurveTo(126+flutter,85,166+flutter,113);c.quadraticCurveTo(151,131,166+flutter,155);c.strokeStyle=robeLight;c.lineWidth=2.3;c.stroke();
+  c.beginPath();c.moveTo(63,79);c.quadraticCurveTo(77,120,109+flutter,145);c.strokeStyle=A+'99';c.lineWidth=1.4;c.stroke();c.restore()
+ }
  for(const side of [-1,1]){
   c.save();c.scale(side,1);const d=drift*side;
   hzShape(c,hairShadow,ink,2.1,p=>{p.moveTo(30,-41);p.bezierCurveTo(53,-66,68,-30,68,5);p.bezierCurveTo(71,46,91+d,72,111+d,101);p.quadraticCurveTo(88,103,66,84);p.quadraticCurveTo(62,125,85,158);p.quadraticCurveTo(27,142,26,94);p.bezierCurveTo(14,31,21,-34,30,-41)});
@@ -6105,16 +6115,58 @@ function hzPortrait(c,x,t,H=248){
   hzShape(c,hair,hairEdge,1,p=>{p.moveTo(29,1);p.quadraticCurveTo(47,38,43,73);p.quadraticCurveTo(44,112,68,143);p.quadraticCurveTo(30,131,22,98);p.quadraticCurveTo(12,43,29,1)});
   c.restore()
  }
- // Tailored royal costume: sweeping cape panels, a golden chest seam and the signature ribbon.
- hzShape(c,robe,ink,2,p=>{p.moveTo(-18,35);p.quadraticCurveTo(-62,45,-67,79);p.lineTo(-91,165);p.lineTo(91,165);p.lineTo(67,79);p.quadraticCurveTo(62,45,18,35)});
+ // A fitted, regal cuirass over an opaque high-neck coat, with refined pauldrons and waist armor.
+ const steel=['#bd8c3d','#d7a057','#f5e5bf','#d6bf83'][v],steelHi=['#ffecae','#fff0b2','#fff9e8','#fff0c6'][v],steelShade=['#765025','#81412b','#a79471','#7b6471'][v];
+ const coat=['#453323','#742a26','#e5d8b8','#42334f'][v];
+ const metal=hzMetal(c,-55,41,63,121,steel,steelHi,steelShade);
+ hzShape(c,coat,ink,2,p=>{p.moveTo(-18,34);p.quadraticCurveTo(-62,45,-67,79);p.lineTo(-86,166);p.lineTo(86,166);p.lineTo(67,79);p.quadraticCurveTo(62,45,18,34)});
  for(const side of [-1,1]){
   c.save();c.scale(side,1);
-  poly(c,[[19,40],[47,48],[62,75],[69,130],[38,138],[18,93]],v===1?'#722624':v===2?'#a89d80':v===3?'#403453':'#8a6332',ink,1.1);
-  poly(c,[[43,50],[57,66],[60,91],[48,83]],robeLight+'b0');
-  line(c,36,57,53,101,A,1.4);c.restore()
+  // Layered shoulder armor, fitted sleeves, and moving cape clasps.
+  hzShape(c,metal,ink,1.6,p=>{p.moveTo(19,43);p.quadraticCurveTo(42,33,57,46);p.lineTo(71,59);p.lineTo(63,72);p.lineTo(48,67);p.quadraticCurveTo(41,51,19,55)});
+  poly(c,[[43,45],[57,48],[66,59],[61,64],[48,58]],steelHi,steelShade,.65);
+  hzGem(c,51,58,5,steel,steelHi,steelShade);
+  poly(c,[[46,66],[63,72],[65,87],[52,91],[43,77]],steel,ink,1);
+  poly(c,[[49,71],[61,76],[62,82],[55,85]],steelHi);
+  hzShape(c,coat,ink,1.35,p=>{p.moveTo(49,85);p.lineTo(63,85);p.quadraticCurveTo(70,95,side===-1?91:79,103);p.lineTo(side===-1?94:76,115);p.quadraticCurveTo(67,109,53,100);p.lineTo(49,85)});
+  // Forearm bracer with engraved gold edging.
+  poly(c,[[55,87],[65,86],[side===-1?83:74,100],[side===-1?79:67,109],[62,99]],metal,ink,1);
+  line(c,61,89,side===-1?80:72,103,steelHi,1.3);
+  c.restore()
  }
- poly(c,[[-36,56],[0,74],[36,56],[46,155],[-46,155]],v===1?'#a63029':v===3?'#372d4c':v===2?'#f0e3c5':'#55402c',ink,1.3);
- line(c,0,74,0,155,A,.9);for(let i=0;i<3;i++)diamond(c,0,91+i*16,3,A);
+ // Sculpted armor plate: faceted metallic panels, neckline, central insignia and waist segments.
+ hzShape(c,metal,ink,1.6,p=>{p.moveTo(-34,57);p.lineTo(-20,48);p.lineTo(0,57);p.lineTo(20,48);p.lineTo(34,57);p.quadraticCurveTo(46,72,40,87);p.lineTo(22,108);p.lineTo(0,116);p.lineTo(-22,108);p.lineTo(-40,87);p.quadraticCurveTo(-46,72,-34,57)});
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);
+  poly(c,[[4,60],[20,52],[31,60],[37,75],[29,87],[5,96]],steelHi+'a9',steelShade,.7);
+  poly(c,[[8,91],[29,85],[38,76],[36,88],[20,104],[5,109]],steelShade+'b5');
+  line(c,4,70,27,63,steelHi,1.25);line(c,7,99,23,94,steelHi,.9);
+  c.restore()
+ }
+ hzGem(c,0,83,9,steel,steelHi,steelShade);
+ poly(c,[[-25,110],[0,117],[25,110],[32,124],[0,133],[-32,124]],metal,ink,1.4);
+ for(const side of [-1,1]){
+  c.save();c.scale(side,1);
+  poly(c,[[13,130],[32,124],[56,155],[35,163],[9,140]],steel,ink,1.3);
+  line(c,16,134,36,154,steelHi,1.2);c.restore()
+ }
+ // Royal sword, held diagonally at her side. The blade glints as the animation progresses.
+ c.save();c.translate(-91,104);c.rotate(-.38);
+ const blade=c.createLinearGradient(-11,0,11,0);blade.addColorStop(0,steelShade);blade.addColorStop(.22,steelHi);blade.addColorStop(.5,'#fff8d2');blade.addColorStop(.72,steel);blade.addColorStop(1,steelShade);
+ poly(c,[[0,-162],[-9,-140],[-11,-28],[-5,-16],[5,-16],[11,-28],[9,-140]],blade,ink,1.45);
+ poly(c,[[0,-159],[-3,-137],[-3,-28],[0,-20]],'#fffdf0');
+ line(c,1,-143,2,-34,steelHi,1.1);
+ c.save();c.beginPath();c.moveTo(0,-162);c.lineTo(-9,-140);c.lineTo(-11,-28);c.lineTo(0,-16);c.lineTo(11,-28);c.lineTo(9,-140);c.closePath();c.clip();
+ const gleam=((t*47)%180)-155;const lightBeam=c.createLinearGradient(0,gleam-14,0,gleam+14);lightBeam.addColorStop(0,'#ffffff00');lightBeam.addColorStop(.5,'#ffffffd0');lightBeam.addColorStop(1,'#ffffff00');c.fillStyle=lightBeam;c.fillRect(-12,gleam-14,24,28);c.restore();
+ hzShape(c,metal,ink,1.4,p=>{p.moveTo(-24,-24);p.quadraticCurveTo(-12,-28,0,-19);p.quadraticCurveTo(12,-28,24,-24);p.lineTo(18,-10);p.lineTo(5,-14);p.lineTo(-5,-14);p.lineTo(-18,-10)});
+ hzGem(c,0,-19,6,steel,steelHi,steelShade);
+ hzShape(c,'#2e2421',ink,1.3,p=>{p.moveTo(-4,-13);p.lineTo(4,-13);p.lineTo(5,19);p.lineTo(-5,19)});
+ for(let i=0;i<5;i++)line(c,-4,-8+i*5,4,-5+i*5,steel,1.2);
+ hzGem(c,0,23,7,steel,steelHi,steelShade);
+ // Gauntlet overlaps the grip rather than floating disconnected from the sleeve.
+ hzShape(c,steel,ink,1.1,p=>{p.moveTo(-10,-1);p.quadraticCurveTo(-7,-7,2,-5);p.lineTo(9,-2);p.lineTo(9,10);p.quadraticCurveTo(1,15,-9,9)});
+ for(let i=0;i<3;i++)line(c,1,-1+i*4,8,-1+i*4,steelShade,.8);
+ c.restore();
  // Neck and face, deliberately retaining clean flat anime contours and geometric shading.
  hzShape(c,skinShade,faceEdge,1.15,p=>{p.moveTo(-14,20);p.lineTo(-16,43);p.quadraticCurveTo(0,54,16,43);p.lineTo(14,20)});
  for(const side of [-1,1]){c.save();c.scale(side,1);hzShape(c,skin,faceEdge,1.1,p=>{p.moveTo(30,-9);p.lineTo(41,-14);p.quadraticCurveTo(40,1,31,10)});c.restore()}
