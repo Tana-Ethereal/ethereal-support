@@ -5175,25 +5175,25 @@ function eaPCOpenDetail(id){const c=eaPCState?.catalog.find(x=>x.id===id);if(!c|
 
 const eaPCPrices=[10000,20000,30000,40000,50000],eaPCFormat=n=>Number(n).toLocaleString('en-US');
 const eaPCWalletNumber=n=>Number.isSafeInteger(n)&&n>=0;
-const eaPCPaid=c=>c?.availability==='paid'&&(eaPCPrices.includes(c.price_coins)||(c.price_coins===3000000&&typeof c.id==='string'&&/^anime_v17_37-0-[0-3]-[0-3]$/.test(c.id)));
+const eaPCPaid=c=>c?.availability==='paid'&&(eaPCPrices.includes(c.price_coins)||(c.price_coins===3000000&&typeof c.id==='string'&&/^anime_v17_37-[0-9]-[0-3]-[0-3]$/.test(c.id)));
 function eaPCFiltered(){
  const query=$('ea-pc-search').value.trim().toLowerCase(),filter=$('ea-pc-filter').value||'all',price=Number($('ea-pc-price-filter').value)||0;
  const order={free:0,paid:1,exclusive:2};
  return (eaPCState?.catalog||[]).filter(c=>!eaPCAnimeParts(c.id)&&c.slot===eaPCSlot&&(!query||(c.title+' '+(c.collection||'')).toLowerCase().includes(query))&&(!eaPCCollection||c.collection===eaPCCollection)&&(filter==='all'||(filter==='favorites'?eaPCFavorites.has(c.id):filter==='owned'?c.owned:c.availability===filter))&&(!price||c.price_coins===price)).sort((a,b)=>order[a.availability]-order[b.availability]||(a.price_coins||0)-(b.price_coins||0)||a.title.localeCompare(b.title));
 }
-// V17: only allow the 3,200 exact Anime Studio IDs inserted by the verified SQL.
+// V17: only allow the 3,344 exact Anime Studio IDs inserted by the verified SQL.
 function eaPCAnimeParts(id,slot){
  if(typeof id!=='string')return null;
  const m=/^anime_v17_(0|[1-9]|[12][0-9]|3[0-7])-([0-9])-([0-3])-([0-3])$/.exec(id);
  if(!m)return null;
- const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,10,7,1],slots=['frame','banner','nameplate','effect'];
+ const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,10,7,10],slots=['frame','banner','nameplate','effect'];
  return p[1]<sizes[p[0]]&&(!slot||slots[p[2]]===slot)?p:null;
 }
 const eaPCMaria=id=>typeof id==='string'&&/^anime_v17_12-0-[0-3]-[0-3]$/.test(id);
 const eaPCNormalRole=()=>['helper','moderator'].includes(member?.role);
 const eaPCAnimeAllowed=k=>Number.isInteger(k)&&k>=0&&k<=37&&(member?.role==='owner'||(eaPCNormalRole()&&k!==12));
 const eaPCMayChoose=id=>{const parts=eaPCAnimeParts(id);return parts?eaPCAnimeAllowed(parts[0]):!(typeof id==='string'&&id.startsWith('anime_v17_'));};
-const eaPCAnimeCount=()=>member?.role==='owner'?3200:eaPCNormalRole()?3184:0;
+const eaPCAnimeCount=()=>member?.role==='owner'?3344:eaPCNormalRole()?3328:0;
 const eaPCValid=(id,slot)=>typeof id==='string'&&((Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot)||!!eaPCAnimeParts(id,slot));
 function eaPCItems(value){
  const out={};
@@ -5739,7 +5739,7 @@ const roster=[
 [["Shizuru Chikura","rail","#b3d498","#fff0c9","Greenline Journey"],["Nadeshiko Hoshi","star","#f0bece","#fff1e2","Starry Route"],["Reimi Kuga","rail","#f3b87d","#fff0c1","Sunset Express"],["Akira Shinonome","tome","#92bee3","#e8f5ff","Quiet Compass"],["Yoka Nakatomi","moon","#e0b2e8","#fff0f4","Faraway Signal"]],
 [["Ritsuka Fujimaru","confetti","#f5b77c","#fff4c7","Carnival Master"],["Mash Kyrielight","confetti","#cbb1ff","#ffe7f8","Festival Aegis"],["Leonardo da Vinci","confetti","#e7ab85","#fff0cf","Colorful Invention"],["Nero Claudius","sunburst","#ff9b76","#fff0c5","Scarlet Spotlight"],["Artoria Pendragon","crown","#9dc5ff","#fff3c4","Festival Crown"],["Cú Chulainn","blade","#8eabff","#f0ddfc","Carnival Lancer"],["Jeanne d'Arc","feather","#d0b8f4","#fff3cf","Festival Saint"],["Jeanne d'Arc Alter","flame","#e7a2ca","#ffe5ca","Midnight Festival"],["Gilgamesh","crown","#f0c45d","#fff0b2","Golden Jubilee"],["Queen Medb","heart","#fb9bcf","#fff0e8","Royal Confetti"]],
 [["Dorothy","cards","#e4a0cf","#ffe2b5","Velvet Mirage"],["Jei","cards","#8bd2b0","#fff0d2","Jade Deception"],["Ai","cards","#f1ba83","#ffe9c8","Silk Escape"],["Lin","cards","#a4b8ec","#f5ecda","Indigo Gambit"],["Wan","cards","#d5bb80","#fff0ce","Golden Mirage"],["Sai","cards","#e999ba","#ffead6","Scarlet Cipher"],["Bin","cards","#8bc9cf","#e6fff4","Quiet Ace"]],
-[["Hizuki Reynard","sunburst","#e9b74d","#fff1b0","Solar Empress"]]
+[["Hizuki Reynard","sunburst","#e9b74d","#fff1b0","Solar Empress"],["Veltol Velvet Velsvalt","shadow","#a38af2","#e9ddff","Abyssal Sovereign"],["Machina Soleige","flame","#ef6f50","#ffdeb5","Crimson Inferno"],["Takahashi","circuit","#53d4e5","#dbfbff","Neon Cipher"],["Gram","blade","#78b0ee","#e5f4ff","Immortal Blade"],["Marcus","rune","#ce4360","#ffd9da","Crimson Dominion"],["Kinohara","crystal","#73d1c2","#e0fff0","Silent Edge"],["Tratte Götel","tome","#bd8ded","#f5e0ff","Arcane Archive"],["Mag Rosanta","moon","#d999ab","#ffe4ee","Twilight Oracle"],["Meldia","sunburst","#e5c66a","#fff5d2","Divine Dawn"]]
 ];
 const owlTheme=["Crimson Owl","#111e1b","#180b15","#ed4b68","#a0b99b"];
 const oval=ell;
@@ -5791,7 +5791,7 @@ const portraitSpecs=[
 [["#956e4d","bob","#efd0b7","#977858","#586f82","collar"],["#d4b999","long","#f0d2c3","#96acbf","#7a728c","ribbon"],["#d9a76b","pony","#efc7b0","#b38962","#8a6e76","ribbon"],["#393b4c","bob","#efd3c4","#8699bb","#40586c","glasses"],["#654e60","long","#efd0c2","#af8dc6","#756281","collar"]],
 [["#df9667","bob","#f0ccb8","#b98f56","#d1cbd9","ribbon"],["#c29bc7","bob","#f0d5c8","#a18cd7","#6b5485","glasses"],["#684252","long","#efcbb5","#6d9bbd","#755966","ribbon"],["#e7c371","bun","#f1d3be","#7eb68c","#963e56","ribbon"],["#e4c578","bun","#efd5be","#7aaf9e","#4f6aa5","ribbon"],["#4655a4","spike","#e2b5a3","#d57d8e","#323f72","earrings"],["#e3c07a","braid","#f1d7c5","#979ed0","#65547e","ribbon"],["#d3cbd8","long","#efc9c4","#d4a46b","#4c344b","collar"],["#dfb346","spike","#e9c392","#d86c62","#967039","collar"],["#dc9cc7","long","#f4d7d0","#c78ab7","#935d88","ribbon"]],
 [["#3c2c3c","long","#b88270","#a3708c","#6b3a58","earrings"],["#3c3437","shag","#dfb49d","#847266","#35585f","collar"],["#9d694b","short","#edc6ac","#87675a","#7f5867","glasses"],["#414151","short","#e3baa1","#8198bb","#46516d","collar"],["#7d756e","short","#d9b5a1","#92846f","#62564e","glasses"],["#554051","bob","#e9c2b3","#ae8096","#69455e","earrings"],["#2f4247","short","#d0ab96","#779e9f","#43565f","collar"]],
-[["#e8c66b","twin","#eed0aa","#d9ad47","#d8ccab","ribbon"]]
+[["#e8c66b","twin","#eed0aa","#d9ad47","#d8ccab","ribbon"],["#23212f","long","#e2c2ad","#bc8af4","#2c203b","horns"],["#b94b70","long","#f0cfc2","#cf6274","#44293f","ribbon"],["#e8bf72","bob","#edcfb9","#60adcb","#273c51","headphones"],["#b9c5d7","shag","#e8cbb6","#80a4c5","#354556","scar"],["#5c4a55","short","#d9b9a9","#b54d60","#322435","collar"],["#2c4550","long","#edd0c4","#7bb9b9","#303b4c","glasses"],["#e0c4b6","bob","#f3d5c6","#a37dd6","#514271","ribbon"],["#52425f","long","#edd0cf","#c27c9d","#49334e","earrings"],["#f0d07b","long","#ebcfaa","#d0a242","#d8cfbb","earrings"]]
 ];
 
 
@@ -6455,7 +6455,197 @@ function hizukiPaint(c,x,t){
  else{bg(c,x.h);hzFx(c,x,t);hzSparks(c,x.h,t,32)}
 }
 
-function make(k,j,s,v){if(k===37){const h=themes[k].slice(),[A,B,D,M]=hizukiPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n:roster[k][j][0],h,eto:false,price:hizukiPrices[s][v],label:hizukiNames[s][v]}}const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+(k>=25?wave2Labels:newLabels)[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
+
+// Demon Lord 2099 expansion: original animated anime-inspired portraits, with
+// distinct character emblems and scenery. Legacy Hizuki models are untouched.
+const dlLabels=[["Halo","Orbit","Ascendant Crest","Eclipse Ring"],["Awakening","Midnight Realm","Radiant Ascension","Sovereign Zenith"],["Signature","Insignia","Emblem","Royal Seal"],["Aura","Orbiting Sigils","Radiant Surge","Celestial Finale"]];
+function dlMake(j,s,v){
+ const [n,kind,a,b,signature]=roster[37][j];
+ const A=[a,mix(a,'#8073d8',.38),mix(a,b,.42),mix(a,'#e9c474',.40)][v];
+ const B=mix(b,A,.10),D=mix('#101322',a,.09+v*.025),M=mix(D,A,.28+v*.04);
+ const h=[signature,D,M,A,B,kind,[]];
+ return{id:'anime_v17_37-'+j+'-'+s+'-'+v,k:37,j,s,v,n,h,eto:false,price:3000000,label:signature+' '+dlLabels[s][v]};
+}
+function dlScenery(c,x,t){
+ const h=x.h,A=h[3],B=h[4],D=h[1],M=h[2],v=x.v;
+ bg(c,h);gl(c,200,104,160,A);
+ // Floating skyline, luminous cyber-magic circuitry and changing orbital seals.
+ for(let i=0;i<14;i++){
+  let q=i*31-12,ht=38+(i*47+x.j*11)%112;
+  c.fillStyle=i%2?D:M;c.fillRect(q,248-ht,27,ht);
+  for(let l=0;l<6;l++)if((l+i+x.j)%3!==0){
+   c.fillStyle=(l+i)%2?A+'65':B+'44';c.fillRect(q+5,254-ht+l*13,3+(i%3)*3,3);
+  }
+ }
+ c.save();c.translate(200,108);
+ for(let i=0;i<3;i++)ell(c,0,0,75+i*18,75+i*18,0,null,i===1?A+'a0':B+'57',i===1?2:1);
+ c.rotate(t*.09*(v%2?-1:1));
+ for(let i=0;i<16;i++){
+  let q=i*T/16,rr=102;
+  line(c,Math.cos(q)*rr,Math.sin(q)*rr,Math.cos(q)*(rr+8+i%2*4),Math.sin(q)*(rr+8+i%2*4),B+'aa',1.7);
+  if(i%4===0)symbol(c,h,Math.cos(q)*112,Math.sin(q)*112,13,q,t);
+ }
+ c.restore();
+ for(let side of [-1,1]){
+  let px=200+side*153;
+  line(c,px,31,px,182,A+'b0',1.4);
+  diamond(c,px,31,4,B);diamond(c,px,181,4,B);
+  symbol(c,h,px,75+Math.sin(t*.8+side)*6,25,side*.12,t);
+  if(v===1||v===3){
+   line(c,px-side*35,22,px-side*19,42,B+'70',1.3);
+   line(c,px-side*19,42,px,42,B+'70',1.3);
+  }
+ }
+ if(v===2)for(let k=0;k<8;k++){let q=t*.25+k*T/8;star(c,200+Math.cos(q)*171,110+Math.sin(q)*86,5,B)}
+ particles(c,h,t,24);
+}
+function dlFrame(c,x,t){
+ const h=x.h,A=h[3],B=h[4],D=h[1],v=x.v;
+ frame(c,h,t);
+ ell(c,200,124,83,83,0,null,hzMetal(c,117,70,283,174,A,B,D),5);
+ ell(c,200,124,76,76,0,null,B+'88',1.4);
+ for(let i=0;i<12;i++){
+  let q=i*T/12+t*.12*(v%2?-1:1),rr=85;
+  if(v===2&&i%3===0)symbol(c,h,200+Math.cos(q)*rr,124+Math.sin(q)*rr,16,q+Math.PI/2,t);
+  else if(v===3)star(c,200+Math.cos(q)*rr,124+Math.sin(q)*rr,4+Math.sin(t+i)**2*2,B);
+  else diamond(c,200+Math.cos(q)*rr,124+Math.sin(q)*rr,v===1?5:3.5,B);
+ }
+}
+function dlEffect(c,x,t,cx=200,cy=124,scale=1){
+ const h=x.h,A=h[3],B=h[4],v=x.v;
+ c.save();c.translate(cx,cy);c.scale(scale,scale);
+ gl(c,0,0,72,A);ell(c,0,0,47,47,0,null,A+'a0',1.4);
+ ell(c,0,0,57,57,0,null,B+'65',1.1);
+ let count=[6,8,10,12][v];
+ for(let i=0;i<count;i++){
+  let q=t*.28*(v%2?-1:1)+i*T/count,rr=52+Math.sin(t+i)*3;
+  if(v===2&&i%2===0)symbol(c,h,Math.cos(q)*rr,Math.sin(q)*rr,13,q,t);
+  else if(v===3)star(c,Math.cos(q)*rr,Math.sin(q)*rr,5,B);
+  else diamond(c,Math.cos(q)*rr,Math.sin(q)*rr,5,B);
+ }
+ symbol(c,h,0,Math.sin(t*1.4)*3,37,Math.sin(t*.8)*.10,t);
+ c.restore();
+}
+
+function dlPortrait(c,x,t){
+ const h=x.h,A=h[3],B=h[4],D=h[1],j=x.j,v=x.v;
+ const [hair,shape,skin,eyeCol,out,acc]=portraitSpecs[37][j];
+ const ink=mix(hair,'#10131c',.67),shade=mix(skin,'#81585d',.36),highlight=mix(hair,'#ffefe0',.25);
+ const hairShadow=mix(hair,'#10131c',.40),hairLight=mix(hair,'#fff3e0',.36);
+ const fabric=mix(out,A,[.08,.23,.40,.27][v]),darkFabric=mix(fabric,D,.48),lightFabric=mix(fabric,B,.28);
+ const grad=(x0,y0,x1,y1,stops)=>{const g=c.createLinearGradient(x0,y0,x1,y1);for(const [at,col] of stops)g.addColorStop(at,col);return g};
+ const curve=(col,w,draw)=>{c.beginPath();draw(c);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.stroke()};
+ const cloth=grad(-76,20,74,112,[[0,darkFabric],[.40,fabric],[.60,lightFabric],[1,darkFabric]]);
+ const gold=grad(-40,0,40,70,[[0,A],[.48,B],[.65,A],[1,D]]);
+ const hairGrad=grad(-55,-90,52,90,[[0,hairShadow],[.22,hair],[.43,hairLight],[.68,hair],[1,hairShadow]]);
+ const face=grad(-35,-38,37,35,[[0,mix(skin,'#fff9ed',.40)],[.56,skin],[1,shade]]);
+ dlScenery(c,x,t);
+ c.save();c.translate(200,114+Math.sin(t*1.06+j)*1.7);
+ const long=['long','twin','pony'].includes(shape),woman=[2,3,6,7,8,9].includes(j);
+ const sway=Math.sin(t*.72+j)*4;
+ // Layered hair behind the shoulders; each style retains its own silhouette.
+ if(long)for(let side of [-1,1]){
+  c.save();c.scale(side,1);
+  hzShape(c,hairGrad,ink,1.7,p=>{p.moveTo(4,-72);p.bezierCurveTo(44,-76,57,-34,52,-2);p.bezierCurveTo(49,33,67+side*sway,84,64+side*sway,121);p.quadraticCurveTo(39,119,27,91);p.quadraticCurveTo(14,53,12,8)});
+  for(let i=0;i<3;i++)curve((i===0?hairLight:hairShadow)+'99',.9,p=>{p.moveTo(38+i*4,-36);p.bezierCurveTo(38+i*4,2,48+i*5,55,41+i*7+side*sway,104)});
+  c.restore();
+ }
+ // Distinct robe / coat silhouettes. No fixed armor layer.
+ hzShape(c,cloth,ink,1.7,p=>{p.moveTo(-19,30);p.quadraticCurveTo(-34,34,-52,44);p.quadraticCurveTo(-70,48,-79,75);p.lineTo(-89,132);p.lineTo(89,132);p.lineTo(79,75);p.quadraticCurveTo(70,48,52,44);p.quadraticCurveTo(34,34,19,30)});
+ if([1,4,5,6].includes(j)){
+  for(let side of [-1,1]){c.save();c.scale(side,1);
+   hzShape(c,darkFabric,ink,1.1,p=>{p.moveTo(16,31);p.lineTo(41,j===1?7:28);p.lineTo(59,49);p.lineTo(44,75);p.lineTo(10,129);p.lineTo(8,62)});
+   curve(A+'cc',1.5,p=>{p.moveTo(41,j===1?11:31);p.lineTo(54,49);p.lineTo(38,72);p.lineTo(12,116)});
+   curve(lightFabric,.9,p=>{p.moveTo(62,59);p.quadraticCurveTo(73,76,74,121)});
+   c.restore();
+  }
+ }else if(j===3){
+  // Hood and zipper silhouette.
+  for(let side of [-1,1]){c.save();c.scale(side,1);
+   hzShape(c,darkFabric,ink,1.4,p=>{p.moveTo(16,33);p.quadraticCurveTo(52,16,63,47);p.quadraticCurveTo(67,65,43,78);p.lineTo(9,54)});
+   curve(A,1.5,p=>{p.moveTo(42,37);p.quadraticCurveTo(63,48,39,73)});
+   curve(B,1.2,p=>{p.moveTo(28,61);p.lineTo(26,96)});
+   c.restore();
+  }line(c,0,65,0,130,B+'a0',1.8);
+ }else{
+  // Flowing ceremonial garments, silk borders and embroidered accent.
+  for(let side of [-1,1]){c.save();c.scale(side,1);
+   hzShape(c,lightFabric,ink,1.1,p=>{p.moveTo(15,35);p.quadraticCurveTo(32,40,50,49);p.quadraticCurveTo(61,72,55,87);p.lineTo(32,77);p.quadraticCurveTo(19,59,15,35)});
+   curve(A+'b8',1.7,p=>{p.moveTo(23,43);p.quadraticCurveTo(45,54,46,75)});
+   curve(darkFabric,1.1,p=>{p.moveTo(62,76);p.quadraticCurveTo(60,100,70,130)});
+   c.restore();
+  }
+  curve(B+'99',1.4,p=>{p.moveTo(-45,102);p.quadraticCurveTo(0,116,45,102)});
+ }
+ hzShape(c,shade,ink,1,p=>{p.moveTo(-15,14);p.lineTo(-15,35);p.quadraticCurveTo(0,55,15,35);p.lineTo(15,14)});
+ // Shirt opening/collar plus unique emblem.
+ if([1,4,5,6].includes(j)){
+  poly(c,[[-15,36],[0,56],[15,36],[7,84],[-7,84]],j===1?darkFabric:'#e7e5e4',ink,1);
+  poly(c,[[0,51],[-5,57],[-3,77],[0,83],[3,77],[5,57]],A,ink,.8);
+ }else if(j===3){poly(c,[[-14,36],[0,53],[14,36],[7,57],[-7,57]],darkFabric,ink,.8)}
+ else{
+  for(let side of [-1,1]){c.save();c.scale(side,1);hzShape(c,gold,ink,.8,p=>{p.moveTo(0,43);p.quadraticCurveTo(13,26,23,35);p.quadraticCurveTo(24,49,15,51);p.lineTo(2,45)});c.restore()}
+  hzGem(c,0,45,5,A,B,D);
+ }
+ symbol(c,h,0,91,14,0,t);
+ // Facial contours, sculpted cheek highlights and distinct eyes.
+ for(let side of [-1,1]){
+  ell(c,side*34,-7,5.5,10,.1*side,skin,ink,1);
+  curve(shade,1,p=>{p.moveTo(side*36,-12);p.quadraticCurveTo(side*30,-6,side*34,0)});
+ }
+ const jaw=woman?25:29;
+ hzShape(c,face,ink,1.4,p=>{p.moveTo(-34,-41);p.bezierCurveTo(-42,-21,-37,3,-jaw,17);p.quadraticCurveTo(-12,32,0,woman?36:33);p.quadraticCurveTo(13,31,jaw,17);p.bezierCurveTo(37,3,42,-21,34,-41);p.quadraticCurveTo(0,-57,-34,-41)});
+ for(let side of [-1,1]){
+  c.save();c.scale(side,1);
+  const y=woman?-5:-7,blink=Math.sin(t*.73+j)>.995;
+  curve(ink,1.5,p=>{p.moveTo(7,y-11);p.quadraticCurveTo(20,y-15,31,y-10+(j===5?3:0))});
+  if(blink)curve(ink,1.6,p=>{p.moveTo(7,y);p.quadraticCurveTo(19,y+4,31,y-2)});
+  else{
+   hzShape(c,'#fbf6ef',ink,1,p=>{p.moveTo(6,y);p.bezierCurveTo(15,y-9,25,y-9,32,y-2);p.quadraticCurveTo(22,y+7,6,y)});
+   ell(c,19,y-.7,woman?5.5:4.5,woman?6:4.9,0,grad(19,y-7,19,y+6,[[0,mix(eyeCol,ink,.45)],[.55,eyeCol],[1,B]]),ink,.6);
+   ell(c,19,y-.7,1.8,3.7,0,ink);dot(c,17.2,y-3,1.4,'#fffefa');dot(c,21,y+2,.7,B);
+   curve(ink,1.6,p=>{p.moveTo(6,y);p.bezierCurveTo(15,y-9,25,y-9,32,y-2);p.lineTo(34,y-5)});
+  }
+  if(woman)ell(c,25,9,7,3.5,0,'#d683852d');
+  c.restore();
+ }
+ curve(shade,.9,p=>{p.moveTo(1,0);p.quadraticCurveTo(0,8,-3,10);p.lineTo(3,11)});
+ curve(woman?'#a96c74':mix(shade,ink,.35),.95,p=>{p.moveTo(-6,22);p.quadraticCurveTo(0,j===1?20:24,7,22)});
+ // Swept, angled, or layered bangs (not a shared zigzag silhouette).
+ const parted=[1,4,5,6,8].includes(j);
+ if(parted){
+  hzShape(c,hairGrad,ink,1.45,p=>{p.moveTo(-42,0);p.bezierCurveTo(-53,-27,-41,-62,-13,-72);p.bezierCurveTo(14,-82,48,-58,46,-20);p.quadraticCurveTo(44,-4,30,9);p.quadraticCurveTo(34,-14,22,-38);p.quadraticCurveTo(10,-20,1,-11);p.quadraticCurveTo(3,-33,-6,-49);p.quadraticCurveTo(-19,-17,-35,-5);p.lineTo(-39,9)});
+ }else{
+  hzShape(c,hairGrad,ink,1.45,p=>{p.moveTo(-43,3);p.bezierCurveTo(-57,-22,-45,-63,-15,-71);p.bezierCurveTo(17,-79,50,-57,45,-18);p.quadraticCurveTo(43,-2,35,8);p.lineTo(30,-16);p.quadraticCurveTo(20,-19,14,-34);p.quadraticCurveTo(7,-15,-3,-8);p.lineTo(-9,-30);p.quadraticCurveTo(-22,-13,-30,-10);p.lineTo(-35,6)});
+ }
+ for(let i=0;i<3;i++)curve((i%2?hairShadow:hairLight)+'a0',.9,p=>{p.moveTo(-33+i*11,-45-i*7);p.quadraticCurveTo(-10+i*15,-61,2+i*11,-42)});
+ if(shape==='bob'||long){
+  for(let side of [-1,1]){c.save();c.scale(side,1);const end=long?66+side*sway:37;
+   hzShape(c,hairGrad,ink,1.0,p=>{p.moveTo(35,-31);p.quadraticCurveTo(50,-3,44,17);p.quadraticCurveTo(45,30,50,end);p.quadraticCurveTo(29,end-13,30,9);p.quadraticCurveTo(29,-5,30,-19)});
+   curve(hairLight+'99',.9,p=>{p.moveTo(39,-26);p.quadraticCurveTo(38,9,43,end-9)});
+   c.restore();
+  }
+ }
+ // Signature accessories drawn as original motifs, not copied anime frames.
+ if(j===1){for(let side of [-1,1]){c.save();c.scale(side,1);hzShape(c,gold,ink,1,p=>{p.moveTo(35,-50);p.quadraticCurveTo(46,-68,41,-80);p.quadraticCurveTo(55,-69,49,-49)});c.restore()}}
+ if(j===2||j===7){symbol(c,h,34,-45,12,.2,t)}
+ if(j===3){for(let side of [-1,1]){ell(c,side*42,-9,7,14,0,darkFabric,ink,1.4);ell(c,side*43,-9,3.5,10,0,A,B,.9)}}
+ if(j===4){curve('#8c5d58',1.2,p=>{p.moveTo(26,-13);p.lineTo(23,7)})}
+ if(j===6){for(let side of [-1,1]){ell(c,side*19,-6,13,8,0,null,A,1.3);line(c,side*6,-6,0,-7,A,1)}}
+ if(j===8||j===9){for(let side of [-1,1]){line(c,side*34,5,side*36,23,A,1.4);hzGem(c,side*36,24,4,A,B,D)}}
+ if(j===9)hzCrown(c,0,-69,.48,A,B,D);
+ c.restore();
+ // Luminous highlights remain near the edges, leaving the face readable.
+ for(let i=0;i<9;i++){let side=i%2===0?-1:1,xx=200+side*(93+(i*29)%90),yy=(i*43+t*14)%211;star(c,xx,yy,1.5+Math.sin(t+i)**2*2.2,B+'b0')}
+}
+function dlPaint(c,x,t){
+ if(x.s===0)dlFrame(c,x,t);
+ else if(x.s===1)dlPortrait(c,x,t);
+ else if(x.s===2){plate(c,x.h,t);newDecor(c,x,t);}
+ else{bg(c,x.h);dlEffect(c,x,t);particles(c,x.h,t,30);}
+}
+
+function make(k,j,s,v){if(k===37&&j>0)return dlMake(j,s,v);if(k===37){const h=themes[k].slice(),[A,B,D,M]=hizukiPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n:roster[k][j][0],h,eto:false,price:hizukiPrices[s][v],label:hizukiNames[s][v]}}const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+(k>=25?wave2Labels:newLabels)[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
 let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0;
 const studioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function overlay(c,h,v,t){
@@ -6466,10 +6656,10 @@ function overlay(c,h,v,t){
  else for(let i=0;i<5;i++){let a=t*.4+i*T/5;dot(c,200+Math.cos(a)*153,124+Math.sin(a)*91,2.5,B)}
  c.restore()
 }
-function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.k===37){hizukiPaint(c,x,tt);return}if(x.maria){mariaPainters[x.s](c,x,tt);return}if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt);if(x.k>=13)newDecor(c,x,tt)}
+function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.k===37){if(x.j===0)hizukiPaint(c,x,tt);else dlPaint(c,x,tt);return}if(x.maria){mariaPainters[x.s](c,x,tt);return}if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt);if(x.k>=13)newDecor(c,x,tt)}
 function colorize(canvas,x){canvas.style.filter=x&&x.eto?owlFilters[x.v]:'none'}
 function drawAnimeEffect(canvas,x){ const e=canvas.getContext('2d');e.clearRect(0,0,600,260);if(x){
-  const h=x.h,v=x.v;if(x.k===37){hzSparks(e,h,t+v,28,true);hzFx(e,x,t+v,501,103,.69)}else if(x.maria){e.save();e.scale(1.5,1.05);mariaPetals(e,x,t+v,20);e.restore();e.save();e.translate(490,125);e.scale(.65,.65);e.translate(-200,-124);mariaFX(e,x,t+v);e.restore()}else if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
+  const h=x.h,v=x.v;if(x.k===37&&x.j===0){hzSparks(e,h,t+v,28,true);hzFx(e,x,t+v,501,103,.69)}else if(x.k===37){e.save();e.scale(1.5,1.05);particles(e,h,t+v,24);e.restore();dlEffect(e,x,t+v,503,103,.72)}else if(x.maria){e.save();e.scale(1.5,1.05);mariaPetals(e,x,t+v,20);e.restore();e.save();e.translate(490,125);e.scale(.65,.65);e.translate(-200,-124);mariaFX(e,x,t+v);e.restore()}else if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
   for(let i=0;i<4;i++){let a=t*.46+i*T/4;symbol(e,h,506+Math.cos(a)*52,100+Math.sin(a)*45,13+v*2,a*.22,t)}
   symbol(e,h,506,100+Math.sin(t*1.4)*6,31+v*2,Math.sin(t)*.09,t);e.restore()}
  }
@@ -6479,7 +6669,7 @@ function render(){
  if(!eaPCAnimeAllowed(k))return;
  for(let v=0;v<4;v++){const x=make(k,j,cat,v);paintArt(cx[v],x);colorize(cs[v],x)}
  colorize(banner,selected[1]);colorize(effectCanvas,selected[3]);colorize(avatar,selected[0]);colorize(nameplate,selected[2]);
- const bc=banner.getContext('2d');bc.clearRect(0,0,600,260);if(selected[1]){if(selected[1].k===37){hzDrawBannerTarget(bc,selected[1],t+selected[1].v*.9)}else{paintArt(temp,selected[1]);bc.drawImage(surface,0,23,400,173,0,0,600,260)}}else{bc.fillStyle='#263445';bc.fillRect(0,0,600,260)}
+ const bc=banner.getContext('2d');bc.clearRect(0,0,600,260);if(selected[1]){if(selected[1].k===37&&selected[1].j===0){hzDrawBannerTarget(bc,selected[1],t+selected[1].v*.9)}else{paintArt(temp,selected[1]);bc.drawImage(surface,0,23,400,173,0,0,600,260)}}else{bc.fillStyle='#263445';bc.fillRect(0,0,600,260)}
  drawAnimeEffect(effectCanvas,selected[3]);
  const a=avatar.getContext('2d');a.clearRect(0,0,180,180);if(selected[0]){paintArt(temp,selected[0]);a.drawImage(surface,110,34,180,180,0,0,180,180)}else{dot(a,90,90,90,'#344b61');dot(a,90,72,24,'#a3bbcf');ell(a,90,126,40,29,0,'#a3bbcf')}
  const n=nameplate.getContext('2d');n.clearRect(0,0,350,100);if(selected[2]){paintArt(temp,selected[2]);n.drawImage(surface,24,72,352,104,0,0,350,100)}else{n.fillStyle='#e8f1fa';n.font='bold 29px sans-serif';n.fillText(previewName(),9,43,332);n.fillStyle='#b3c8dd';n.font='14px sans-serif';n.fillText(previewRole(),10,69,332)}
@@ -6512,7 +6702,7 @@ function update(){
  }
  if(denied){denied.remove();for(const child of r.children)child.hidden=false;}
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cat)));
- q('[data-char]').textContent=roster[k][j][0];q('[data-collection]').textContent=themes[k][0];
+ q('[data-char]').textContent=roster[k][j][0];q('[data-collection]').textContent=k===37?roster[k][j][4]:themes[k][0];
  cards.forEach((b,v)=>{
   const x=make(k,j,cat,v),c=matching(x),on=selected[cat]?.id===x.id,equipped=actual[slotNames[cat]]===x.id;
   b.querySelector('b').textContent=x.label;b.querySelector('small').textContent=fmt(c?c.price_coins:x.price);
@@ -6594,7 +6784,7 @@ function paintExternal(view){
  for(const [slot,cv,x] of view.layers){
   colorize(cv,x);const c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
   if(slot==='effect'){drawAnimeEffect(cv,x);continue}
-  if(slot==='banner'&&x.k===37){hzDrawBannerTarget(c,x,t+x.v*.9);continue}
+  if(slot==='banner'&&x.k===37&&x.j===0){hzDrawBannerTarget(c,x,t+x.v*.9);continue}
   artPlateBackground=slot==='nameplate';
   try{paintArt(temp,x)}finally{artPlateBackground=false}
   if(slot==='banner')c.drawImage(surface,0,23,400,173,0,0,600,260);
