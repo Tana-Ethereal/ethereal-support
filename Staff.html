@@ -6888,10 +6888,170 @@ function dlPaint(c,x,t){
 
 
 const bhLabels=[["Crest Ring","Draconic Orbit","Royal Sigil","Astral Halo"],["Illustrated Portrait","Moonlit Kingdom","Ember Ascension","Celestial Dawn"],["Signature","Royal Emblem","Ancient Seal","Ascendant Crest"],["Dragon Sparks","Floating Sigils","Radiant Wings","Astral Finale"]];
+// Amira-specific original cel-shaded portraits and Cyber Monday motion.
+// Keep existing catalogue keys and commercial metadata unchanged.
+const amiraStyles=[
+ ['#17152d','#4c305b','#d998cf','#fde9ff','#fde0ed','#a45b9f','#72d3e3'],
+ ['#06132d','#16396a','#43ecf7','#e3fcff','#ebffff','#6ab6d7','#ff81bf'],
+ ['#200b25','#561c43','#fa657d','#ffe9ef','#fff0f4','#c48fae','#ffb7d3'],
+ ['#102134','#326577','#78f6e3','#f3fff8','#f4fffc','#78b9ce','#c7a1fa']
+];
+function isAmira(x){return x.k===39&&x.j===0}
+function amiraGradient(c,x0,y0,x1,y1,stops){const g=c.createLinearGradient(x0,y0,x1,y1);for(const [n,col] of stops)g.addColorStop(n,col);return g}
+function amiraStroke(c,col,w,draw){c.beginPath();draw(c);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
+function amiraCrest(c,x,t,cx,cy,scale=1){
+ const A=x.h[3],B=x.h[4],D=x.h[1],v=x.v;
+ c.save();c.translate(cx,cy);c.scale(scale,scale);
+ gl(c,0,0,96,A);c.save();c.rotate(t*.09*(v===2?-1:1));
+ for(let i=0;i<12;i++){c.save();c.rotate(i*T/12);
+   const z=i%3===0?9:4;
+   poly(c,[[-2,-66],[-2,-66-z],[2,-69-z],[2,-66]],A+'bb');
+   line(c,-6,-62,6,-62,B+'90',1.1);c.restore();
+ }
+ c.setLineDash([23,8,4,7]);ell(c,0,0,72,72,0,null,A+'c0',2.1);
+ c.setLineDash([]);ell(c,0,0,64,64,0,null,B+'85',.9);
+ c.restore();
+ for(let i=0;i<6;i++){const q=t*.29+i*T/6;diamond(c,Math.cos(q)*77,Math.sin(q)*77,3.3,B)}
+ c.restore();
+}
+function amiraWings(c,x,t,cx,cy,s=1){
+ const A=x.h[3],B=x.h[4],D=x.h[1],v=x.v;
+ c.save();c.translate(cx,cy);c.scale(s,s);
+ for(const side of [-1,1]){
+   c.save();c.scale(side,1);let pulse=Math.sin(t*.85+side*.3)*5;
+   c.rotate(side*.012*Math.sin(t*.9));
+   const g=amiraGradient(c,10,20,150,-70,[[0,'#30233d'],[.4,D],[.72,'#0c1023'],[1,A]]);
+   hzShape(c,g,A+'c5',1.3,p=>{p.moveTo(10,35);p.bezierCurveTo(24,-7,64,-55,145,-83+pulse);p.bezierCurveTo(135,-65,119,-43,123,-34);p.quadraticCurveTo(140,-32,165,-45);p.bezierCurveTo(153,-16,121,6,111,19);p.quadraticCurveTo(141,13,154,32);p.quadraticCurveTo(113,34,103,59);p.quadraticCurveTo(65,44,48,65);p.quadraticCurveTo(20,55,10,35)});
+   hzShape(c,A+'24',null,0,p=>{p.moveTo(22,32);p.quadraticCurveTo(70,-37,145,-83+pulse);p.quadraticCurveTo(112,-33,103,-26);p.quadraticCurveTo(56,13,22,32)});
+   amiraStroke(c,B+'d5',1.5,p=>{p.moveTo(23,30);p.bezierCurveTo(56,-15,83,-45,145,-83+pulse)});
+   amiraStroke(c,A+'a0',1.1,p=>{p.moveTo(35,34);p.quadraticCurveTo(91,-23,123,-34);p.moveTo(48,41);p.quadraticCurveTo(84,12,111,19);p.moveTo(63,50);p.quadraticCurveTo(89,30,103,59)});
+   if(v===1||v===3){for(let i=0;i<3;i++){let xx=83+i*15,yy=-26+i*17;line(c,xx,yy,xx+14,yy-8,A+'b0',1.5);diamond(c,xx+16,yy-9,2.8,B)}}
+   c.restore();
+ }
+ c.restore();
+}
+function amiraFigure(c,x,t,H){
+ const v=x.v,[night,middle,A,B,hair,hairShade,tip]=amiraStyles[v];
+ const power=v!==0,ink='#27374b',skin='#f7e5dc',skinShade='#b9a4bb',red=v===0?'#ba7dbe':'#fa536b';
+ const scale=H===173?(power?.73:.77):1.02;
+ c.save();c.translate(200,(H===173?(power?88:77):(power?120:100))+Math.sin(t*1.13)*1.4);c.scale(scale,scale);
+ const draw=(fill,stroke,width,p)=>hzShape(c,fill,stroke,width,p);
+ const grad=(x,y,X,Y,stops)=>amiraGradient(c,x,y,X,Y,stops);
+ const strand=grad(-20,-65,83,143,[[0,hair],[.27,'#f6fbff'],[.50,hairShade],[.77,hair],[1,tip]]);
+ const locks=(side)=>{
+  c.save();c.scale(side,1);const drift=Math.sin(t*.85+side*.7)*7;
+  draw(strand,ink,1.15,p=>{p.moveTo(16,-62);p.bezierCurveTo(52,-65,64,-30,65,12);p.bezierCurveTo(76,63,133+drift,89,152+drift,117);p.bezierCurveTo(128+drift,110,103+drift,109,93,95);p.bezierCurveTo(102,127,123+drift,147,150+drift,162);p.bezierCurveTo(104+drift,155,76,144,61,119);p.bezierCurveTo(51,143,60,157,71,174);p.bezierCurveTo(14,155,10,94,12,43);p.bezierCurveTo(15,6,6,-37,16,-62)});
+  draw(grad(30,-35,140,155,[[0,'#ffffffd8'],[.5,hair+'d0'],[1,tip+'da']]),null,0,p=>{p.moveTo(32,-51);p.bezierCurveTo(60,-17,45,34,87,76);p.bezierCurveTo(111+drift,99,132+drift,102,143+drift,115);p.bezierCurveTo(99+drift,99,85,95,68,73);p.bezierCurveTo(42,41,34,-19,32,-51)});
+  draw(hairShade+'80',null,0,p=>{p.moveTo(26,17);p.bezierCurveTo(53,84,44,128,80,156);p.bezierCurveTo(38,136,24,70,26,17)});
+  for(let i=0;i<3;i++)amiraStroke(c,(i===1?tip:hair)+'b0',i===0?1.6:.8,p=>{p.moveTo(38+i*5,-29);p.bezierCurveTo(55+i*10,32,52+i*14,86,99+drift+i*13,119+i*12)});
+  c.restore();
+ };
+ locks(-1);locks(1);
+ // A fitted ceremonial high-neck outfit, with a crystal core and original red sigils.
+ const armor=grad(-52,40,75,137,[[0,B],[.31,'#ffffff'],[.53,hairShade],[.67,hair],[1,middle]]);
+ const suit=power?armor:grad(-46,32,64,130,[[0,'#bf8cbe'],[.38,'#704a81'],[.74,'#302441'],[1,'#b278ac']]);
+ draw(suit,ink,1.8,p=>{p.moveTo(-20,34);p.bezierCurveTo(-34,39,-58,48,-72,64);p.bezierCurveTo(-86,88,-80,117,-92,151);p.lineTo(92,151);p.bezierCurveTo(80,117,86,88,72,64);p.bezierCurveTo(58,48,34,39,20,34);p.closePath()});
+ draw(grad(-18,20,20,56,[[0,skinShade],[.52,skin],[1,'#dfc9cc']]),ink,1.1,p=>{p.moveTo(-13,21);p.lineTo(-14,39);p.quadraticCurveTo(0,55,14,39);p.lineTo(13,21)});
+ for(const side of [-1,1]){c.save();c.scale(side,1);
+  draw(power?hairShade:'#453458',ink,1.25,p=>{p.moveTo(15,40);p.quadraticCurveTo(32,41,57,52);p.lineTo(73,73);p.lineTo(60,88);p.quadraticCurveTo(40,66,19,51);p.closePath()});
+  draw(power?armor:'#b48abf',ink,.9,p=>{p.moveTo(21,42);p.quadraticCurveTo(41,39,60,54);p.lineTo(68,68);p.lineTo(47,64);p.lineTo(22,48)});
+  draw(power?hairShade+'b0':'#211c3a',ink,.75,p=>{p.moveTo(43,81);p.lineTo(55,91);p.lineTo(43,119);p.lineTo(35,144);p.lineTo(15,144);p.quadraticCurveTo(23,113,43,81)});
+  if(power)amiraStroke(c,red,2.0,p=>{p.moveTo(20,54);p.lineTo(29,65);p.lineTo(24,76);p.lineTo(36,88);p.lineTo(30,104);p.lineTo(42,119);p.lineTo(34,140)});
+  else amiraStroke(c,A+'cc',1.5,p=>{p.moveTo(31,50);p.quadraticCurveTo(50,79,35,106);p.lineTo(25,141)});
+  c.restore();
+ }
+ // Standing collar, center gem, and small geometric tracery.
+ draw(power?B:'#9f6da9',ink,1.2,p=>{p.moveTo(-19,33);p.lineTo(-21,45);p.lineTo(-9,57);p.lineTo(0,52);p.lineTo(9,57);p.lineTo(21,45);p.lineTo(19,33);p.lineTo(9,40);p.lineTo(-9,40)});
+ gl(c,0,62,20,A);diamond(c,0,62,10,ink);diamond(c,0,62,7,A);diamond(c,0,59,3,B);
+ if(power){amiraStroke(c,red,1.7,p=>{p.moveTo(0,74);p.lineTo(0,95);p.lineTo(-10,106);p.lineTo(0,122);p.lineTo(10,106);p.lineTo(0,95)});diamond(c,0,132,4,red)}
+ // Face and ears. Smaller almond-shaped eyes and a calm, focused expression.
+ for(const side of [-1,1]){c.save();c.scale(side,1);
+ draw(skin,ink,.85,p=>{p.moveTo(29,-14);p.quadraticCurveTo(46,-25,41,-8);p.quadraticCurveTo(40,4,31,7)});
+ c.restore()}
+ const face=grad(-34,-30,30,40,[[0,'#fff6e9'],[.54,skin],[.82,'#e9ccd2'],[1,'#ceb0bf']]);
+ draw(face,ink,1.25,p=>{p.moveTo(-33,-36);p.bezierCurveTo(-38,-17,-34,11,-23,24);p.quadraticCurveTo(-12,36,0,39);p.quadraticCurveTo(13,36,23,25);p.bezierCurveTo(35,8,39,-17,33,-36);p.quadraticCurveTo(0,-62,-33,-36)});
+ for(const side of [-1,1]){c.save();c.scale(side,1);
+ let blink=Math.sin(t*.83)>.996?.10:1;
+ const yy=-5;
+ if(blink>.2){
+ draw('#fffbf9',ink,1.0,p=>{p.moveTo(5,yy);p.quadraticCurveTo(15,yy-9,27,yy-6);p.quadraticCurveTo(26,yy+4,17,yy+5);p.quadraticCurveTo(10,yy+4,5,yy)});
+ ell(c,17,yy-1,4.5,5.6,0,red,'#6f314b',.65);ell(c,17,yy-1,1.65,4,0,'#421c38');dot(c,15,yy-3,1.4,'#fff');
+ }else amiraStroke(c,ink,1.4,p=>{p.moveTo(5,yy);p.quadraticCurveTo(15,yy+4,27,yy-4)});
+ amiraStroke(c,ink,1.45,p=>{p.moveTo(5,yy-1);p.quadraticCurveTo(17,yy-9,28,yy-6);p.lineTo(30,yy-8)});
+ amiraStroke(c,'#8d7b92',1.3,p=>{p.moveTo(6,yy-13);p.quadraticCurveTo(18,yy-19,28,yy-16)});
+ c.restore();}
+ amiraStroke(c,'#af8e9e',.95,p=>{p.moveTo(1,2);p.quadraticCurveTo(-1,9,-3,11);p.lineTo(2,12)});
+ amiraStroke(c,'#9c708c',1.1,p=>{p.moveTo(-5,22);p.quadraticCurveTo(0,20,5,22)});
+ // Crown of long swept fringe, distinct from the standard studio template.
+ draw(grad(-38,-62,42,18,[[0,'#fff'],[.33,hair],[.69,hairShade],[1,hair]]),ink,1.3,p=>{p.moveTo(-43,-8);p.bezierCurveTo(-53,-44,-29,-75,-2,-74);p.bezierCurveTo(25,-79,51,-55,45,-14);p.quadraticCurveTo(41,-23,28,-35);p.quadraticCurveTo(31,-12,19,-1);p.quadraticCurveTo(24,-22,8,-37);p.bezierCurveTo(6,-16,19,4,8,12);p.bezierCurveTo(-6,14,-12,-9,-11,-28);p.quadraticCurveTo(-26,-16,-36,4);p.quadraticCurveTo(-28,-24,-31,-35);p.quadraticCurveTo(-40,-24,-43,-8)});
+ draw('#ffffffa0',null,0,p=>{p.moveTo(-34,-43);p.quadraticCurveTo(-20,-72,0,-69);p.quadraticCurveTo(-14,-57,-22,-37);p.quadraticCurveTo(-24,-49,-34,-43)});
+ for(let i=0;i<3;i++)amiraStroke(c,hairShade+'9c',.85,p=>{p.moveTo(-9+i*12,-66);p.quadraticCurveTo(7+i*9,-48,12+i*6,-27)});
+ for(const side of [-1,1]){c.save();c.scale(side,1);let sway=Math.sin(t+side)*2.5;
+  draw(grad(31,-39,54,42,[[0,hair],[.46,'#fff7ff'],[.76,hairShade],[1,tip]]),ink,1.0,p=>{p.moveTo(35,-43);p.bezierCurveTo(54,-24,50,-2,49,21);p.bezierCurveTo(48,38,38+sway,51,26+sway,48);p.bezierCurveTo(36,42,35,26,35,16);p.quadraticCurveTo(27,-14,35,-43)});
+  if(power){
+   const horn=grad(25,-56,76,-100,[[0,'#151726'],[.4,'#45304a'],[.68,'#79627a'],[1,'#181929']]);
+   draw(horn,ink,1.3,p=>{p.moveTo(32,-52);p.bezierCurveTo(48,-63,69,-76,65,-92);p.bezierCurveTo(63,-102,72,-109,81,-106);p.bezierCurveTo(71,-98,82,-90,76,-77);p.bezierCurveTo(67,-57,53,-50,38,-43);p.closePath()});
+   amiraStroke(c,B+'a0',1.2,p=>{p.moveTo(42,-54);p.bezierCurveTo(62,-65,71,-78,70,-91)});
+   for(let i=0;i<3;i++)amiraStroke(c,A+'9c',.8,p=>{p.moveTo(47+i*6,-58-i*7);p.lineTo(52+i*5,-52-i*8)});
+  }else{diamond(c,42,-34,7,A);star(c,42,-34,4,B)}
+  c.restore();
+ }
+ c.restore();
+}
+function amiraBanner(c,x,t,H=248){
+ const [night,middle,A,B]=amiraStyles[x.v],v=x.v;
+ const g=amiraGradient(c,0,0,400,H,[[0,night],[.46,middle],[1,night]]);
+ c.fillStyle=g;c.fillRect(0,0,400,H);
+ gl(c,200,H*.47,175,A);
+ // A luminous technical grid and a layered depth field, with clear portrait focus.
+ for(let i=0;i<12;i++){let yy=(i*21-t*9%21+21)%H;line(c,0,yy,400,yy,A+'12',.8)}
+ for(let i=0;i<9;i++){const xx=i*49+4;line(c,xx,0,xx,H,A+'0c',.8)}
+ for(const side of [-1,1]){
+  const xx=200+side*161;
+  for(let i=0;i<3;i++){let u=xx-side*i*12,yy=H*(.24+i*.22);
+    amiraStroke(c,A+'55',1.1,p=>{p.moveTo(u,yy-19);p.lineTo(u,yy);p.lineTo(u-side*11,yy+11);p.lineTo(u-side*11,yy+21)});
+    dot(c,u-side*11,yy+21,2.2,B);
+  }
+ }
+ amiraCrest(c,x,t,200,H*.43,H===173?.78:1.1);
+ if(v!==0){
+  amiraWings(c,x,t,200,H*.54,H===173?.91:1.06);
+  if(v===2){for(const side of [-1,1]){c.save();c.translate(200+side*100,H*.48);c.scale(side,1);c.globalAlpha=.35+.23*Math.sin(t*.8)**2;amiraStroke(c,A,1.4,p=>{p.moveTo(38,-62);p.lineTo(7,-40);p.lineTo(22,-31);p.lineTo(-5,-9);p.lineTo(15,1);p.lineTo(-10,31)});c.restore()}}
+  if(v===3){ell(c,200,H*.21,51,12,0,null,B+'a0',1);ell(c,200,H*.21,55,15,0,null,A+'a0',1.8);for(let i=0;i<8;i++){let q=i*T/8+t*.11;star(c,200+Math.cos(q)*57,H*.21+Math.sin(q)*17,2.3,B)}}
+ }
+ else{for(let i=0;i<6;i++){const q=i*T/6+t*.15;star(c,200+Math.cos(q)*125,H*.44+Math.sin(q)*75,3.5,B)}}
+ amiraFigure(c,x,t,H);
+ for(let i=0;i<27;i++){let px=((i*79+t*(12+i%5))%400+400)%400,py=((i*47-t*(9+i%4))%H+H)%H;
+  if(Math.abs(px-200)<55&&py<H*.67)continue;
+  c.globalAlpha=.32+.55*Math.sin(t*.9+i)**2;
+  if(i%4===0){line(c,px-4,py+3,px+7,py-5,A,1.5);dot(c,px+7,py-5,1.6,B)}else diamond(c,px,py,1.6+i%3,B);
+ }
+ c.globalAlpha=1;
+ // Non-flashing animated accent at both edges.
+ for(const side of [-1,1]){const px=200+side*181;line(c,px,H*.11,px,H*.87,A+'99',1.4);diamond(c,px,H*.11,3,B);diamond(c,px,H*.87,3,B)}
+}
+function amiraFx(c,x,t,cx=200,cy=124,s=1){
+ const A=x.h[3],B=x.h[4];
+ c.save();c.translate(cx,cy);c.scale(s,s);
+ amiraCrest(c,x,t,0,0,.66);
+ if(x.v!==0)amiraWings(c,x,t,0,6,.48);
+ diamond(c,0,0,20,A);diamond(c,0,0,14,B);diamond(c,0,0,10,x.h[1]);star(c,0,0,8,B);
+ for(let i=0;i<10;i++){let q=t*.25+i*T/10;star(c,Math.cos(q)*52,Math.sin(q)*51,2.8,B)}
+ c.restore();
+}
+function amiraPaint(c,x,t){
+ const h=x.h,A=h[3],B=h[4];
+ if(x.s===1){amiraBanner(c,x,t);return}
+ if(x.s===0){frame(c,h,t);amiraCrest(c,x,t,200,124,1.03);for(const side of [-1,1]){c.save();c.translate(200,124);c.scale(side,1);poly(c,[[75,-34],[87,-21],[90,3],[80,-4],[74,-17]],A,B,1);c.restore()}}
+ else if(x.s===2){plate(c,h,t);newDecor(c,x,t);for(const side of [-1,1]){c.save();c.translate(200,124);c.scale(side,1);poly(c,[[135,-39],[153,-31],[160,-12],[153,-17],[143,-31]],A+'bd',B+'c0',.9);c.restore()}}
+ else{bg(c,h);amiraFx(c,x,t);particles(c,h,t,26)}
+}
+
 function bhMake(k,j,s,v){
  const [n,kind,a,b,signature]=roster[k][j],base=themes[k];
  const A=[a,mix(a,'#8b8cce',.44),mix(a,'#e89f62',.46),mix(a,b,.45)][v];
  const B=mix(b,A,.10),D=mix(base[1],a,.12+v*.035),M=mix(base[2],A,.27+v*.05);
+ if(k===39&&j===0){const [d,m,a,b]=amiraStyles[v];return {id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h:[signature,d,m,a,b,'circuit',[]],eto:false,price:3000000,label:signature+' '+bhLabels[s][v]};}
  return {id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h:[signature,D,M,A,B,kind,[]],eto:false,price:3000000,label:signature+' '+bhLabels[s][v]};
 }
 function bhScenery(c,x,t){
@@ -6964,6 +7124,7 @@ function bhEffect(c,x,t,cx=200,cy=124,scale=1){
  c.restore();
 }
 function bhPaint(c,x,t){
+ if(isAmira(x)){amiraPaint(c,x,t);return;}
  const h=x.h,A=h[3],B=h[4],D=h[1];
  if(x.s===1){animePortrait(c,x,t);return}
  if(x.s===0){
@@ -6991,7 +7152,7 @@ function overlay(c,h,v,t){
 function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.k>=38){bhPaint(c,x,tt);return}if(x.k===37){if(x.j===0)hizukiPaint(c,x,tt);else dlPaint(c,x,tt);return}if(x.maria){mariaPainters[x.s](c,x,tt);return}if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt);if(x.k>=13)newDecor(c,x,tt)}
 function colorize(canvas,x){canvas.style.filter=x&&x.eto?owlFilters[x.v]:'none'}
 function drawAnimeEffect(canvas,x){ const e=canvas.getContext('2d');e.clearRect(0,0,600,260);if(x){
-  const h=x.h,v=x.v;if(x.k===37&&x.j===0){hzSparks(e,h,t+v,28,true);hzFx(e,x,t+v,501,103,.69)}else if(x.k===37){e.save();e.scale(1.5,1.05);particles(e,h,t+v,24);e.restore();dlEffect(e,x,t+v,503,103,.72)}else if(x.k>=38){e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();bhEffect(e,x,t+v,501,103,.65)}else if(x.maria){e.save();e.scale(1.5,1.05);mariaPetals(e,x,t+v,20);e.restore();e.save();e.translate(490,125);e.scale(.65,.65);e.translate(-200,-124);mariaFX(e,x,t+v);e.restore()}else if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
+  const h=x.h,v=x.v;if(x.k===37&&x.j===0){hzSparks(e,h,t+v,28,true);hzFx(e,x,t+v,501,103,.69)}else if(x.k===37){e.save();e.scale(1.5,1.05);particles(e,h,t+v,24);e.restore();dlEffect(e,x,t+v,503,103,.72)}else if(isAmira(x)){e.save();e.scale(1.5,1.05);particles(e,h,t+v,22);e.restore();amiraFx(e,x,t+v,501,103,.72)}else if(x.k>=38){e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();bhEffect(e,x,t+v,501,103,.65)}else if(x.maria){e.save();e.scale(1.5,1.05);mariaPetals(e,x,t+v,20);e.restore();e.save();e.translate(490,125);e.scale(.65,.65);e.translate(-200,-124);mariaFX(e,x,t+v);e.restore()}else if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
   for(let i=0;i<4;i++){let a=t*.46+i*T/4;symbol(e,h,506+Math.cos(a)*52,100+Math.sin(a)*45,13+v*2,a*.22,t)}
   symbol(e,h,506,100+Math.sin(t*1.4)*6,31+v*2,Math.sin(t)*.09,t);e.restore()}
  }
@@ -7001,7 +7162,7 @@ function render(){
  if(!eaPCAnimeAllowed(k))return;
  for(let v=0;v<4;v++){const x=make(k,j,cat,v);paintArt(cx[v],x);colorize(cs[v],x)}
  colorize(banner,selected[1]);colorize(effectCanvas,selected[3]);colorize(avatar,selected[0]);colorize(nameplate,selected[2]);
- const bc=banner.getContext('2d');bc.clearRect(0,0,600,260);if(selected[1]){if(selected[1].k===37&&selected[1].j===0){hzDrawBannerTarget(bc,selected[1],t+selected[1].v*.9)}else{paintArt(temp,selected[1]);bc.drawImage(surface,0,23,400,173,0,0,600,260)}}else{bc.fillStyle='#263445';bc.fillRect(0,0,600,260)}
+ const bc=banner.getContext('2d');bc.clearRect(0,0,600,260);if(selected[1]){if(selected[1].k===37&&selected[1].j===0){hzDrawBannerTarget(bc,selected[1],t+selected[1].v*.9)}else if(isAmira(selected[1])){bc.save();try{bc.scale(600/400,260/173);amiraBanner(bc,selected[1],t+selected[1].v*.9,173)}finally{bc.restore()}}else{paintArt(temp,selected[1]);bc.drawImage(surface,0,23,400,173,0,0,600,260)}}else{bc.fillStyle='#263445';bc.fillRect(0,0,600,260)}
  drawAnimeEffect(effectCanvas,selected[3]);
  const a=avatar.getContext('2d');a.clearRect(0,0,180,180);if(selected[0]){paintArt(temp,selected[0]);a.drawImage(surface,110,34,180,180,0,0,180,180)}else{dot(a,90,90,90,'#344b61');dot(a,90,72,24,'#a3bbcf');ell(a,90,126,40,29,0,'#a3bbcf')}
  const n=nameplate.getContext('2d');n.clearRect(0,0,350,100);if(selected[2]){paintArt(temp,selected[2]);n.drawImage(surface,24,72,352,104,0,0,350,100)}else{n.fillStyle='#e8f1fa';n.font='bold 29px sans-serif';n.fillText(previewName(),9,43,332);n.fillStyle='#b3c8dd';n.font='14px sans-serif';n.fillText(previewRole(),10,69,332)}
