@@ -2550,7 +2550,7 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
  <div class="lp-actions"><button type="button" data-equipped>Show equipped</button><button type="button" data-unequip hidden>Unequip category</button></div>
  <p class="lp-status" data-status role="status" aria-live="polite"></p>
 </div>
-<div class="lp-filters"><div><label for="lp-anime">Anime / Collection</label><select id="lp-anime"><option value="0">Tokyo Ghoul</option><option value="1">Fire Force</option><option value="2">Solo Leveling</option><option value="3">Akame ga Kill!</option><option value="4">Demon Slayer</option><option value="5">Sword Art Online</option><option value="6">Gachiakuta</option><option value="7">Overlord</option><option value="8">BLUE LOCK</option><option value="9">Tower of God</option><option value="10">Clevatess</option><option value="11">I've Been Killing Slimes</option><option value="12">Maria Vampira</option><option value="13">DAN DA DAN · NEW</option><option value="14">Hell&#x27;s Paradise · NEW</option><option value="15">WIND BREAKER · NEW</option><option value="16">Dead Mount Death Play · NEW</option><option value="17">I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability · NEW</option><option value="18">Tokyo Revengers · NEW</option><option value="19">Re:Monster · NEW</option><option value="20">Sasaki and Peeps · NEW</option><option value="21">The Promised Neverland · NEW</option><option value="22">The Unwanted Undead Adventurer · NEW</option><option value="23">Skeleton Knight in Another World · NEW</option><option value="24">Watari-kun&#x27;s ****** Is about to Collapse · NEW</option><option value="25">Kill la Kill · NEW</option><option value="26">Platinum End · NEW</option><option value="27">Wandering Witch: The Journey of Elaina · NEW</option><option value="28">Fate/Grand Order · NEW</option><option value="29">Gods&#x27; Games We Play · NEW</option><option value="30">Metallic Rouge · NEW</option><option value="31">Takt op.Destiny · NEW</option><option value="32">Studio Apartment, Good Lighting, Angel Included · NEW</option><option value="33">Black Rock Shooter · NEW</option><option value="34">Train to the End of the World · NEW</option><option value="35">Fate/Grand Carnival · NEW</option><option value="36">GREAT PRETENDER razbliuto · NEW</option><option value="37">Demon Lord 2099 · NEW</option></select></div><div><label for="lp-character">Character</label><select id="lp-character"><option value="0">Eto Yoshimura</option></select></div></div>
+<div class="lp-filters"><div><label for="lp-anime">Anime / Collection</label><select id="lp-anime"><option value="0">Tokyo Ghoul</option><option value="1">Fire Force</option><option value="2">Solo Leveling</option><option value="3">Akame ga Kill!</option><option value="4">Demon Slayer</option><option value="5">Sword Art Online</option><option value="6">Gachiakuta</option><option value="7">Overlord</option><option value="8">BLUE LOCK</option><option value="9">Tower of God</option><option value="10">Clevatess</option><option value="11">I've Been Killing Slimes</option><option value="12">Maria Vampira</option><option value="13">DAN DA DAN · NEW</option><option value="14">Hell&#x27;s Paradise · NEW</option><option value="15">WIND BREAKER · NEW</option><option value="16">Dead Mount Death Play · NEW</option><option value="17">I Was Reincarnated as the 7th Prince so I Can Take My Time Perfecting My Magical Ability · NEW</option><option value="18">Tokyo Revengers · NEW</option><option value="19">Re:Monster · NEW</option><option value="20">Sasaki and Peeps · NEW</option><option value="21">The Promised Neverland · NEW</option><option value="22">The Unwanted Undead Adventurer · NEW</option><option value="23">Skeleton Knight in Another World · NEW</option><option value="24">Watari-kun&#x27;s ****** Is about to Collapse · NEW</option><option value="25">Kill la Kill · NEW</option><option value="26">Platinum End · NEW</option><option value="27">Wandering Witch: The Journey of Elaina · NEW</option><option value="28">Fate/Grand Order · NEW</option><option value="29">Gods&#x27; Games We Play · NEW</option><option value="30">Metallic Rouge · NEW</option><option value="31">Takt op.Destiny · NEW</option><option value="32">Studio Apartment, Good Lighting, Angel Included · NEW</option><option value="33">Black Rock Shooter · NEW</option><option value="34">Train to the End of the World · NEW</option><option value="35">Fate/Grand Carnival · NEW</option><option value="36">GREAT PRETENDER razbliuto · NEW</option><option value="37">Demon Lord 2099</option><option value="38">Shingeki no Bahamut: Virgin Soul · NEW</option><option value="39">Shingeki no Bahamut: Genesis · NEW</option></select></div><div><label for="lp-character">Character</label><select id="lp-character"><option value="0">Eto Yoshimura</option></select></div></div>
 <div class="lp-row"><h2 data-char>Eto Yoshimura</h2><span style="color:#acbfd2;font-size:12px">16 cosmetics</span></div>
 <div class="lp-tabs" role="group" aria-label="Cosmetic categories"><button type="button" class="cursor-interaction" data-tab="0" aria-pressed="true">Frames</button><button type="button" class="cursor-interaction" data-tab="1" aria-pressed="false">Banners</button><button type="button" class="cursor-interaction" data-tab="2" aria-pressed="false">Nameplates</button><button type="button" class="cursor-interaction" data-tab="3" aria-pressed="false">Effects</button></div>
 <div class="lp-grid">
@@ -5400,25 +5400,25 @@ function eaPCOpenDetail(id){const c=eaPCState?.catalog.find(x=>x.id===id);if(!c|
 
 const eaPCPrices=[10000,20000,30000,40000,50000],eaPCFormat=n=>Number(n).toLocaleString('en-US');
 const eaPCWalletNumber=n=>Number.isSafeInteger(n)&&n>=0;
-const eaPCPaid=c=>c?.availability==='paid'&&(eaPCPrices.includes(c.price_coins)||(c.price_coins===3000000&&typeof c.id==='string'&&/^anime_v17_37-[0-9]-[0-3]-[0-3]$/.test(c.id)));
+const eaPCPaid=c=>c?.availability==='paid'&&(eaPCPrices.includes(c.price_coins)||(c.price_coins===3000000&&typeof c.id==='string'&&/^anime_v17_3[7-9]-[0-9]-[0-3]-[0-3]$/.test(c.id)));
 function eaPCFiltered(){
  const query=$('ea-pc-search').value.trim().toLowerCase(),filter=$('ea-pc-filter').value||'all',price=Number($('ea-pc-price-filter').value)||0;
  const order={free:0,paid:1,exclusive:2};
  return (eaPCState?.catalog||[]).filter(c=>!eaPCAnimeParts(c.id)&&c.slot===eaPCSlot&&(!query||(c.title+' '+(c.collection||'')).toLowerCase().includes(query))&&(!eaPCCollection||c.collection===eaPCCollection)&&(filter==='all'||(filter==='favorites'?eaPCFavorites.has(c.id):filter==='owned'?c.owned:c.availability===filter))&&(!price||c.price_coins===price)).sort((a,b)=>order[a.availability]-order[b.availability]||(a.price_coins||0)-(b.price_coins||0)||a.title.localeCompare(b.title));
 }
-// V17: only allow the 3,344 exact Anime Studio IDs inserted by the verified SQL.
+// V17: only allow the 3,664 exact Anime Studio IDs inserted by the verified SQL.
 function eaPCAnimeParts(id,slot){
  if(typeof id!=='string')return null;
- const m=/^anime_v17_(0|[1-9]|[12][0-9]|3[0-7])-([0-9])-([0-3])-([0-3])$/.exec(id);
+ const m=/^anime_v17_(0|[1-9]|[12][0-9]|3[0-9])-([0-9])-([0-3])-([0-3])$/.exec(id);
  if(!m)return null;
- const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,10,7,10],slots=['frame','banner','nameplate','effect'];
+ const p=m.slice(1).map(Number),sizes=[5,5,5,7,7,6,5,5,5,5,5,6,1,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,10,5,5,5,5,5,5,10,7,10,10,10],slots=['frame','banner','nameplate','effect'];
  return p[1]<sizes[p[0]]&&(!slot||slots[p[2]]===slot)?p:null;
 }
 const eaPCMaria=id=>typeof id==='string'&&/^anime_v17_12-0-[0-3]-[0-3]$/.test(id);
 const eaPCNormalRole=()=>['helper','head_helper','moderator'].includes(member?.role);
-const eaPCAnimeAllowed=k=>Number.isInteger(k)&&k>=0&&k<=37&&(member?.role==='owner'||(eaPCNormalRole()&&k!==12));
+const eaPCAnimeAllowed=k=>Number.isInteger(k)&&k>=0&&k<=39&&(member?.role==='owner'||(eaPCNormalRole()&&k!==12));
 const eaPCMayChoose=id=>{const parts=eaPCAnimeParts(id);return parts?eaPCAnimeAllowed(parts[0]):!(typeof id==='string'&&id.startsWith('anime_v17_'));};
-const eaPCAnimeCount=()=>member?.role==='owner'?3344:eaPCNormalRole()?3328:0;
+const eaPCAnimeCount=()=>member?.role==='owner'?3664:eaPCNormalRole()?3648:0;
 const eaPCValid=(id,slot)=>typeof id==='string'&&((Object.hasOwn(eaPCArt,id)&&eaPCArt[id]===slot)||!!eaPCAnimeParts(id,slot));
 function eaPCItems(value){
  const out={};
@@ -5792,7 +5792,9 @@ const themes=[
 ["Beyond the Last Station","#244650","#648578","#b3d498","#fff0c9","rail",["Beyond the Last Station Halo","Beyond the Last Station Portrait","Beyond the Last Station Signature","Beyond the Last Station Aura"]],
 ["Royal Carnival","#39284e","#935570","#f5b77c","#fff4c7","confetti",["Royal Carnival Halo","Royal Carnival Portrait","Royal Carnival Signature","Royal Carnival Aura"]],
 ["Velvet Caper","#18323c","#6b4d78","#e4a0cf","#ffe2b5","cards",["Velvet Caper Halo","Velvet Caper Portrait","Velvet Caper Signature","Velvet Caper Aura"]],
-["Solar Empress","#251709","#6e3c17","#e9b74d","#fff1b0","sunburst",["Solar Diadem","Golden Coronation","Golden Sovereign","Solar Halo"]]
+["Solar Empress","#251709","#6e3c17","#e9b74d","#fff1b0","sunburst",["Solar Diadem","Golden Coronation","Golden Sovereign","Solar Halo"]],
+["Dragon Kingdom","#211625","#783d51","#ed9d65","#ffe6b8","flame",["Dragon Crest","Royal Court","Dragonheart","Flame Aura"]],
+["Genesis of Legends","#151b30","#46436f","#91b5d6","#f2dfac","wing",["Ancient Crest","Twilight Ruins","Genesis Seal","Astral Aura"]]
 ];
 function dot(c,x,y,s,col){c.beginPath();c.arc(x,y,s,0,T);c.fillStyle=col;c.fill()}
 function ell(c,x,y,rx,ry,a,col,stroke,w=1){c.beginPath();c.ellipse(x,y,Math.max(.02,rx),Math.max(.02,ry),a,0,T);if(col){c.fillStyle=col;c.fill()}if(stroke){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}}
@@ -5964,7 +5966,9 @@ const roster=[
 [["Shizuru Chikura","rail","#b3d498","#fff0c9","Greenline Journey"],["Nadeshiko Hoshi","star","#f0bece","#fff1e2","Starry Route"],["Reimi Kuga","rail","#f3b87d","#fff0c1","Sunset Express"],["Akira Shinonome","tome","#92bee3","#e8f5ff","Quiet Compass"],["Yoka Nakatomi","moon","#e0b2e8","#fff0f4","Faraway Signal"]],
 [["Ritsuka Fujimaru","confetti","#f5b77c","#fff4c7","Carnival Master"],["Mash Kyrielight","confetti","#cbb1ff","#ffe7f8","Festival Aegis"],["Leonardo da Vinci","confetti","#e7ab85","#fff0cf","Colorful Invention"],["Nero Claudius","sunburst","#ff9b76","#fff0c5","Scarlet Spotlight"],["Artoria Pendragon","crown","#9dc5ff","#fff3c4","Festival Crown"],["Cú Chulainn","blade","#8eabff","#f0ddfc","Carnival Lancer"],["Jeanne d'Arc","feather","#d0b8f4","#fff3cf","Festival Saint"],["Jeanne d'Arc Alter","flame","#e7a2ca","#ffe5ca","Midnight Festival"],["Gilgamesh","crown","#f0c45d","#fff0b2","Golden Jubilee"],["Queen Medb","heart","#fb9bcf","#fff0e8","Royal Confetti"]],
 [["Dorothy","cards","#e4a0cf","#ffe2b5","Velvet Mirage"],["Jei","cards","#8bd2b0","#fff0d2","Jade Deception"],["Ai","cards","#f1ba83","#ffe9c8","Silk Escape"],["Lin","cards","#a4b8ec","#f5ecda","Indigo Gambit"],["Wan","cards","#d5bb80","#fff0ce","Golden Mirage"],["Sai","cards","#e999ba","#ffead6","Scarlet Cipher"],["Bin","cards","#8bc9cf","#e6fff4","Quiet Ace"]],
-[["Hizuki Reynard","sunburst","#e9b74d","#fff1b0","Solar Empress"],["Veltol Velvet Velsvalt","shadow","#a38af2","#e9ddff","Abyssal Sovereign"],["Machina Soleige","flame","#ef6f50","#ffdeb5","Crimson Inferno"],["Takahashi","circuit","#53d4e5","#dbfbff","Neon Cipher"],["Gram","blade","#78b0ee","#e5f4ff","Immortal Blade"],["Marcus","rune","#ce4360","#ffd9da","Crimson Dominion"],["Kinohara","crystal","#73d1c2","#e0fff0","Silent Edge"],["Tratte Götel","tome","#bd8ded","#f5e0ff","Arcane Archive"],["Mag Rosanta","moon","#d999ab","#ffe4ee","Twilight Oracle"],["Meldia","sunburst","#e5c66a","#fff5d2","Divine Dawn"]]
+[["Hizuki Reynard","sunburst","#e9b74d","#fff1b0","Solar Empress"],["Veltol Velvet Velsvalt","shadow","#a38af2","#e9ddff","Abyssal Sovereign"],["Machina Soleige","flame","#ef6f50","#ffdeb5","Crimson Inferno"],["Takahashi","circuit","#53d4e5","#dbfbff","Neon Cipher"],["Gram","blade","#78b0ee","#e5f4ff","Immortal Blade"],["Marcus","rune","#ce4360","#ffd9da","Crimson Dominion"],["Kinohara","crystal","#73d1c2","#e0fff0","Silent Edge"],["Tratte Götel","tome","#bd8ded","#f5e0ff","Arcane Archive"],["Mag Rosanta","moon","#d999ab","#ffe4ee","Twilight Oracle"],["Meldia","sunburst","#e5c66a","#fff5d2","Divine Dawn"]],
+[["Nina Drango","flame","#e66e6e","#ffd39c","Dragonheart"],["Charioce XVII","crown","#c4a65d","#fff0ca","Golden Monarch"],["Favaro Leone","wind","#d99e5e","#f7d2a7","Wandering Flame"],["Kaisar Lidfard","shield","#5e9cbd","#d3ebf2","Knight's Resolve"],["Azazel","shadow","#a177dd","#ecd1ff","Twilight Rebel"],["Rita","tome","#78a9da","#ddedff","Midnight Scholar"],["Jeanne d'Arc","sunburst","#edc56d","#fff1cc","Sacred Oath"],["Sofiel","feather","#88d4d5","#f1fff4","Heaven's Grace"],["Dias Bardolomew","blade","#879db7","#dce7fc","Silver Guard"],["Alessand Visponti","rune","#c492b1","#ffe0ef","Crimson Court"]],
+[["Amira","wing","#e594bc","#ffe6f7","Astral Wanderer"],["Favaro Leone","wind","#e9a263","#ffddac","Road of Embers"],["Kaisar Lidfard","shield","#7ab3e2","#e3f1ff","Silver Knight"],["Rita","tome","#77bdd0","#d5f7ff","Arcane Remedy"],["Jeanne d'Arc","sun","#e8c16f","#fff2c7","Heavenly Vow"],["Azazel","shadow","#9675ca","#e9d6fb","Abyssal Wing"],["Cerberus","flame","#e09ab5","#ffd8dd","Infernal Rose"],["Lucifer","feather","#c9c6f0","#fff0e0","Fallen Radiance"],["Belzebuth","rune","#bc7054","#ffe0b2","Obsidian Dominion"],["Gabriel","crystal","#a1d2e8","#f1fbff","Celestial Messenger"]]
 ];
 const owlTheme=["Crimson Owl","#111e1b","#180b15","#ed4b68","#a0b99b"];
 const oval=ell;
@@ -6016,7 +6020,9 @@ const portraitSpecs=[
 [["#956e4d","bob","#efd0b7","#977858","#586f82","collar"],["#d4b999","long","#f0d2c3","#96acbf","#7a728c","ribbon"],["#d9a76b","pony","#efc7b0","#b38962","#8a6e76","ribbon"],["#393b4c","bob","#efd3c4","#8699bb","#40586c","glasses"],["#654e60","long","#efd0c2","#af8dc6","#756281","collar"]],
 [["#df9667","bob","#f0ccb8","#b98f56","#d1cbd9","ribbon"],["#c29bc7","bob","#f0d5c8","#a18cd7","#6b5485","glasses"],["#684252","long","#efcbb5","#6d9bbd","#755966","ribbon"],["#e7c371","bun","#f1d3be","#7eb68c","#963e56","ribbon"],["#e4c578","bun","#efd5be","#7aaf9e","#4f6aa5","ribbon"],["#4655a4","spike","#e2b5a3","#d57d8e","#323f72","earrings"],["#e3c07a","braid","#f1d7c5","#979ed0","#65547e","ribbon"],["#d3cbd8","long","#efc9c4","#d4a46b","#4c344b","collar"],["#dfb346","spike","#e9c392","#d86c62","#967039","collar"],["#dc9cc7","long","#f4d7d0","#c78ab7","#935d88","ribbon"]],
 [["#3c2c3c","long","#b88270","#a3708c","#6b3a58","earrings"],["#3c3437","shag","#dfb49d","#847266","#35585f","collar"],["#9d694b","short","#edc6ac","#87675a","#7f5867","glasses"],["#414151","short","#e3baa1","#8198bb","#46516d","collar"],["#7d756e","short","#d9b5a1","#92846f","#62564e","glasses"],["#554051","bob","#e9c2b3","#ae8096","#69455e","earrings"],["#2f4247","short","#d0ab96","#779e9f","#43565f","collar"]],
-[["#e8c66b","twin","#eed0aa","#d9ad47","#d8ccab","ribbon"],["#23212f","long","#e2c2ad","#bc8af4","#2c203b","horns"],["#b94b70","long","#f0cfc2","#cf6274","#44293f","ribbon"],["#e8bf72","bob","#edcfb9","#60adcb","#273c51","headphones"],["#b9c5d7","shag","#e8cbb6","#80a4c5","#354556","scar"],["#5c4a55","short","#d9b9a9","#b54d60","#322435","collar"],["#2c4550","long","#edd0c4","#7bb9b9","#303b4c","glasses"],["#e0c4b6","bob","#f3d5c6","#a37dd6","#514271","ribbon"],["#52425f","long","#edd0cf","#c27c9d","#49334e","earrings"],["#f0d07b","long","#ebcfaa","#d0a242","#d8cfbb","earrings"]]
+[["#e8c66b","twin","#eed0aa","#d9ad47","#d8ccab","ribbon"],["#23212f","long","#e2c2ad","#bc8af4","#2c203b","horns"],["#b94b70","long","#f0cfc2","#cf6274","#44293f","ribbon"],["#e8bf72","bob","#edcfb9","#60adcb","#273c51","headphones"],["#b9c5d7","shag","#e8cbb6","#80a4c5","#354556","scar"],["#5c4a55","short","#d9b9a9","#b54d60","#322435","collar"],["#2c4550","long","#edd0c4","#7bb9b9","#303b4c","glasses"],["#e0c4b6","bob","#f3d5c6","#a37dd6","#514271","ribbon"],["#52425f","long","#edd0cf","#c27c9d","#49334e","earrings"],["#f0d07b","long","#ebcfaa","#d0a242","#d8cfbb","earrings"]],
+[["#b84049","pony","#edc4a7","#ab6144","#5e3744","ribbon"],["#d2ba76","short","#e0c3a0","#588b9d","#352d3c","crown"],["#ce6c39","curly","#cfa582","#8a864d","#554132","scar"],["#635b7b","long","#ddc0aa","#6a8ca5","#3b4b63","collar"],["#302c46","shag","#c7b2b8","#a16cd0","#342944","horns"],["#b9c9dc","bob","#e2d2d4","#688bbd","#3b365b","ribbon"],["#e3c77c","long","#e9ceb3","#80a2b5","#e1d8bd","circlet"],["#e1e4d5","long","#e8ccc5","#79b5b1","#57686c","earrings"],["#4e5364","short","#d4b3a1","#63859a","#374355","scar"],["#8e6d6b","shag","#e1bfae","#ae7897","#51404b","collar"]],
+[["#eab9d4","long","#edd0bf","#7c9cc7","#6b4868","ribbon"],["#cf713b","curly","#d2a67d","#8a8a4f","#775036","scar"],["#5e587c","long","#e5c5ac","#6796c3","#3b4a69","collar"],["#b0c6d9","bob","#e4d5d2","#6195ba","#314a5f","ribbon"],["#dfbd75","long","#e7cbb0","#72a1ac","#ded0b6","circlet"],["#343049","shag","#c9b5b6","#9565c4","#302840","horns"],["#cf869f","twin","#e9c8b8","#dbad81","#704661","cat"],["#ece3d7","long","#ebd4bc","#9ba4d1","#493d62","circlet"],["#594341","spike","#c9a48b","#d8a05a","#422d37","horns"],["#d8dede","long","#ecdec8","#79b2d5","#e2decb","earrings"]]
 ];
 
 
@@ -6089,6 +6095,7 @@ function chromeDecor(c,x,t){
 }
 
 function newScenery(c,x,t){
+ if(x.k>=38){bhScenery(c,x,t);return;}
  if(x.k>=25){wave2Scenery(c,x,t);return;}
  const h=x.h,A=h[3],B=h[4],D=h[1],M=h[2],k=x.k;
  bg(c,h);gl(c,284,70,125,A);dot(c,302,49,30,B+'66');
@@ -6138,7 +6145,7 @@ function newDecor(c,x,t){
 }
 
 function animePortrait(c,x,tt){
- const h=x.h,A=h[3],B=h[4],P=portraitSpecs[x.k][x.j],hair=P[0],shape=P[1],skin=P[2],eyeCol=P[3],out=P[4],acc=P[5],edge=mix(hair,'#12151d',.55),shade=mix(skin,'#5f4b58',.26),shine=mix(hair,'#f9e5d7',.30);
+ const h=x.h,A=h[3],B=h[4],P=portraitSpecs[x.k][x.j],hair=P[0],shape=P[1],skin=P[2],eyeCol=P[3],out=x.k>=38?mix(P[4],A,[.04,.22,.35,.15][x.v]):P[4],acc=P[5],edge=mix(hair,'#12151d',.55),shade=mix(skin,'#5f4b58',.26),shine=mix(hair,'#f9e5d7',.30);
  // Art is a stylized, independently drawn bust; original symbols behind it.
  if(x.k>=13)newScenery(c,x,tt);else scenery(c,h,tt);gl(c,200,118,110,A);
  c.save();c.translate(200,121+Math.sin(tt*1.15)*2);
@@ -6171,7 +6178,11 @@ function animePortrait(c,x,tt){
  ell(c,-16,-6,11,5*bl,-.08,'#f5eef0',edge,1);ell(c,16,-6,11,5*bl,.08,'#f5eef0',edge,1);
  ell(c,-15,-6,4.7,5*bl,0,eyeCol);ell(c,15,-6,4.7,5*bl,0,eyeCol);dot(c,-15,-5,2,edge);dot(c,15,-5,2,edge);dot(c,-16,-8,1.5,'#fff7ef');dot(c,14,-8,1.5,'#fff7ef');
  line(c,-28,-16,-8,-14,edge,2);line(c,8,-14,28,-16,edge,2);line(c,1,2,-2,9,shade,1.3);line(c,-7,18,7,18,'#ab6d79',1.5);
- if(shape==='spike'){
+ if(shape==='curly'){
+  // Rounded locks, individually colored for this original portrait.
+  for(let i=0;i<12;i++){const a=Math.PI+i*Math.PI/11;ell(c,Math.cos(a)*44,-33+Math.sin(a)*39,15,15,0,i%3===0?shine:hair,edge,1.4)}
+  for(let i=0;i<5;i++)ell(c,-24+i*12,-45-(i%2)*9,13,13,0,i%2?hair:shine,edge,1.2);
+ }else if(shape==='spike'){
  poly(c,[[-48,-23],[-56,-47],[-37,-44],[-41,-72],[-16,-61],[-5,-84],[13,-64],[36,-80],[31,-55],[54,-54],[44,-32],[48,-11],[26,-26],[23,-9],[8,-31],[-7,-12],[-20,-32],[-39,-17]],hair,edge,2);
  poly(c,[[-38,-56],[-17,-59],[-6,-76],[-5,-45],[-30,-25]],shine)
  }else{
@@ -6184,6 +6195,11 @@ function animePortrait(c,x,tt){
  if(acc==='horns'||acc==='cat'||acc==='elf'){for(let n of [-1,1])poly(c,[[n*28,-49],[n*48,-81],[n*49,-44]],acc==='horns'?B:hair,edge,1.7)}
  if(acc==='witch'){poly(c,[[-65,-42],[65,-42],[31,-64],[13,-107],[-15,-85],[-30,-62]],out,B,1.7);line(c,-37,-56,37,-56,A,4)}
  if(acc==='bamboo'){c.fillStyle='#8aae82';c.fillRect(-28,10,56,10);for(let i=-2;i<3;i++)line(c,i*10,10,i*10,20,edge,.8)}
+ if(acc==='crown'){
+  poly(c,[[-31,-64],[-38,-86],[-15,-78],[-1,-100],[14,-78],[38,-86],[31,-64]],A,B,1.7);
+  line(c,-31,-63,31,-63,B,3);diamond(c,0,-76,7,B);
+ }
+ if(acc==='circlet'){line(c,-37,-48,0,-38,B,2.3);line(c,0,-38,37,-48,B,2.3);diamond(c,0,-39,6,A);dot(c,0,-39,2,B);}
  if(acc==='earrings'){for(let n of [-1,1]){poly(c,[[n*30,9],[n*30+3,9],[n*30+3,29],[n*30,29]],B);line(c,n*30+2,16,n*30+2,26,A,1.4)}}
  if(acc==='ribbon'||acc==='butterfly'||acc==='leaf'){symbol(c,h,39,-37,12,0,tt)}
  if(acc==='headphones'){for(let n of [-1,1])ell(c,n*40,-9,7,15,0,A,edge,2)}
@@ -6870,7 +6886,98 @@ function dlPaint(c,x,t){
  else{bg(c,x.h);dlEffect(c,x,t);particles(c,x.h,t,30);}
 }
 
-function make(k,j,s,v){if(k===37&&j>0)return dlMake(j,s,v);if(k===37){const h=themes[k].slice(),[A,B,D,M]=hizukiPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n:roster[k][j][0],h,eto:false,price:hizukiPrices[s][v],label:hizukiNames[s][v]}}const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+(k>=25?wave2Labels:newLabels)[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
+
+const bhLabels=[["Crest Ring","Draconic Orbit","Royal Sigil","Astral Halo"],["Illustrated Portrait","Moonlit Kingdom","Ember Ascension","Celestial Dawn"],["Signature","Royal Emblem","Ancient Seal","Ascendant Crest"],["Dragon Sparks","Floating Sigils","Radiant Wings","Astral Finale"]];
+function bhMake(k,j,s,v){
+ const [n,kind,a,b,signature]=roster[k][j],base=themes[k];
+ const A=[a,mix(a,'#8b8cce',.44),mix(a,'#e89f62',.46),mix(a,b,.45)][v];
+ const B=mix(b,A,.10),D=mix(base[1],a,.12+v*.035),M=mix(base[2],A,.27+v*.05);
+ return {id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h:[signature,D,M,A,B,kind,[]],eto:false,price:3000000,label:signature+' '+bhLabels[s][v]};
+}
+function bhScenery(c,x,t){
+ const h=x.h,A=h[3],B=h[4],D=h[1],M=h[2],v=x.v;
+ bg(c,h);gl(c,200,93,146,A);
+ // Four contrasting fantasy skies. The silhouettes are original.
+ const sky=[[24,48,90],[39,32,66],[51,28,30],[45,43,32]][v];
+ const sunX=x.k===38?298:104, sunY=sky[1];
+ dot(c,sunX,sunY,sky[0]*.62,B+'aa');gl(c,sunX,sunY,92,A);
+ if(x.k===38){
+  // Royal terraces, narrow windows, gold finials, warm glowing clouds.
+  for(let i=0;i<9;i++){
+   const px=i*47-8,ht=55+(i*43+x.j*13)%90,yy=248-ht;
+   c.fillStyle=i%2?D:M;c.fillRect(px,yy,32,ht);
+   poly(c,[[px-5,yy],[px+16,yy-21],[px+37,yy]],M,B+'66',1);
+   for(let z=0;z<3;z++){const q=yy+13+z*16;c.fillStyle=B+'66';c.fillRect(px+10,q,5,9);c.fillRect(px+20,q,5,9)}
+   if(i%2===0)diamond(c,px+16,yy-22,4,B);
+  }
+ }else{
+  // Mountain ridges and ancient broken arches; pale moonlit ruins.
+  for(let i=0;i<6;i++){const px=i*86-55,ht=85+(i*53+x.j*9)%53;poly(c,[[px,248],[px+45,248-ht],[px+97,248]],i%2?M:D);}
+  for(let side of [-1,1]){
+   let px=200+side*156;c.fillStyle=D;c.fillRect(px-11,88,22,160);
+   c.strokeStyle=B+'6b';c.lineWidth=2;c.beginPath();c.moveTo(px-14,149);c.quadraticCurveTo(px,70,px+14,149);c.stroke();
+   poly(c,[[px-11,88],[px,70],[px+11,88]],M,B+'77',1);
+  }
+ }
+ // Dragon-wing silhouette and rotating celestial crest behind the character.
+ for(let side of [-1,1]){
+  c.save();c.translate(200,110);c.scale(side,1);
+  poly(c,[[7,5],[30,-15],[65,-68],[117,-85],[97,-45],[147,-17],[109,-11],[130,24],[86,12],[63,38],[42,15]],D+'c0',A+'99',1.1);
+  line(c,26,-5,117,-85,A+'99',1.2);line(c,48,7,109,-11,A+'77',1.1);c.restore();
+ }
+ c.save();c.translate(200,110);c.rotate(t*.065*(v%2?-1:1));
+ ell(c,0,0,80,80,0,null,B+'a0',2);
+ ell(c,0,0,91,91,0,null,A+'a0',1.2);
+ for(let i=0;i<12;i++){
+  const q=i*T/12,rr=91;
+  line(c,Math.cos(q)*rr,Math.sin(q)*rr,Math.cos(q)*(rr+9),Math.sin(q)*(rr+9),B+'b0',1.7);
+  if(i%3===0)symbol(c,h,Math.cos(q)*107,Math.sin(q)*107,15,q,t);
+ }
+ c.restore();
+ for(let side of [-1,1]){
+  let x0=200+side*147;
+  line(c,x0,30,x0,173,B+'80',1);
+  diamond(c,x0,30,4,B);diamond(c,x0,173,4,B);
+  symbol(c,h,x0,61+Math.sin(t*.7+side)*5,22,side*.12,t);
+ }
+ if(v===2){for(let i=0;i<10;i++){let q=i*T/10+t*.12;star(c,200+Math.cos(q)*170,112+Math.sin(q)*103,5,B)}}
+ if(v===3){for(let i=0;i<5;i++)ell(c,200,113,68+i*23,70+i*14,-.15,null,A+'45',1)}
+ particles(c,h,t,27);
+}
+function bhEffect(c,x,t,cx=200,cy=124,scale=1){
+ const h=x.h,A=h[3],B=h[4],D=h[1],v=x.v;
+ c.save();c.translate(cx,cy);c.scale(scale,scale);
+ gl(c,0,0,80,A);
+ for(let side of [-1,1]){
+  c.save();c.scale(side,1);
+  poly(c,[[5,6],[18,-11],[35,-40],[67,-48],[53,-22],[75,-2],[48,-1],[61,23],[25,13]],A+'74',B+'bb',1.4);c.restore();
+ }
+ ell(c,0,0,50,50,0,null,B+'99',1.6);
+ ell(c,0,0,62,62,0,null,A+'70',1);
+ for(let i=0;i<8+v*2;i++){
+  let q=t*.26*(v%2?-1:1)+i*T/(8+v*2),rr=61+Math.sin(t+i)*3;
+  if(v===1&&i%2===0)symbol(c,h,Math.cos(q)*rr,Math.sin(q)*rr,12,q,t);
+  else if(v===3)star(c,Math.cos(q)*rr,Math.sin(q)*rr,4.8,B);
+  else diamond(c,Math.cos(q)*rr,Math.sin(q)*rr,4.5,B);
+ }
+ symbol(c,h,0,Math.sin(t*.9)*3,31,Math.sin(t*.6)*.09,t);
+ c.restore();
+}
+function bhPaint(c,x,t){
+ const h=x.h,A=h[3],B=h[4],D=h[1];
+ if(x.s===1){animePortrait(c,x,t);return}
+ if(x.s===0){
+  frame(c,h,t);ell(c,200,124,83,83,0,null,hzMetal(c,117,70,283,174,A,B,D),4.5);
+  for(let i=0;i<12;i++){const q=i*T/12+t*.08*(x.v%2?-1:1),rr=84;
+   if(x.v===2&&i%3===0)symbol(c,h,200+Math.cos(q)*rr,124+Math.sin(q)*rr,16,q,t);
+   else if(x.v===3)star(c,200+Math.cos(q)*rr,124+Math.sin(q)*rr,5,B);
+   else diamond(c,200+Math.cos(q)*rr,124+Math.sin(q)*rr,4,B);
+  }
+ }else if(x.s===2){plate(c,h,t);newDecor(c,x,t)}
+ else{bg(c,h);bhEffect(c,x,t);particles(c,h,t,26)}
+}
+
+function make(k,j,s,v){if(k>=38)return bhMake(k,j,s,v);if(k===37&&j>0)return dlMake(j,s,v);if(k===37){const h=themes[k].slice(),[A,B,D,M]=hizukiPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n:roster[k][j][0],h,eto:false,price:hizukiPrices[s][v],label:hizukiNames[s][v]}}const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+(k>=25?wave2Labels:newLabels)[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
 let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0;
 const studioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function overlay(c,h,v,t){
@@ -6881,10 +6988,10 @@ function overlay(c,h,v,t){
  else for(let i=0;i<5;i++){let a=t*.4+i*T/5;dot(c,200+Math.cos(a)*153,124+Math.sin(a)*91,2.5,B)}
  c.restore()
 }
-function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.k===37){if(x.j===0)hizukiPaint(c,x,tt);else dlPaint(c,x,tt);return}if(x.maria){mariaPainters[x.s](c,x,tt);return}if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt);if(x.k>=13)newDecor(c,x,tt)}
+function paintArt(c,x){let tt=t+x.v*.9+x.j*.23;if(x.k>=38){bhPaint(c,x,tt);return}if(x.k===37){if(x.j===0)hizukiPaint(c,x,tt);else dlPaint(c,x,tt);return}if(x.maria){mariaPainters[x.s](c,x,tt);return}if(x.eto){owlPainters[x.s](c,tt);return}if(x.s===1)animePortrait(c,x,tt);else painters[x.s](c,x.h,tt);overlay(c,x.h,x.v,tt);if(x.k>=13)newDecor(c,x,tt)}
 function colorize(canvas,x){canvas.style.filter=x&&x.eto?owlFilters[x.v]:'none'}
 function drawAnimeEffect(canvas,x){ const e=canvas.getContext('2d');e.clearRect(0,0,600,260);if(x){
-  const h=x.h,v=x.v;if(x.k===37&&x.j===0){hzSparks(e,h,t+v,28,true);hzFx(e,x,t+v,501,103,.69)}else if(x.k===37){e.save();e.scale(1.5,1.05);particles(e,h,t+v,24);e.restore();dlEffect(e,x,t+v,503,103,.72)}else if(x.maria){e.save();e.scale(1.5,1.05);mariaPetals(e,x,t+v,20);e.restore();e.save();e.translate(490,125);e.scale(.65,.65);e.translate(-200,-124);mariaFX(e,x,t+v);e.restore()}else if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
+  const h=x.h,v=x.v;if(x.k===37&&x.j===0){hzSparks(e,h,t+v,28,true);hzFx(e,x,t+v,501,103,.69)}else if(x.k===37){e.save();e.scale(1.5,1.05);particles(e,h,t+v,24);e.restore();dlEffect(e,x,t+v,503,103,.72)}else if(x.k>=38){e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();bhEffect(e,x,t+v,501,103,.65)}else if(x.maria){e.save();e.scale(1.5,1.05);mariaPetals(e,x,t+v,20);e.restore();e.save();e.translate(490,125);e.scale(.65,.65);e.translate(-200,-124);mariaFX(e,x,t+v);e.restore()}else if(x.eto){e.save();e.translate(490,135);e.scale(.68,.68);e.translate(-200,-124);wing(e,-1,t+v);wing(e,1,t+v);eye(e,200,99,12,t);e.restore();e.save();e.scale(1.5,1.05);drift(e,t+v,22);e.restore()}else{e.save();e.scale(1.5,1.05);particles(e,h,t+v,25);e.restore();e.save();e.globalAlpha=.85;
   for(let i=0;i<4;i++){let a=t*.46+i*T/4;symbol(e,h,506+Math.cos(a)*52,100+Math.sin(a)*45,13+v*2,a*.22,t)}
   symbol(e,h,506,100+Math.sin(t*1.4)*6,31+v*2,Math.sin(t)*.09,t);e.restore()}
  }
@@ -6927,7 +7034,7 @@ function update(){
  }
  if(denied){denied.remove();for(const child of r.children)child.hidden=false;}
  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===cat)));
- q('[data-char]').textContent=roster[k][j][0];q('[data-collection]').textContent=k===37?roster[k][j][4]:themes[k][0];
+ q('[data-char]').textContent=roster[k][j][0];q('[data-collection]').textContent=k>=37?roster[k][j][4]:themes[k][0];
  cards.forEach((b,v)=>{
   const x=make(k,j,cat,v),c=matching(x),on=selected[cat]?.id===x.id,equipped=actual[slotNames[cat]]===x.id;
   b.querySelector('b').textContent=x.label;b.querySelector('small').textContent=fmt(c?c.price_coins:x.price);
