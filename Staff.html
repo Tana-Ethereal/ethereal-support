@@ -2416,6 +2416,122 @@ body.ea-light #ea-owner-log-status[data-error="true"]{color:#a22e44}
 }
 @media(max-width:365px){#ea-owner-log-list .v80-log{grid-template-columns:30px minmax(0,1fr) auto;gap:6px;padding:8px}}
 </style>
+<style id="ea-auth-celestial-v1">
+/* Celestial Access: presentation scoped exclusively to the signed-out screen. */
+body:has(#login:not([hidden])){
+  background:radial-gradient(ellipse at 50% 0%,rgba(35,100,145,.24),transparent 52%),
+    linear-gradient(rgba(124,203,255,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,203,255,.045) 1px,transparent 1px),#080d13;
+  background-size:auto,40px 40px,40px 40px,auto;
+}
+body:has(#login:not([hidden])) main{
+  width:100%;max-width:560px;min-height:100svh;display:grid;align-content:center;
+  padding:clamp(18px,4vw,40px) clamp(14px,4vw,28px);
+}
+#login{
+  --auth-ink:#eff6ff;--auth-muted:#9cacc0;--auth-line:#2e4356;--auth-field:#0b1420;
+  --auth-accent:#7ccbff;--auth-tabs:#0b131e;--auth-panel:#111b27;
+  width:100%;max-width:460px;min-width:0;margin:0 auto;
+  color:var(--auth-ink);position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid var(--auth-line);border-radius:22px;
+  background:linear-gradient(155deg,rgba(31,58,82,.40),transparent 48%),var(--auth-panel);
+  box-shadow:0 24px 70px #0005,0 0 0 1px #7ccbff0a;
+  padding:clamp(20px,5.5vw,32px);
+}
+#login::before{
+  content:"";position:absolute;inset:0 24px auto;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--auth-accent),transparent);
+}
+#login .login-heading{text-align:left;margin:0 0 18px}
+#login .ea-auth-brand{display:flex;align-items:center;gap:14px;margin:0 0 26px;padding-bottom:19px;border-bottom:1px solid var(--auth-line)}
+#login .login-mark{
+  position:relative;flex:0 0 50px;width:50px;height:50px;margin:0;
+  border:1px solid #4f89ad;border-radius:15px;color:var(--auth-accent);
+  background:radial-gradient(circle at 50% 30%,#254d67,#122230 74%);
+  box-shadow:inset 0 0 0 3px #0c1721,0 0 24px #7ccbff20;
+  font:34px/1 Georgia,serif;
+}
+#login .login-wordmark{font:750 clamp(16px,4vw,19px)/1.2 system-ui,-apple-system,sans-serif;color:var(--auth-ink);letter-spacing:.045em}
+#login .login-caption{margin:4px 0 0;color:var(--auth-muted);text-transform:none;font:500 13px/1.3 system-ui,-apple-system,sans-serif;letter-spacing:0}
+#login #login-title{font:740 clamp(26px,7vw,33px)/1.16 system-ui,-apple-system,sans-serif;color:var(--auth-ink);margin:0;letter-spacing:-.035em}
+#login .v78-tabs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+  padding:4px;border:1px solid var(--auth-line);border-radius:13px;
+  margin:0;background:var(--auth-tabs);
+}
+#login .v78-tabs button{
+  min-width:0;min-height:43px;padding:8px 5px;font-size:13px;line-height:1.25;
+  font-weight:650;border:1px solid transparent;border-radius:9px;
+  background:transparent;color:var(--auth-muted);box-shadow:none;
+}
+#login .v78-tabs button[aria-pressed=true]{
+  background:#203d53;color:#c4ecff;border-color:#477795;
+  box-shadow:inset 0 1px 0 #bce8ff12;
+}
+#login :is(#form,#v78-register){margin:20px 0 0;display:grid;gap:15px}
+#login :is(#form,#v78-register)[hidden]{display:none!important}
+#login .ea-auth-field{display:grid;gap:7px;min-width:0}
+#login label{
+  color:var(--auth-ink);font:650 13px/1.32 system-ui,-apple-system,sans-serif;
+  letter-spacing:0;text-transform:none;gap:7px;min-width:0;
+}
+#login input{
+  width:100%;height:48px;min-height:48px;padding:10px 13px;border-radius:11px;
+  font-size:16px;line-height:1.4;letter-spacing:normal;background:var(--auth-field);
+  color:var(--auth-ink);border:1px solid var(--auth-line);box-shadow:none;
+  transition:border-color .16s,box-shadow .16s;
+}
+#login input::placeholder{color:var(--auth-muted);opacity:.76;font-size:14px}
+#login input:focus{border-color:var(--auth-accent);outline:0;box-shadow:0 0 0 3px #7ccbff25}
+#login button:focus-visible{outline:2px solid var(--auth-accent);outline-offset:3px}
+#login .password-row{display:block;position:relative}
+#login .password-row input{padding-right:78px}
+#login .password-toggle{
+  position:absolute;top:4px;right:4px;height:40px;min-height:40px;min-width:56px;
+  border:1px solid transparent;border-radius:8px;background:transparent;
+  padding:0 8px;color:var(--auth-accent);font-size:12px;font-weight:700;
+}
+#login .password-toggle:hover{background:#7ccbff12}
+#login .ea-auth-hint{display:block;font-size:11.5px;font-weight:450;line-height:1.45;color:var(--auth-muted)}
+#login :is(#signin,#v78-submit){
+  display:block;width:100%;min-height:48px;min-width:0;margin:3px 0 0;padding:11px 12px;
+  color:#071b2b;background:linear-gradient(110deg,#b0e6ff,#7ccbff 70%);
+  border:1px solid #bce8ff;border-radius:11px;font-size:15px;font-weight:750;line-height:1.35;
+  box-shadow:0 6px 20px #7ccbff20;transition:filter .16s,transform .16s;
+}
+#login :is(#signin,#v78-submit):not(:disabled):hover{filter:brightness(1.08)}
+#login :is(#signin,#v78-submit):not(:disabled):active{transform:translateY(1px)}
+#login :is(#signin,#v78-submit):disabled{opacity:.58;box-shadow:none}
+#login .ea-auth-approval{
+  display:block;margin:0;padding:11px 12px;border-radius:10px;
+  background:#7ccbff0b;border:1px solid var(--auth-line);border-left:3px solid var(--auth-accent);
+  color:var(--auth-muted);font-size:12px;line-height:1.5;
+}
+#login #notice{margin:13px 0 0;font-size:12px;line-height:1.5;color:var(--auth-muted)}
+#login #notice:empty{display:none}
+#login #notice.error{color:var(--text);border:1px solid #a75b64;border-radius:10px;background:#a75b6420;padding:10px 12px}
+#login #notice.ok{color:var(--green)}
+body.ea-light:has(#login:not([hidden])){
+  background:radial-gradient(ellipse at 50% 0%,#cceaff,transparent 55%),#eaf2f8;
+}
+body.ea-light #login{
+  --auth-ink:#152c40;--auth-muted:#486377;--auth-line:#adcadb;--auth-field:#f7fbfe;
+  --auth-accent:#337aa5;--auth-tabs:#edf5fa;--auth-panel:#fff;
+  background:linear-gradient(155deg,#e6f5ff,transparent 48%),var(--auth-panel);
+  box-shadow:0 24px 70px #1a40581a;
+}
+body.ea-light #login .v78-tabs button[aria-pressed=true]{color:#16374b;background:#d5ecfb;border-color:#8fbdd6}
+body.ea-light #login .password-toggle{color:#225f84}
+body.ea-light #login :is(#signin,#v78-submit){background:#b9dced!important;color:#16374b!important;border-color:#85b4cf}
+@media(max-width:360px){
+  #login{padding:18px;border-radius:18px}
+  #login .ea-auth-brand{gap:10px;margin-bottom:21px;padding-bottom:16px}
+  #login .v78-tabs button{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  #login *,#login *::before,#login *::after{transition:none!important;animation:none!important}
+}
+</style>
 </head>
 <body>
 <dialog id="ea-shift-confirm" aria-labelledby="ea-sc-title" aria-describedby="ea-sc-description">
@@ -2456,24 +2572,27 @@ body.ea-light #ea-owner-log-status[data-error="true"]{color:#a22e44}
 </header>
 <main>
 <section id="login" class="login card" aria-labelledby="login-title">
-<div class="login-heading"><div class="login-mark" aria-hidden="true">☾</div><div class="login-wordmark">ETHEREAL AQ</div><div class="login-caption">Account</div>
-<h1 id="login-title">Sign in</h1>
+<div class="login-heading">
+  <div class="ea-auth-brand">
+    <div class="login-mark" aria-hidden="true">☾</div>
+    <div><div class="login-wordmark">ETHEREAL AQ</div><div class="login-caption">Staff portal</div></div>
+  </div>
+  <h1 id="login-title">Sign in</h1>
 </div>
-<div class="v78-tabs"><button type="button" id="v78-sign" aria-pressed="true">Sign in</button><button type="button" id="v78-create" aria-pressed="false">Create account</button></div>
+<div class="v78-tabs" role="group" aria-label="Account access"><button type="button" id="v78-sign" aria-pressed="true">Sign in</button><button type="button" id="v78-create" aria-pressed="false">Create account</button></div>
 <form id="form">
-<label>Username <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+" required></label>
-<label for="password">Password <span class="password-row"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="toggle-password" class="password-toggle" aria-controls="password" aria-pressed="false">Show</button></span></label>
+<label for="username">Username <input id="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="32" pattern="[A-Za-z0-9_]+" placeholder="Your username" required></label>
+<div class="ea-auth-field"><label for="password">Password</label><span class="password-row"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="toggle-password" class="password-toggle" aria-controls="password" aria-label="Show password" aria-pressed="false">Show</button></span></div>
 <button id="signin" type="submit" disabled>Sign in</button>
 </form>
 <form id="v78-register" hidden>
-<label>Username / In-Game Name <input id="v78-user" maxlength="20" spellcheck="false" autocomplete="username" autocapitalize="none" pattern="[A-Za-z0-9_]{3,20}" required></label>
-<label>Password <input id="v78-password" type="password" maxlength="72" autocomplete="new-password" minlength="12" required></label>
-<label>Confirm Password <input id="v78-confirm" type="password" maxlength="72" autocomplete="new-password" required></label>
+<label for="v78-user">Username / In-Game Name <input id="v78-user" maxlength="20" spellcheck="false" autocomplete="username" autocapitalize="none" pattern="[A-Za-z0-9_]{3,20}" placeholder="Your in-game name" aria-describedby="ea-auth-user-hint" required><small class="ea-auth-hint" id="ea-auth-user-hint">3–20 letters, numbers or underscores.</small></label>
+<div class="ea-auth-field"><label for="v78-password">Password</label><span class="password-row"><input id="v78-password" type="password" maxlength="72" autocomplete="new-password" minlength="12" aria-describedby="ea-auth-password-hint" required><button type="button" id="v78-password-toggle" class="password-toggle" aria-controls="v78-password" aria-label="Show password" aria-pressed="false">Show</button></span><small class="ea-auth-hint" id="ea-auth-password-hint">Use a unique password (12–72 bytes).</small></div>
+<div class="ea-auth-field"><label for="v78-confirm">Confirm password</label><span class="password-row"><input id="v78-confirm" type="password" maxlength="72" autocomplete="new-password" required><button type="button" id="v78-confirm-toggle" class="password-toggle" aria-controls="v78-confirm" aria-label="Show confirmation password" aria-pressed="false">Show</button></span></div>
 <button id="v78-submit" type="submit">Create account</button>
-<p class="status">New staff accounts require approval from the Owner.</p>
+<p class="status ea-auth-approval">New staff accounts require approval from the Owner.</p>
 </form>
 <p id="notice" class="status" role="status" aria-live="polite">Checking configuration…</p>
-
 </section>
 <section id="dashboard" data-ea-page="home" hidden aria-labelledby="dashboard-title">
 <div class="hero"><div><h1 id="dashboard-title">Dashboard</h1><p id="welcome"></p></div><div class="actions"><button id="refresh" class="secondary" aria-label="Refresh access" title="Refresh access"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M20 12a8 8 0 1 0-2 6"/></svg></button><button id="logout" aria-label="Sign out" title="Sign out"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6m-1-8h12m-5-5 5 5-5 5"/></svg></button></div></div>
@@ -2866,12 +2985,21 @@ let daGeneration=0,daBusy=false,daManageBusy=false,daState=null,daRoster=[],daSe
 let rankGeneration=0, rankBusy=false, awardBusy=false, rankData=null, rankPeriod='daily', awardPreview=null;
 let staffGeneration=0,staffBusy=false,staffData=null;
 const IDLE = 3*60*60*1000;
-$('toggle-password').addEventListener('click',()=>{
- const show=$('password').type==='password';
- $('password').type=show?'text':'password';
- $('toggle-password').textContent=show?'Hide':'Show';
- $('toggle-password').setAttribute('aria-pressed',String(show));
-});
+const eaAuthPasswordControls=[['password','toggle-password','password'],['v78-password','v78-password-toggle','password'],['v78-confirm','v78-confirm-toggle','confirmation password']];
+function eaAuthSetPasswordVisibility(field,control,name,show){
+ $(field).type=show?'text':'password';
+ $(control).textContent=show?'Hide':'Show';
+ $(control).setAttribute('aria-pressed',String(show));
+ $(control).setAttribute('aria-label',(show?'Hide ':'Show ')+name);
+}
+function eaAuthMaskPasswords(){
+ for(const [field,control,name] of eaAuthPasswordControls)eaAuthSetPasswordVisibility(field,control,name,false);
+}
+for(const [field,control,name] of eaAuthPasswordControls){
+ $(control).addEventListener('click',()=>eaAuthSetPasswordVisibility(field,control,name,$(field).type==='password'));
+}
+$('form').addEventListener('submit',eaAuthMaskPasswords,true);
+$('v78-register').addEventListener('submit',eaAuthMaskPasswords,true);
 function notice(message, error=false) {
   $('notice').textContent=message;
   $('notice').className='status'+(error?' error':'');
@@ -3737,7 +3865,7 @@ async function init() {
  if(window.location.origin !== 'https://tana-ethereal.github.io'){notice('Open the hosted ETHEREAL AQ page to sign in.',true);return;}
  if(!window.supabase?.createClient){notice('Unable to load authentication. Check your connection and reopen the page.',true);return;}
  client=eaCreateClient();
- $('signin').disabled=false; notice(navigator.onLine===false?'No internet connection. Reconnect to sign in.':'Sign in with your account.',navigator.onLine===false);
+ $('signin').disabled=false; notice(navigator.onLine===false?'No internet connection. Reconnect to sign in.':'',navigator.onLine===false);
  $('form').addEventListener('submit',eaSignIn);
  $('ea-cancel-login').addEventListener('click',()=>eaAbortLogin('cancel'));
  window.addEventListener('offline',()=>{
@@ -4302,7 +4430,7 @@ function v78Mode(register){
  $('form').hidden=register; $('v78-register').hidden=!register;
  $('v78-sign').setAttribute('aria-pressed',String(!register)); $('v78-create').setAttribute('aria-pressed',String(register));
  $('login-title').textContent=register?'Create account':'Sign in';
- $('password').value=''; $('v78-password').value=''; $('v78-confirm').value=''; notice(register?'':'Sign in with your account.');
+ $('password').value=''; $('v78-password').value=''; $('v78-confirm').value=''; eaAuthMaskPasswords(); notice('');
 }
 $('v78-sign').onclick=()=>v78Mode(false); $('v78-create').onclick=()=>v78Mode(true);
 $('v78-register').addEventListener('submit',async e=>{
