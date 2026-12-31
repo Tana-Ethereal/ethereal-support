@@ -7800,6 +7800,65 @@ function niaImage(x,layer){
  }
  return image;
 }
+// Animate the portrait locally, not the entire banner. Source artwork remains
+// unchanged: building lines, background and borders are stationary.
+const niaEyeTones=new WeakMap();
+function niaPortraitMotion(c,img,x,W,H,layer,tt){
+ const iw=img.naturalWidth,ih=img.naturalHeight;
+ c.drawImage(img,0,0,W,H);
+ const cut=(sx,sy,sw,sh,dx,dy,dw,dh)=>{
+  if(sw>0&&sh>0&&dw>0&&dh>0)c.drawImage(img,sx*iw,sy*ih,sw*iw,sh*ih,dx*W,dy*H,dw*W,dh*H);
+ };
+ // The face is fixed in the middle. Only the side locks/outfit move, with
+ // tapered displacement from the fixed roots down to the ends.
+ const longHair=[0,1,2,3,5,7,8,10,11,12,13,14,15,19].includes(x.j);
+ const start=layer?.27:.26,end=layer?1:.90,bands=12;
+ for(const side of [-1,1]){
+  const edgeA=side<0?.27:.565,mid=side<0?.377:.623,edgeB=side<0?.435:.73;
+  for(let row=0;row<bands;row++){
+   const a=row/bands,b=(row+1)/bands,y=start+(end-start)*a,h=(end-start)*(b-a);
+   const depth=(a+b)/2, envelope=Math.sin(depth*Math.PI*.74)**1.6;
+   const d=(longHair?.012:.005)*envelope*Math.sin(tt*1.45-depth*1.75+side*.72);
+   // End anchors do not move, so walls and the center face do not drift.
+   cut(edgeA,y,mid-edgeA,h,edgeA,y,mid+d-edgeA,h);
+   cut(mid,y,edgeB-mid,h,mid+d,y,edgeB-mid-d,h);
+  }
+ }
+ // Smooth natural blink; Gawin is drawn with closed eyes already.
+ if(x.j!==20){
+  const p=((tt+x.j*.17)%4.6+4.6)%4.6, dist=Math.abs(p-2.26);
+  let blink=dist<.18?Math.pow(Math.cos(dist/.18*Math.PI/2),1.38):0;
+  if(blink>.015){
+   const liveEyeY=[126,124,127,127,124,123,123,123,126,126,124,123,124,124,123,124,124,125,125,124,124][x.j];
+   const middle=layer?liveEyeY/260:(liveEyeY+(x.j===0?34.5:32))/372;
+   const left=x.j===0?.465:.452,right=x.j===0?.548:.532,half=.036,extent=layer?.054:.038;
+   let tones=niaEyeTones.get(img);
+   if(!tones){
+    tones=[left,right].map(center=>{
+     const data=c.getImageData(Math.round(center*W)-2,Math.min(H-3,Math.round((middle+extent+.011)*H)),5,2).data;
+     let r=0,g=0,b=0;for(let i=0;i<data.length;i+=4){r+=data[i];g+=data[i+1];b+=data[i+2]}
+     return [r/(data.length/4),g/(data.length/4),b/(data.length/4)].map(Math.round);
+    });niaEyeTones.set(img,tones);
+   }
+   for(const [i,center] of [left,right].entries()){
+    const cx=center*W,cy=middle*H,rx=half*W,ry=extent*H;
+    // Soft eyelids cover the eye from both sides while the eyebrows and
+    // original surrounding face stay intact. Reveal a curved lash at closure.
+    const [r,g,b]=tones[i],tone=(delta)=>'rgb('+[r,g,b].map(v=>Math.max(0,Math.min(255,v+delta))).join(',')+')';
+    c.save();c.beginPath();c.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);c.clip();
+    const lid=c.createLinearGradient(cx,cy-ry,cx,cy+ry);lid.addColorStop(0,tone(7));lid.addColorStop(.52,tone(2));lid.addColorStop(1,tone(-5));
+    const gap=ry*(1-blink);
+    c.fillStyle=lid;c.fillRect(cx-rx-1,cy-ry-1,rx*2+2,ry-gap+1);
+    c.fillRect(cx-rx-1,cy+gap,rx*2+2,ry-gap+1);
+    if(blink>.77){
+     c.globalAlpha=Math.min(1,(blink-.77)/.14);c.lineCap='round';c.lineWidth=layer?1.65:1.2;c.strokeStyle='#59444b';
+     c.beginPath();c.moveTo(cx-rx*.80,cy-ry*.07);c.quadraticCurveTo(cx,cy+ry*.25,cx+rx*.80,cy-ry*.13);c.stroke();
+    }
+    c.restore();
+   }
+  }
+ }
+}
 function niaArt(c,x,layer=false,blankNameplate=false){
  const W=layer?(x.s===0?180:x.s===2?350:600):400,
  H=layer?(x.s===0?180:x.s===2?100:260):248,
@@ -7812,8 +7871,7 @@ function niaArt(c,x,layer=false,blankNameplate=false){
   // changing the character artwork, catalogue identifiers or prices.
   const tt=t+x.v*.9+x.j*.21, A=x.h[3], B=x.h[4];
   if(x.s===1){
-   const zoom=1.045+.025*(.5+.5*Math.sin(tt*1.35)), dx=W*.012*Math.sin(tt*.91), dy=H*.014*Math.cos(tt*1.1);
-   c.drawImage(image,(W-W*zoom)/2+dx,(H-H*zoom)/2+dy,W*zoom,H*zoom);
+   niaPortraitMotion(c,image,x,W,H,layer,tt);
   }else if(x.s===3){
    // The effect artwork is transparent in live preview. Float and pulse it
    // together with its own independently moving luminous particles.
@@ -7854,6 +7912,7 @@ function niaArt(c,x,layer=false,blankNameplate=false){
     }else{
      px=(.035+((i*.6180339)%1)*.93)*W+Math.sin(tt+i)*W*.012;
      py=H*(1-phase);
+     if(px>W*.37&&px<W*.63&&py<H*.78)continue;
     }
     const flicker=Math.max(0,Math.sin(Math.PI*phase))*(.5+.5*Math.pow(Math.sin(tt*1.9+i),2));
     const sz=(x.s===3?2.5:1.6)+1.6*flicker;
