@@ -2331,8 +2331,62 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 .ea-weekly-member small{display:block;font-size:11px;color:var(--muted)}
 .ea-weekly-member b{font-size:17px;font-variant-numeric:tabular-nums;color:var(--gold);white-space:nowrap}
 </style>
+<style id="ea-shift-confirm-look">
+#ea-shift-confirm{box-sizing:border-box;width:min(440px,calc(100% - 28px));max-height:calc(100dvh - 36px);overflow:auto;margin:auto;padding:22px;border:1px solid #42657b;border-top:3px solid #7ccbff;border-radius:20px;background:var(--panel);color:var(--text);box-shadow:0 22px 80px #0009}
+#ea-shift-confirm::backdrop{background:#030810c9;backdrop-filter:blur(6px)}
+#ea-shift-confirm .sc-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#ea-shift-confirm .sc-mark{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:#173143;border:1px solid #38627b;color:#7ccbff;display:grid;place-items:center}
+#ea-shift-confirm .sc-mark svg{width:23px;height:23px}
+#ea-shift-confirm .sc-head-copy{flex:1;min-width:0}
+#ea-shift-confirm h2{font-size:22px;line-height:1.2;margin:0}
+#ea-shift-confirm .sc-sub{display:block;font-size:12px;color:var(--gold);margin-top:3px}
+#ea-shift-confirm #ea-sc-close{flex:0 0 38px;width:38px;height:38px;padding:0;border-radius:11px;line-height:1;font-size:24px}
+#ea-shift-confirm .sc-description{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 16px}
+#ea-shift-confirm .sc-clock{border:1px solid #36536a;border-radius:15px;background:linear-gradient(145deg,#142332,#101a24);color:#e9f5ff;text-align:center;padding:19px 10px 16px;display:grid;gap:5px}
+#ea-shift-confirm .sc-clock-date{font-size:15px;font-weight:700;line-height:1.2}
+#ea-shift-confirm .sc-weekday{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#9cd7ee;font-weight:700}
+#ea-shift-confirm #ea-sc-time{font:750 clamp(24px,7.8vw,39px)/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.045em;white-space:nowrap;color:#e3f4ff}
+#ea-shift-confirm .sc-zone{font-size:11px;color:#a6b9ca}
+#ea-shift-confirm .sc-person{display:flex;align-items:center;gap:12px;padding:14px 0;margin-top:4px;border-bottom:1px solid var(--line)}
+#ea-shift-confirm #ea-sc-avatar{flex:0 0 42px;height:42px;width:42px;border-radius:50%;overflow:hidden;border:1px solid #4b7691;display:grid;place-items:center;color:var(--gold);background:#1b3040;font-weight:750}
+#ea-shift-confirm #ea-sc-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+#ea-shift-confirm .sc-account{min-width:0;display:grid;gap:1px;line-height:1.35}
+#ea-shift-confirm .sc-account small{font-size:11px;color:var(--muted)}
+#ea-shift-confirm .sc-account strong{font-size:15px;overflow-wrap:anywhere}
+#ea-shift-confirm #ea-sc-status{margin:12px 0;min-height:18px;font-size:12px;color:var(--muted);line-height:1.45}
+#ea-shift-confirm #ea-sc-status[data-error="true"]{color:#f39ba4}
+#ea-shift-confirm .sc-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:10px}
+#ea-shift-confirm .sc-actions button{margin:0;width:100%;min-height:46px;padding:10px 8px;border-radius:10px;font-size:14px;line-height:1.3;font-weight:700}
+#ea-shift-confirm #ea-sc-submit{background:#96dfc0;color:#0c3024;border:1px solid #b1f0d5}
+#ea-shift-confirm[data-action="out"]{border-top-color:#f29ba7}
+#ea-shift-confirm[data-action="out"] .sc-mark{color:#ffb6bf;background:#41252e;border-color:#8a4e5c}
+#ea-shift-confirm[data-action="out"] #ea-sc-submit{background:#a54154;color:#fff;border-color:#e28a99}
+body.ea-light #ea-shift-confirm .sc-clock{background:#e5f1fa;color:#173e56;border-color:#9dbbcf}
+body.ea-light #ea-shift-confirm :is(.sc-weekday,.sc-zone){color:#48687d}
+body.ea-light #ea-shift-confirm #ea-sc-time{color:#174d72}
+body.ea-light #ea-shift-confirm #ea-sc-status[data-error="true"]{color:#9b2f41}
+@media(max-width:360px){#ea-shift-confirm{padding:16px}#ea-shift-confirm .sc-actions{gap:7px}}
+</style>
 </head>
-<body><style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner or your Head Helper to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden aria-label="ETHEREAL AQ loading">
+<body>
+<dialog id="ea-shift-confirm" aria-labelledby="ea-sc-title" aria-describedby="ea-sc-description">
+  <div class="sc-head">
+    <span class="sc-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <div class="sc-head-copy"><h2 id="ea-sc-title">Time IN</h2><span class="sc-sub" id="ea-sc-sub">Start shift</span></div>
+    <button class="secondary" type="button" id="ea-sc-close" aria-label="Close confirmation">×</button>
+  </div>
+  <p class="sc-description" id="ea-sc-description">Confirm to start your shift. Your attendance is recorded by the server.</p>
+  <div class="sc-clock">
+    <span class="sc-clock-date" id="ea-sc-date">Synchronizing…</span>
+    <span class="sc-weekday" id="ea-sc-weekday"></span>
+    <strong id="ea-sc-time">--:--:--</strong>
+    <span class="sc-zone">Server clock · BRT (UTC−03)</span>
+  </div>
+  <div class="sc-person"><span id="ea-sc-avatar" aria-hidden="true">?</span><div class="sc-account"><small>Recording as</small><strong id="ea-sc-name"></strong><small id="ea-sc-role"></small></div></div>
+  <p id="ea-sc-status" role="status"></p>
+  <div class="sc-actions"><button class="secondary" type="button" id="ea-sc-cancel" autofocus>Cancel</button><button type="button" id="ea-sc-submit" disabled>Confirm Time IN</button></div>
+</dialog>
+<style>#ea-winner-dialog{box-sizing:border-box;width:min(92vw,460px);max-height:85dvh;overflow:auto;background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:22px;padding:22px}#ea-winner-dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}#ea-winner-dialog h2{font-size:21px;margin:0 34px 8px 0}#ea-winner-dialog p{color:var(--muted);margin:0 0 18px}#ea-winner-x{position:absolute;right:12px;top:12px;width:34px;height:34px;padding:0}#ea-winner-rows{display:grid;gap:9px}.ea-winner-row{display:flex;align-items:center;gap:9px;padding:12px;border:1px solid #426d8c;border-radius:14px;background:rgba(124,203,255,.07)}.ea-winner-row strong{flex:1;min-width:0;overflow-wrap:anywhere}.ea-winner-row b{color:#7CCBFF;font-size:12px;text-align:right}.ea-winner-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.ea-winner-actions button{width:auto;padding:10px 14px}#ea-winner-ok{background:#15994d;color:white}</style><dialog id="ea-winner-dialog" aria-labelledby="ea-winner-title"><button class="secondary" id="ea-winner-x" aria-label="Close">×</button><h2 id="ea-winner-title">Congratulations, Helpers!</h2><p id="ea-winner-date"></p><div id="ea-winner-rows"></div><div class="ea-winner-actions"><button class="secondary" id="ea-winner-close">Close</button><button id="ea-winner-ok">Awesome!</button></div></dialog><dialog id="v78-confirm-dialog" style="width:min(90vw,400px);background:var(--panel);color:var(--text);border:1px solid #365b73;border-radius:16px;padding:20px"><h2>Confirm account request</h2><p id="v78-confirm-message" style="margin:14px 0"></p><div class="ea-dialog-actions"><button type="button" class="secondary" onclick="this.closest('dialog').close()">Cancel</button><button type="button" id="v78-confirm-action" style="background:#7ccbff;color:#081923">Confirm</button></div></dialog><style>#v78-confirm-dialog::backdrop{background:#000b}</style><dialog id="ea-da-dialog" aria-labelledby="ea-da-title" aria-describedby="ea-da-reason ea-da-message"><button type="button" id="ea-da-x" aria-label="Close disciplinary notice">×</button><h2 id="ea-da-title">Disciplinary Action (DA)</h2><p id="ea-da-reason"></p><p id="ea-da-message">You can no longer Time IN or Time OUT. Please contact the Owner or your Head Helper to get your access back.</p><div class="ea-dialog-actions"><button id="ea-da-close" class="secondary">Close</button><button id="ea-da-ok">OK</button></div></dialog><div id="v71-loading" hidden aria-label="ETHEREAL AQ loading">
   <canvas id="ea-dots" width="1440" height="560" aria-hidden="true"></canvas>
   <div class="ea-gate">
     <div class="ea-load-mark" aria-hidden="true">EA</div>
@@ -2685,13 +2739,13 @@ html.ea-pc-live-on [data-pc-nameplate]{animation:ea-v16-equipped-name 16s ease-i
 <div class="ea-shift-profile"><button type="button" id="ea-shift-profile-link" aria-label="Open profile settings"><span id="ea-shift-avatar">?</span><span class="ea-shift-camera"> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h4l2-3h4l2 3h4v13H4z"/><circle cx="12" cy="13" r="3"/></svg></span></button><div class="v74-welcome">Welcome back <strong id="v74-name"></strong></div></div>
 <div class="v74-clock"><strong id="v74-time">—</strong><p id="v74-date"></p></div>
 <div class="ea-shift-state"><span class="ea-shift-dot"></span><div><div id="duty-state" class="value" aria-live="polite">Checking…</div><p id="duty-detail"></p></div></div>
-<div class="ea-shift-totals"><div><small id="ea-duty-duration-label">Shift duration</small><div id="v71-clock" class="value" aria-label="Elapsed shift time">—</div></div><div><small>Current / last shift</small><div class="value" id="v80-shift-coins">—</div></div></div><p class="muted ea-shift-rate">60 Coins / HR</p>
+<div class="ea-shift-totals"><div><small id="ea-duty-duration-label">Shift duration</small><div id="v71-clock" class="value" aria-label="Elapsed shift time">—</div></div><div><small>Estimated shift Coins</small><div class="value" id="v80-shift-coins">—</div></div></div><p class="muted ea-shift-rate">60 Coins / HR</p>
 <div class="att-buttons"><button id="time-in" disabled><strong>TIME IN</strong><small>START SHIFT</small></button><button id="time-out" disabled><strong>TIME OUT</strong><small>END SHIFT</small></button></div>
 <details class="ea-report-preview"><summary>Shift report preview</summary><pre id="ea-shift-report" aria-label="Your shift report">No shift recorded yet.</pre></details><button id="v74-copy" class="secondary" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H6a2 2 0 0 0-2 2v10"/></svg> Copy my shift format</button><p id="v74-copy-status" role="status"></p><p id="attendance-status" class="status" role="status"></p>
 <p class="muted" id="ea-duty-note">Log out ends your active shift when the server confirms it. If disconnected, reconnect and use Time OUT.</p>
 <div id="attendance-history" hidden aria-hidden="true"></div>
 </section>
-<section class="card ea-play-card ea-cyber-card ea-cyber-rewards" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span>Playtime Rewards</h2><div class="ea-play-inner"><div class="ea-play-top"><span class="ea-play-coin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span><div class="ea-play-value"><small id="ea-play-date">—</small><small id="ea-play-time">—</small><div><strong id="ea-coins-today">—</strong> <small>Coins</small><span id="v74-coins" hidden>—</span></div></div><b class="ea-play-badge">60 COINS / HR</b></div><progress id="ea-play-daily-progress" class="ea-celestial-progress" max="86400" value="0" aria-label="Daily recorded playtime" hidden></progress><div class="ea-play-bottom"><span id="ea-play-today">— / 24h today</span><span>12:00 AM – 11:59 PM</span></div></div><div class="ea-play-periods" id="ea-play-periods"><div><strong id="ea-play-daily">—</strong><small>Today</small><b id="ea-play-daily-coins">— Coins</b></div><div><strong id="ea-play-weekly">—</strong><small>This week</small><b id="ea-play-weekly-coins">— Coins</b></div><div><strong id="ea-play-monthly">—</strong><small>This month</small><b id="ea-play-monthly-coins">— Coins</b></div></div><p id="v74-periods" class="ea-play-note"></p><p class="ea-play-note">Calculated from completed shifts only. Finish your shift to update rewards. Not yet credited in-game.</p></section><section class="card ea-play-card ea-cyber-card ea-cyber-ioda" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>IODA Tokens</h2><div class="ea-play-inner ea-ioda-inner"><div class="ea-play-top"><span class="ea-play-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span><div class="ea-play-value"><b>Item of Digital Awesomeness</b><small>1 token per 12h of playtime · 7 tokens = IODA</small></div><b id="ea-ioda-remaining" class="ea-play-badge">— LEFT</b></div><div class="ea-ioda-line"><strong id="v74-ioda">—</strong><small id="ea-ioda-reset">—</small></div><progress class="ea-token" id="v74-progress" max="84" value="0" aria-label="IODA playtime progress"></progress><div id="ea-ioda-milestones" class="ea-ioda-milestones" role="img" aria-label="IODA token milestones" hidden><span data-token="1" aria-hidden="true">12h</span><span data-token="2" aria-hidden="true">24h</span><span data-token="3" aria-hidden="true">36h</span><span data-token="4" aria-hidden="true">48h</span><span data-token="5" aria-hidden="true">60h</span><span data-token="6" aria-hidden="true">72h</span><span data-token="7" aria-hidden="true">84h</span></div><div class="ea-play-bottom"><span id="ea-ioda-hours">— / 84h this cycle</span><span>12h × 7 = IODA</span></div><p id="v74-left" class="ea-play-note"></p></div><p class="ea-play-note">Earn 1 token every 12 hours of completed playtime. Collect 7 tokens (84 hours) to complete 1 IODA and start a new cycle. Unfinished progress resets on the 1st of every month. Redemption is not available yet.</p></section><section class="card ea-play-card" data-v7-page="attendance"><div class="ea-winners-head"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>Helper Tokens</h2><small id="ea-att-winners-date">Daily · 12:00 AM BRT</small></div><div id="ea-att-winners" class="rank-list" aria-live="polite">Loading…</div></section><p id="dash-status" class="status" role="status"></p>
+<section class="card ea-play-card ea-cyber-card ea-cyber-rewards" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span>Playtime Rewards</h2><div class="ea-play-inner"><div class="ea-play-top"><span class="ea-play-coin"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 8h-4a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4H9m3-10v12"/></svg></span><div class="ea-play-value"><small id="ea-play-date">This week · BRT</small><small id="ea-play-time">Completed shifts</small><div><strong id="ea-coins-today">—</strong> <small>Coins</small><span id="v74-coins" hidden>—</span></div></div><b class="ea-play-badge">60 COINS / HR</b></div><progress id="ea-play-daily-progress" class="ea-celestial-progress" max="86400" value="0" aria-label="Daily recorded playtime" hidden></progress><div class="ea-play-bottom"><span id="ea-play-today">— / 24h today</span><span>12:00 AM – 11:59 PM</span></div></div><div class="ea-play-periods" id="ea-play-periods"><div><strong id="ea-play-daily">—</strong><small>Today</small><b id="ea-play-daily-coins">— Coins</b></div><div><strong id="ea-play-weekly">—</strong><small>This week</small><b id="ea-play-weekly-coins">— Coins</b></div><div><strong id="ea-play-monthly">—</strong><small>This month</small><b id="ea-play-monthly-coins">— Coins</b></div></div><p id="v74-periods" class="ea-play-note"></p><p class="ea-play-note">Weekly Coins are calculated from completed shifts at 60 Coins per hour (1 Coin per minute). The weekly total resets every Monday at 12:00 AM BRT. Time OUT updates your calculation. These rewards are not automatically credited in-game.</p></section><section class="card ea-play-card ea-cyber-card ea-cyber-ioda" data-v7-page="attendance"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>IODA Tokens</h2><div class="ea-play-inner ea-ioda-inner"><div class="ea-play-top"><span class="ea-play-star"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span><div class="ea-play-value"><b>Item of Digital Awesomeness</b><small>1 token per 12h of playtime · 7 tokens = IODA</small></div><b id="ea-ioda-remaining" class="ea-play-badge">— LEFT</b></div><div class="ea-ioda-line"><strong id="v74-ioda">—</strong><small id="ea-ioda-reset">—</small></div><progress class="ea-token" id="v74-progress" max="84" value="0" aria-label="IODA playtime progress"></progress><div id="ea-ioda-milestones" class="ea-ioda-milestones" role="img" aria-label="IODA token milestones" hidden><span data-token="1" aria-hidden="true">12h</span><span data-token="2" aria-hidden="true">24h</span><span data-token="3" aria-hidden="true">36h</span><span data-token="4" aria-hidden="true">48h</span><span data-token="5" aria-hidden="true">60h</span><span data-token="6" aria-hidden="true">72h</span><span data-token="7" aria-hidden="true">84h</span></div><div class="ea-play-bottom"><span id="ea-ioda-hours">— / 84h this cycle</span><span>12h × 7 = IODA</span></div><p id="v74-left" class="ea-play-note"></p></div><p class="ea-play-note">Earn 1 token every 12 hours of completed playtime. Collect 7 tokens (84 hours) to complete 1 IODA and start a new cycle. Unfinished progress resets on the 1st of every month. Redemption is not available yet.</p></section><section class="card ea-play-card" data-v7-page="attendance"><div class="ea-winners-head"><h2 class="ea-play-heading"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></svg></span>Helper Tokens</h2><small id="ea-att-winners-date">Daily · 12:00 AM BRT</small></div><div id="ea-att-winners" class="rank-list" aria-live="polite">Loading…</div></section><p id="dash-status" class="status" role="status"></p>
 <section class="card rank-section" data-v7-page="rank" aria-labelledby="ranking-title">
 <div class="att-summary"><h2 id="ranking-title">LEADERBOARD</h2><button id="rank-refresh" class="secondary" disabled>Refresh</button></div>
 <div id="v71-podium" class="v71-podium"></div><div class="rank-tabs leaderboard-period-tabs"><button id="rank-daily" class="secondary" aria-pressed="true">Today</button><button id="rank-weekly" class="secondary" aria-pressed="false">This week</button><button id="rank-monthly" class="secondary" aria-pressed="false">This month</button></div>
@@ -2746,6 +2800,7 @@ const eaDAContact=()=>member?.role==='helper'?'the Owner or your Head Helper':'t
 let client = null, busy = false, checking = false, member = null, signingOut = false, locked = false, generation = 0;
 let lastActivity = Date.now();
 let attGeneration=0, attBusy=false, attState=null;
+let eaShiftPending=null;
 const eaDutyNote='Log out ends your active shift when the server confirms it. If disconnected, reconnect and use Time OUT.';
 
 
@@ -2802,6 +2857,7 @@ function showMember(row) {
   eaPCOnMember();
 }
 function resetAttendance(){
+  eaShiftClose();
   attGeneration++; attBusy=false; attState=null; $('time-in').removeAttribute('data-da-blocked');
   $('ea-duty-duration-label').textContent='Shift duration'; $('ea-duty-note').textContent=eaDutyNote; $('v71-clock').setAttribute('aria-label','Elapsed shift time');
   $('time-in').disabled=true; $('time-out').disabled=true; $('attendance-refresh').disabled=true;
@@ -2873,6 +2929,86 @@ function syncAttendanceControls(){
  $('time-in').disabled=!ready||(!blocked&&attState.on_duty);
  $('time-out').disabled=!ready||blocked||!attState.on_duty;
 }
+// Shift confirmation: an authoritative read-only server clock, then the existing attendance RPC.
+function eaShiftClose(){
+ eaShiftPending=null;
+ const dialog=$('ea-shift-confirm');
+ if(dialog.open)dialog.close();
+ $('ea-sc-submit').disabled=true;
+}
+function eaShiftCurrent(p){
+ return p&&eaShiftPending===p&&$('ea-shift-confirm').open&&member?.user_id===p.uid&&member.role===p.role&&attGeneration===p.gen&&!signingOut;
+}
+function eaShiftReady(p){
+ return eaShiftCurrent(p)&&!attBusy&&!daBusy&&daState&&!daState.blocked&&attState&&attState.on_duty===(p.action==='out');
+}
+function eaShiftStatus(message,error=false){
+ const el=$('ea-sc-status');el.textContent=message;el.dataset.error=String(error);
+}
+function eaShiftTick(){
+ const p=eaShiftPending;if(!p)return;
+ if(!eaShiftCurrent(p)){eaShiftClose();return;}
+ const age=performance.now()-p.received;
+ const synced=Number.isFinite(p.stamp)&&Number.isFinite(age)&&age>=0&&age<60000;
+ $('ea-sc-submit').disabled=!synced||!eaShiftReady(p);
+ if(!synced){if(!p.loading&&!p.failed)void eaShiftSync(p);return;}
+ const now=new Date(p.stamp+age),zone='America/Sao_Paulo';
+ $('ea-sc-date').textContent=now.toLocaleDateString('en-US',{timeZone:zone,month:'long',day:'2-digit',year:'numeric'});
+ $('ea-sc-weekday').textContent=now.toLocaleDateString('en-US',{timeZone:zone,weekday:'long'});
+ $('ea-sc-time').textContent=now.toLocaleTimeString('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true});
+ const stateChanged=!!(attState&&attState.on_duty!==(p.action==='out'));
+ if(stateChanged||daState?.blocked)eaShiftStatus('Your shift status changed. Cancel and try again.',true);
+ else if(!attBusy&&!daBusy&&daState&&attState)eaShiftStatus('Server time synchronized.');
+ else eaShiftStatus('Checking attendance status…');
+}
+async function eaShiftSync(p){
+ if(!eaShiftCurrent(p)||p.loading)return;
+ p.loading=true;p.failed=false;p.stamp=NaN;$('ea-sc-submit').disabled=true;
+ $('ea-sc-date').textContent='Synchronizing…';$('ea-sc-weekday').textContent='';$('ea-sc-time').textContent='--:--:--';
+ eaShiftStatus('Synchronizing with the server…');
+ try{
+  const {data,error}=await client.rpc('ethereal_staff_dashboard_clean_v1',{p_days:7});
+  if(!eaShiftCurrent(p))return;
+  const stamp=Date.parse(data?.rating_at);
+  if(error||!Number.isFinite(stamp))throw Error('Server clock unavailable');
+  p.stamp=stamp;p.received=performance.now();
+ }catch{
+  if(!eaShiftCurrent(p))return;
+  p.failed=true;$('ea-sc-date').textContent='Server time unavailable';
+  eaShiftStatus('Unable to synchronize. Cancel and try again.',true);
+ }finally{
+  if(eaShiftCurrent(p)){p.loading=false;eaShiftTick();}
+ }
+}
+function eaShiftOpen(action){
+ if(!['in','out'].includes(action)||!member||signingOut||attBusy||daBusy||!daState||!attState)return;
+ if(daState.blocked){eaDAToast();return;}
+ if(attState.on_duty!==(action==='out')||$('ea-shift-confirm').open)return;
+ const p={uid:member.user_id,role:member.role,gen:attGeneration,action,stamp:NaN,received:NaN,loading:false,failed:false};
+ eaShiftPending=p;
+ const d=$('ea-shift-confirm'),start=action==='in',title=start?'Time IN':'Time OUT';
+ d.dataset.action=action;
+ $('ea-sc-title').textContent=title;$('ea-sc-sub').textContent=start?'Start your shift':'End your shift';
+ $('ea-sc-description').textContent=start?'Confirm when you are ready to begin working. Your attendance is recorded by the server.':'Confirm to finish your shift. Completed playtime and calculated rewards will be updated.';
+ $('ea-sc-submit').textContent='Confirm '+title;$('ea-sc-submit').disabled=true;
+ $('ea-sc-name').textContent=member.display_name;$('ea-sc-role').textContent=eaRoleLabel(member.role);
+ const avatar=$('ea-sc-avatar'),source=$('ea-shift-avatar').querySelector('img');
+ if(source?.getAttribute('src')){const img=document.createElement('img');img.alt='';img.src=source.src;avatar.replaceChildren(img);}
+ else{avatar.textContent=String(member.display_name||'?').slice(0,1).toUpperCase();}
+ d.showModal();void eaShiftSync(p);
+}
+function eaShiftConfirm(){
+ const p=eaShiftPending,age=p?performance.now()-p.received:NaN;
+ if(!eaShiftReady(p)||!Number.isFinite(p.stamp)||!Number.isFinite(age)||age<0||age>=60000)return;
+ const action=p.action;eaShiftClose();void loadAttendance(action);
+}
+for(const id of ['ea-sc-close','ea-sc-cancel'])$(id).addEventListener('click',eaShiftClose);
+$('ea-shift-confirm').addEventListener('cancel',e=>{e.preventDefault();eaShiftClose();});
+$('ea-shift-confirm').addEventListener('close',()=>{if(!$('ea-shift-confirm').open)eaShiftPending=null;});
+$('ea-sc-submit').addEventListener('click',eaShiftConfirm);
+setInterval(eaShiftTick,250);
+document.addEventListener('visibilitychange',()=>{const p=eaShiftPending;if(!document.hidden&&eaShiftCurrent(p)){p.stamp=NaN;p.failed=false;void eaShiftSync(p);}});
+
 function daMessage(id,message,error=false){$(id).textContent=message;$(id).className='status'+(error?' error':'');}
 function daValid(data){return data&&data.discipline&&typeof data.discipline.blocked==='boolean'&&typeof data.discipline.on_duty==='boolean'&&typeof data.discipline.on_leave==='boolean'&&typeof data.discipline.warning==='boolean'&&Array.isArray(data.history)&&Array.isArray(data.absences);}
 function daLabel(d){return d.blocked?'ACCESS RESTRICTED':d.on_leave?'AUTHORIZED ABSENCE':d.warning?'INACTIVITY WARNING':d.on_duty?'ON DUTY':'IN GOOD STANDING';}
@@ -3562,8 +3698,8 @@ async function init() {
  window.addEventListener('online',()=>{
   if(!member&&!busy&&!locked)notice('Connection restored. Sign in with your account.');
  });
- $('time-in').addEventListener('click',()=>loadAttendance('in'));
- $('time-out').addEventListener('click',()=>loadAttendance('out'));
+ $('time-in').addEventListener('click',()=>eaShiftOpen('in'));
+ $('time-out').addEventListener('click',()=>eaShiftOpen('out'));
  $('attendance-refresh').addEventListener('click',()=>{void loadDiscipline();void loadAttendance('state');});
  $('da-refresh').addEventListener('click',()=>loadDiscipline());
  $('da-target').addEventListener('change',()=>{clearDASelection();$('da-reason').value='';daMessage('da-admin-status','');daControls();});
@@ -3750,7 +3886,7 @@ function v76Countries(d,box){$('ea-country-count').textContent='';const pins=$('
 function v75CountryName(code){try{return new Intl.DisplayNames(['en'],{type:'region'}).of(code)||code;}catch{return code;}}
 let v74Days=14,v74Dash=null,v74Rank=null,v74Seq=0,v74RankSeq=0;
 function eaResetLabel(value){const day=String(value||'').slice(0,10);if(!isoDay(day))return 'Reset date unavailable';const t=v80Day(Date.now());const left=Math.round((Date.parse(day+'T00:00:00Z')-Date.parse(t+'T00:00:00Z'))/86400000);const label=new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(new Date(day+'T00:00:00Z'));return 'Resets '+label+(Number.isFinite(left)&&left>=0?' · '+left+' day'+(left===1?'':'s')+' left':'');}
-function eaPlayClock(){const now=new Date();$('ea-play-date').textContent=now.toLocaleDateString('en-US',{timeZone:'America/Sao_Paulo',month:'long',day:'numeric',year:'numeric'});$('ea-play-time').textContent=now.toLocaleTimeString('en-US',{timeZone:'America/Sao_Paulo'})+' · Real Time';}setInterval(eaPlayClock,1000);eaPlayClock();let eaPlayReward=null;function eaPlayRender(){const r=eaPlayReward;let dailySeconds=NaN;const fmt=n=>Math.floor(n/3600)+'h '+String(Math.floor(n%3600/60)).padStart(2,'0')+'m';for(const p of ['daily','weekly','monthly']){const raw=r?.[({daily:'day_seconds',weekly:'week_seconds',monthly:'total_seconds'})[p]];const n=raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):NaN;$('ea-play-'+p).textContent=Number.isFinite(n)?fmt(n):'—';$('ea-play-'+p+'-coins').textContent=Number.isFinite(n)?Math.floor(n/60)+' Coins':'— Coins';if(p==='daily'){dailySeconds=n;$('ea-coins-today').textContent=Number.isFinite(n)?Math.floor(n/60).toFixed(2):'—';$('ea-play-today').textContent=(Number.isFinite(n)?duration(n):'—')+' / 24h today';}}const seconds=r?Number(r.ioda_seconds??r.total_seconds):NaN;const cycle=Number.isFinite(seconds)&&seconds>=0?seconds%302400:NaN;$('ea-ioda-remaining').textContent=Number.isFinite(cycle)?fmt(Math.ceil((302400-cycle)/60)*60)+' LEFT':'— LEFT';$('ea-ioda-hours').textContent=Number.isFinite(cycle)?(Math.floor(cycle/360)/10).toFixed(1)+'h / 84h this cycle':'— / 84h this cycle';$('ea-ioda-reset').textContent=r?eaResetLabel(r.next_reset):'—';eaRewardVisuals(dailySeconds,r);}
+let eaPlayReward=null;function eaPlayRender(){const r=eaPlayReward;let dailySeconds=NaN;const fmt=n=>Math.floor(n/3600)+'h '+String(Math.floor(n%3600/60)).padStart(2,'0')+'m';for(const p of ['daily','weekly','monthly']){const raw=r?.[({daily:'day_seconds',weekly:'week_seconds',monthly:'total_seconds'})[p]];const n=raw!==null&&raw!==undefined&&raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):NaN;$('ea-play-'+p).textContent=Number.isFinite(n)?fmt(n):'—';$('ea-play-'+p+'-coins').textContent=Number.isFinite(n)?Math.floor(n/60)+' Coins':'— Coins';if(p==='weekly'){$('ea-coins-today').textContent=Number.isFinite(n)?Math.floor(n/60).toLocaleString('en-US'):'—';}if(p==='daily'){dailySeconds=n;$('ea-play-today').textContent=(Number.isFinite(n)?duration(n):'—')+' / 24h today';}}const seconds=r?Number(r.ioda_seconds??r.total_seconds):NaN;const cycle=Number.isFinite(seconds)&&seconds>=0?seconds%302400:NaN;$('ea-ioda-remaining').textContent=Number.isFinite(cycle)?fmt(Math.ceil((302400-cycle)/60)*60)+' LEFT':'— LEFT';$('ea-ioda-hours').textContent=Number.isFinite(cycle)?(Math.floor(cycle/360)/10).toFixed(1)+'h / 84h this cycle':'— / 84h this cycle';$('ea-ioda-reset').textContent=r?eaResetLabel(r.next_reset):'—';eaRewardVisuals(dailySeconds,r);}
 function eaRewardVisuals(dailySeconds,reward){
  const bar=$('ea-play-daily-progress'),known=Number.isFinite(dailySeconds)&&dailySeconds>=0;
  bar.hidden=!known;bar.value=known?Math.min(bar.max,dailySeconds):0;
