@@ -7910,16 +7910,19 @@ function niaArt(c,x,layer=false,blankNameplate=false){
     c.shadowBlur=5;c.shadowColor=A;c.fillStyle=B;c.beginPath();c.moveTo(px,py-sz*1.6);c.lineTo(px+sz,py);c.lineTo(px,py+sz*1.6);c.lineTo(px-sz,py);c.closePath();c.fill();
    }
   }else if(x.s===2){
-   const at=(-.3+((tt*.23)%1.6))*W;
-   const grad=c.createLinearGradient(at-W*.14,0,at+W*.14,H*.35);
-   grad.addColorStop(0,'transparent');grad.addColorStop(.5,A+'65');grad.addColorStop(1,'transparent');
-   c.fillStyle=grad;c.globalAlpha=.75;
-   c.fillRect(W*.035,H*.09,W*.93,Math.max(2,H*.046));
-   c.fillRect(W*.035,H*.865,W*.93,Math.max(2,H*.046));
-   for(const a of [.07,.93]){
-    c.globalAlpha=.32+.52*Math.pow(Math.sin(tt*1.7+a),2);
-    c.fillStyle=B;c.shadowBlur=7;c.shadowColor=A;c.beginPath();c.arc(W*a,H*.50,2.8,0,Math.PI*2);c.fill()
-   }
+   // Match the existing Studio nameplate sweep: a full-height diagonal
+   // reflection, clipped to the plate itself. The frame and text stay fixed.
+   const left=layer?4:15,right=layer?W-4:W-15,top=layer?5:74,bottom=layer?H-5:175;
+   const bevel=layer?12:14,ph=bottom-top,pw=right-left;
+   c.save();c.beginPath();
+   c.moveTo(left+bevel,top);c.lineTo(right-bevel,top);c.lineTo(right,top+bevel);
+   c.lineTo(right,bottom-bevel);c.lineTo(right-bevel,bottom);c.lineTo(left+bevel,bottom);
+   c.lineTo(left,bottom-bevel);c.lineTo(left,top+bevel);c.closePath();c.clip();
+   const slope=ph*.36,band=pw*.047,speed=pw*.135;
+   const at=left-slope-band+((tt*speed)%(pw+slope+band*2)+(pw+slope+band*2))%(pw+slope+band*2);
+   c.globalCompositeOperation='source-over';c.fillStyle='rgba(255,255,255,.135)';
+   c.beginPath();c.moveTo(at-band,top);c.lineTo(at,top);c.lineTo(at+slope,bottom);c.lineTo(at+slope-band,bottom);c.closePath();c.fill();
+   c.restore();
   }else{
    const count=x.s===3?18:12;
    for(let i=0;i<count;i++){
