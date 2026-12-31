@@ -7808,9 +7808,60 @@ function niaArt(c,x,layer=false,blankNameplate=false){
  c.save();
  c.clearRect(0,0,W,H);
  if(image.complete&&image.naturalWidth){
-  const offsetX=layer&&x.s===3?Math.sin(t*1.6)*4:0;
-  const offsetY=layer&&x.s===3?Math.sin(t*1.6)*6:0;
-  c.drawImage(image,offsetX,offsetY,W,H);
+  // Use the original artwork as a texture; animate its composition without
+  // changing the character artwork, catalogue identifiers or prices.
+  const tt=t+x.v*.9+x.j*.21, A=x.h[3], B=x.h[4];
+  if(x.s===1){
+   const zoom=1.045+.025*(.5+.5*Math.sin(tt*1.35)), dx=W*.012*Math.sin(tt*.91), dy=H*.014*Math.cos(tt*1.1);
+   c.drawImage(image,(W-W*zoom)/2+dx,(H-H*zoom)/2+dy,W*zoom,H*zoom);
+  }else if(x.s===3){
+   // The effect artwork is transparent in live preview. Float and pulse it
+   // together with its own independently moving luminous particles.
+   const ax=layer?W*.82:W*.5,ay=layer?H*.40:H*.5;
+   c.save();c.translate(ax+W*.013*Math.sin(tt*1.8),ay+H*.045*Math.sin(tt*1.6));
+   c.rotate(Math.sin(tt*1.5)*.11);const scale=1+.075*Math.sin(tt*2.2);c.scale(scale,scale);
+   c.globalAlpha=.86+.14*(.5+.5*Math.sin(tt*2.8));c.drawImage(image,-ax,-ay,W,H);c.restore();
+  }else c.drawImage(image,0,0,W,H);
+  c.save();c.globalCompositeOperation='screen';
+  if(x.s===0){
+   const radius=Math.min(W,H)*(layer?.425:.34), cx0=W/2, cy0=H/2;
+   for(let i=0;i<6;i++){
+    const a=tt*.85+i*Math.PI/3, px=cx0+Math.cos(a)*radius,py=cy0+Math.sin(a)*radius;
+    const sz=(layer?2.4:3.0)+1.4*Math.sin(tt*2.5+i);
+    c.globalAlpha=.55+.40*Math.pow(Math.sin(tt*1.6+i),2);
+    c.shadowBlur=5;c.shadowColor=A;c.fillStyle=B;c.beginPath();c.moveTo(px,py-sz*1.6);c.lineTo(px+sz,py);c.lineTo(px,py+sz*1.6);c.lineTo(px-sz,py);c.closePath();c.fill();
+   }
+  }else if(x.s===2){
+   const at=(-.3+((tt*.23)%1.6))*W;
+   const grad=c.createLinearGradient(at-W*.14,0,at+W*.14,H*.35);
+   grad.addColorStop(0,'transparent');grad.addColorStop(.5,A+'65');grad.addColorStop(1,'transparent');
+   c.fillStyle=grad;c.globalAlpha=.75;
+   c.fillRect(W*.035,H*.09,W*.93,Math.max(2,H*.046));
+   c.fillRect(W*.035,H*.865,W*.93,Math.max(2,H*.046));
+   for(const a of [.07,.93]){
+    c.globalAlpha=.32+.52*Math.pow(Math.sin(tt*1.7+a),2);
+    c.fillStyle=B;c.shadowBlur=7;c.shadowColor=A;c.beginPath();c.arc(W*a,H*.50,2.8,0,Math.PI*2);c.fill()
+   }
+  }else{
+   const count=x.s===3?18:12;
+   for(let i=0;i<count;i++){
+    const phase=(i/count+tt*(x.s===3?.15:.078))%1;
+    let px,py;
+    if(x.s===3){
+     const a=tt*(.55+i%3*.11)+i*2.39996,rad=(.055+.14*phase)*W;
+     px=(layer?W*.82:W*.5)+Math.cos(a)*rad;
+     py=(layer?H*.4:H*.5)+Math.sin(a)*rad*.68-H*.08*phase;
+    }else{
+     px=(.035+((i*.6180339)%1)*.93)*W+Math.sin(tt+i)*W*.012;
+     py=H*(1-phase);
+    }
+    const flicker=Math.max(0,Math.sin(Math.PI*phase))*(.5+.5*Math.pow(Math.sin(tt*1.9+i),2));
+    const sz=(x.s===3?2.5:1.6)+1.6*flicker;
+    c.globalAlpha=(x.s===3?.9:.62)*flicker;c.fillStyle=i%3===0?B:A;c.shadowColor=A;c.shadowBlur=x.s===3?7:3;
+    c.beginPath();c.moveTo(px,py-sz*1.5);c.lineTo(px+sz,py);c.lineTo(px,py+sz*1.5);c.lineTo(px-sz,py);c.closePath();c.fill();
+   }
+  }
+  c.restore();
  }else if(!layer||x.s!==3){
   c.fillStyle=x.h[1];c.fillRect(0,0,W,H);
  }
@@ -7826,6 +7877,7 @@ function niaArt(c,x,layer=false,blankNameplate=false){
 function make(k,j,s,v){if(k===40)return niaMake(k,j,s,v);if(k>=38)return bhMake(k,j,s,v);if(k===37&&j>0)return dlMake(j,s,v);if(k===37){const h=themes[k].slice(),[A,B,D,M]=hizukiPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n:roster[k][j][0],h,eto:false,price:hizukiPrices[s][v],label:hizukiNames[s][v]}}const [n,kind,a,b]=roster[k][j],h=themes[k].slice(),variants=[a,mix(a,b,.35),mix(a,'#46337b',.38),mix(a,'#fce3a0',.4)];h[1]=mix(h[1],a,.12);h[2]=mix(h[2],variants[v],.25);h[3]=variants[v];h[4]=mix(b,variants[v],.13);h[5]=kind;if(k>=13)return{id:"anime_v17_"+[k,j,s,v].join("-"),k,j,s,v,n,h,eto:false,price:newPrices[s][v],label:roster[k][j][4]+" "+(k>=25?wave2Labels:newLabels)[s][v]};const maria=k===12&&j===0;if(maria){const [A,B,D,M]=mariaPalettes[v];h[1]=D;h[2]=M;h[3]=A;h[4]=B;return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,maria:true,eto:false,price:mariaPrices[s][v],label:mariaNames[s][v]}}const eto=k===0&&j===0,owlNames=[['One-Eyed Eclipse','Verdant Quill','Violet Owl','Blood Moon Crown'],['Midnight Author','Rainbound Novelist','Ghostly Ink','Scarlet Metropolis'],['Forbidden Manuscript','Emerald Edition','Phantom Signature','Crimson Chronicle'],['Crimson Feathers','Forest Phantom','Nightwing Echo','Ruby Eclipse']],op=[[40000,30000,20000,50000],[50000,40000,30000,50000],[20000,10000,30000,40000],[50000,30000,40000,50000]];return{id:'anime_v17_'+[k,j,s,v].join('-'),k,j,s,v,n,h,eto,price:eto?op[s][v]:prices[s][v],label:eto?owlNames[s][v]:editions[v]+' '+slots[s]}}
 let k=0,j=0,cat=0,selected=[0,1,2,3].map(s=>make(0,0,s,0)),t=0,last=performance.now(),lastDraw=0;
 const studioReducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+studioReducedMotion.addEventListener?.('change',()=>render());
 function overlay(c,h,v,t){
  const A=h[3],B=h[4];c.save();
  if(v===1){for(let i=0;i<6;i++){let x=(i*68+t*30)%400,y=(i*35+t*15)%248;line(c,x,y,x-14,y+19,B+'88',2)}}
